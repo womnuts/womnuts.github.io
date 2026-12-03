@@ -692,11 +692,13 @@
       .lb-close:hover { border-color: var(--wine); color: var(--wine-deep); }
       .lb-scroll {
         flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch;
-        padding: 0 12px 20px; text-align: center;
+        padding: 12px 12px 24px; cursor: grab;
       }
+      .lb-scroll.dragging { cursor: grabbing; }
       .lb-scroll img {
-        display: inline-block; width: min(100%, 900px); height: auto;
+        display: block; margin: 0 auto; width: auto; max-width: none; height: auto;
         background: var(--bg-raise); border-radius: 6px;
+        -webkit-user-drag: none; user-select: none;
       }
       .poster-fig figcaption { font-size: 0.83rem; color: var(--ink-soft); margin-top: 8px; }
       .poster-actions {
@@ -1476,7 +1478,7 @@
         <button type="button" class="lb-close" id="lb-close" data-i18n="lb-close">閉じる</button>
       </div>
       <div class="lb-scroll" id="lb-scroll">
-        <img id="lb-img" src="assets/timeline-poster.png" width="3000" height="5666" alt="" />
+        <img id="lb-img" src="assets/timeline-poster.png" width="3000" height="5666" alt="" draggable="false" />
       </div>
     </div>
 
@@ -2478,7 +2480,7 @@
           if (thumb && lbImg) lbImg.alt = thumb.alt || "";
           box.classList.remove("hidden");
           document.body.style.overflow = "hidden";
-          if (lbScroll) lbScroll.scrollTop = 0;
+          if (lbScroll) { lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0; }
           if (closeBtn) closeBtn.focus();
         }
         function closeLb() {
@@ -2488,6 +2490,24 @@
         }
         openBtn.addEventListener("click", openLb);
         closeBtn.addEventListener("click", closeLb);
+        /* 原寸表示の画像をマウスでつかんでパンできるようにする（タッチは通常スクロール） */
+        if (lbScroll) {
+          var drag = null;
+          lbScroll.addEventListener("pointerdown", function (e) {
+            if (e.pointerType !== "mouse" || e.button !== 0) return;
+            drag = { x: e.clientX, y: e.clientY, sl: lbScroll.scrollLeft, st: lbScroll.scrollTop };
+            lbScroll.classList.add("dragging");
+          });
+          window.addEventListener("pointermove", function (e) {
+            if (!drag) return;
+            lbScroll.scrollLeft = drag.sl - (e.clientX - drag.x);
+            lbScroll.scrollTop = drag.st - (e.clientY - drag.y);
+          });
+          window.addEventListener("pointerup", function () {
+            drag = null;
+            lbScroll.classList.remove("dragging");
+          });
+        }
         box.addEventListener("click", function (e) { if (e.target === box) closeLb(); });
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && !box.classList.contains("hidden")) closeLb();
