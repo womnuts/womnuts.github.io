@@ -641,7 +641,7 @@
         .zoo-tabs button { font-size: 0.82rem; }
       }
       .zoo-panel {
-        margin-top: 10px; background: var(--bg-raise);
+        margin: 0 0 10px; background: var(--bg-raise);
         border: 1px solid var(--line); border-radius: 10px;
         padding: 12px 14px 13px;
       }
@@ -2262,11 +2262,11 @@
         });
         tabsEl.appendChild(btn);
       });
-      listEl.appendChild(tabsEl);
       var listPanel = document.createElement("div");
       listPanel.className = "zoo-panel";
       listPanel.id = "list-panel";
       listEl.appendChild(listPanel);
+      listEl.appendChild(tabsEl);
       renderListPanel();
       }
 
