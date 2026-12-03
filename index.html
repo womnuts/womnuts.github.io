@@ -894,6 +894,38 @@
         padding-bottom: 6px; border-bottom: 2px solid var(--line-strong);
       }
 
+      /* ---------- stats detail cards (accordion, 沿革と同じ操作感) ---------- */
+      .stat-card { padding: 0; }
+      .stat-acc-head {
+        cursor: pointer; list-style: none;
+        display: flex; align-items: center; gap: 10px;
+        padding: 13px 18px; min-height: 2.75rem;
+      }
+      .stat-acc-head::-webkit-details-marker { display: none; }
+      .stat-acc-head h3 { flex: 1 1 auto; margin: 0; }
+      .stat-acc-head:hover h3 { color: var(--wine-deep); }
+      details[open] > .stat-acc-head { border-bottom: 1px solid var(--line); }
+      details[open] > .stat-acc-head .zoo-acc-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+      .stat-acc-body { padding: 12px 18px 16px; }
+
+      /* ---------- sources (accordion, 沿革と同じ操作感) ---------- */
+      .sources-acc-head {
+        cursor: pointer; list-style: none;
+        display: flex; align-items: center; gap: 10px;
+        padding: 2px 0; min-height: 2.75rem;
+      }
+      .sources-acc-head::-webkit-details-marker { display: none; }
+      .sources-acc-head h2 { flex: 1 1 auto; }
+      .sources-acc-head:hover h2 { color: var(--wine-deep); }
+      details[open] > .sources-acc-head .zoo-acc-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+      .sources-acc-body { padding-top: 6px; }
+      .sources-acc-body p[data-i18n^="foot-f"] { font-size: 0.9rem; }
+      .sources-subhead {
+        font-size: 0.82rem; font-weight: 900; letter-spacing: 0.1em; color: var(--ink);
+        margin: 14px 0 8px;
+      }
+      .sources-subhead .hint { font-weight: 500; letter-spacing: 0; color: var(--ink-faint); font-size: 0.8rem; margin-left: 8px; }
+
       /* ---------- rankings (new section) ---------- */
       .rank-link {
         background: none; border: none; padding: 0; margin: 0; cursor: pointer;
@@ -1214,8 +1246,9 @@
         </div>
 
         <div class="stats-grid">
-          <article class="stat-card wide">
-            <h3 data-i18n="trend-h">年ごとの頭数 <span>年末時点</span></h3>
+          <details class="stat-card stat-acc wide">
+            <summary class="stat-acc-head"><h3 data-i18n="trend-h">年ごとの頭数 <span>年末時点</span></h3><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+            <div class="stat-acc-body">
             <div class="trend-row"><span class="yr" data-i18n="trend-y1">1986年</span><div class="trend-track"><div class="trend-fill" style="width:40%"></div></div><span class="ct" data-i18n="trend-c1">10頭</span></div>
             <div class="trend-row"><span class="yr" data-i18n="trend-y2">1990年</span><div class="trend-track"><div class="trend-fill" style="width:64%"></div></div><span class="ct" data-i18n="trend-c2">16頭</span></div>
             <div class="trend-row"><span class="yr" data-i18n="trend-y3">1992年</span><div class="trend-track"><div class="trend-fill" style="width:88%"></div></div><span class="ct" data-i18n="trend-c3">22頭</span></div>
@@ -1225,10 +1258,12 @@
             <div class="trend-row"><span class="yr" data-i18n="trend-y7">2010年</span><div class="trend-track"><div class="trend-fill" style="width:72%"></div></div><span class="ct" data-i18n="trend-c7">18頭</span></div>
             <div class="trend-row"><span class="yr" data-i18n="trend-y8">2015年</span><div class="trend-track"><div class="trend-fill" style="width:44%"></div></div><span class="ct" data-i18n="trend-c8">11頭</span></div>
             <p class="stat-note" data-i18n="trend-note">命日の年が不明な個体はその後も数え続けるため、後年の頭数は実際の数より多めに出ます。</p>
-          </article>
+            </div>
+          </details>
 
-          <article class="stat-card wide">
-            <h3 data-i18n="wave-h">来園の波 <span>年代別の来園頭数</span></h3>
+          <details class="stat-card stat-acc wide">
+            <summary class="stat-acc-head"><h3 data-i18n="wave-h">来園の波 <span>年代別の来園頭数</span></h3><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+            <div class="stat-acc-body">
             <div class="wave-row"><span class="yr" data-i18n="wave-y1">1900年代</span><div class="trend-track"><div class="trend-fill" style="width:11.1%"></div></div><span class="ct" data-i18n="wave-c1">2頭</span></div>
             <div class="wave-row"><span class="yr" data-i18n="wave-y2">1920年代</span><div class="trend-track"><div class="trend-fill" style="width:5.6%"></div></div><span class="ct" data-i18n="wave-c2">1頭</span></div>
             <div class="wave-row"><span class="yr" data-i18n="wave-y3">1930年代</span><div class="trend-track"><div class="trend-fill" style="width:22.2%"></div></div><span class="ct" data-i18n="wave-c3">4頭</span></div>
@@ -1244,10 +1279,12 @@
               <li data-i18n="wave-hl-2"><b>1986年 ・ 6頭</b> <small>次いで多かった年。9月4日に多摩へ4頭、12月に東山へ2頭が来園した。</small></li>
             </ul>
             <p class="stat-note" data-i18n="wave-note">来園の時代は1980〜90年代に集中し、2000年代以降の来園は計9頭にとどまる。Tokumaru（徳丸）行きの2頭は、動物園への来園ではないため数えていない。</p>
-          </article>
+            </div>
+          </details>
 
-          <article class="stat-card">
-            <h3 data-i18n="sex-h">雌雄の比 <span>全56頭</span></h3>
+          <details class="stat-card stat-acc">
+            <summary class="stat-acc-head"><h3 data-i18n="sex-h">雌雄の比 <span>全56頭</span></h3><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+            <div class="stat-acc-body">
             <div class="sex-bar" role="img" data-i18n-aria="sex-aria" aria-label="オス26頭、メス27頭、性別不明3頭">
               <div class="seg-m" style="width:46.4%"></div>
               <div class="seg-f" style="width:48.2%"></div>
@@ -1259,10 +1296,12 @@
               <li data-i18n="sex-u"><span class="dot" style="background:var(--sex-u)"></span>不明 <b>3頭</b></li>
             </ul>
             <p class="stat-note" data-i18n="sex-note">メスがオスより1頭多く、ほぼ半々になっています。</p>
-          </article>
+            </div>
+          </details>
 
-          <article class="stat-card">
-            <h3 data-i18n="age-h">日本に来たときの年齢 <span>生年が判明する32頭から</span></h3>
+          <details class="stat-card stat-acc">
+            <summary class="stat-acc-head"><h3 data-i18n="age-h">日本に来たときの年齢 <span>生年が判明する32頭から</span></h3><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+            <div class="stat-acc-body">
             <div class="age-median"><span class="big" data-i18n="age-big">約1.4歳</span><span class="unit" data-i18n="age-unit">中央値</span></div>
             <p style="margin:0;font-size:0.9rem;color:var(--ink-soft)" data-i18n="age-intro">大半が0〜4歳の若い個体でした。年長組は下記のとおりです。</p>
             <ul class="plain-list" style="margin-top:8px">
@@ -1272,10 +1311,12 @@
               <li data-i18n="age-li-4"><span>ケン</span><span class="val">約6.8歳</span></li>
             </ul>
             <p class="stat-note" data-i18n="age-note">生年が年のみしか分からない個体は±1歳ほどの誤差があり、ひびき動物ワールドのゲンとモモの年齢は目安としてご覧ください。</p>
-          </article>
+            </div>
+          </details>
 
-          <article class="stat-card">
-            <h3 data-i18n="origin-h">出身地別 <span>全56頭</span></h3>
+          <details class="stat-card stat-acc">
+            <summary class="stat-acc-head"><h3 data-i18n="origin-h">出身地別 <span>全56頭</span></h3><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+            <div class="stat-acc-body">
             <div class="origin-row"><span class="oname" data-i18n="origin-n1">タロンガ</span><div class="origin-track"><div class="origin-fill" style="width:100%;background:var(--c-T)"></div></div><span class="ocount" data-i18n="origin-c1">19頭</span></div>
             <div class="origin-row"><span class="oname" data-i18n="origin-n2">メルボルン</span><div class="origin-track"><div class="origin-fill" style="width:52.6%;background:var(--c-M)"></div></div><span class="ocount" data-i18n="origin-c2">10頭</span></div>
             <div class="origin-row"><span class="oname" data-i18n="origin-n3">トロワナ</span><div class="origin-track"><div class="origin-fill" style="width:47.4%;background:var(--c-W)"></div></div><span class="ocount" data-i18n="origin-c3">9頭</span></div>
@@ -1285,10 +1326,12 @@
             <div class="origin-row"><span class="oname" data-i18n="origin-n7">アデレード</span><div class="origin-track"><div class="origin-fill" style="width:10.5%;background:var(--c-A)"></div></div><span class="ocount" data-i18n="origin-c7">2頭</span></div>
             <div class="origin-row"><span class="oname" data-i18n="origin-n8">シドニー（？）</span><div class="origin-track"><div class="origin-fill" style="width:5.3%;background:var(--c-S)"></div></div><span class="ocount" data-i18n="origin-c8">1頭</span></div>
             <div class="origin-row"><span class="oname" data-i18n="origin-n9">不明</span><div class="origin-track"><div class="origin-fill" style="width:42.1%;background:var(--c-unknown)"></div></div><span class="ocount" data-i18n="origin-c9">8頭</span></div>
-          </article>
+            </div>
+          </details>
 
-          <article class="stat-card">
-            <h3 data-i18n="cause-h">死因 <span>分かっている範囲で</span></h3>
+          <details class="stat-card stat-acc">
+            <summary class="stat-acc-head"><h3 data-i18n="cause-h">死因 <span>分かっている範囲で</span></h3><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+            <div class="stat-acc-body">
             <p style="margin:0;font-size:0.9rem;color:var(--ink-soft)" data-i18n="cause-intro">亡くなったことが記録されている47頭のうち、死因が公表されているのは8頭です。</p>
             <ul class="plain-list" style="margin-top:8px">
               <li data-i18n="cause-1"><span><button type="button" class="rank-link" data-ft="n34">ワンダー</button> <small style="color:var(--ink-soft)">五月山</small></span><span class="val">老衰</span></li>
@@ -1301,13 +1344,16 @@
               <li data-i18n="cause-8"><span><button type="button" class="rank-link" data-ft="n52">コウ</button> <small style="color:var(--ink-soft)">五月山</small></span><span class="val">急性心不全</span></li>
             </ul>
             <p class="stat-note" data-i18n="cause-note">残りの39頭は、死因が公表されていません。名前を選ぶと、その個体の詳細が年表の上に開きます。</p>
-          </article>
+            </div>
+          </details>
 
-          <article class="stat-card wide">
-            <h3 data-i18n="tenure-h">在園期間が長い順 <span>日本の園にいた期間</span></h3>
+          <details class="stat-card stat-acc wide">
+            <summary class="stat-acc-head"><h3 data-i18n="tenure-h">在園期間が長い順 <span>日本の園にいた期間</span></h3><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+            <div class="stat-acc-body">
             <ol class="rank-list" id="rank-tenure"></ol>
             <p class="stat-note" data-i18n="tenure-note">来園日と命日（飼育中は2026年11月29日時点まで）の両方が公式記録で確定した個体が対象です。日本生まれの2頭は、出生日を起点に数えています。</p>
-          </article>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -1459,11 +1505,11 @@
       </section>
 
       <footer id="sec-sources">
-        <h2 data-i18n="footer-h">出典と数え方</h2>
-        <p data-i18n="footer-p">収録は全56頭です。日付は公式記録を優先し、図表、ファン情報の順で補っています。</p>
-        <details class="fold">
-          <summary data-i18n="footer-summary">出典の詳細・照合メモ<span class="hint">確定の根拠や例外、番号の付け方の細部はこちら</span></summary>
-          <div class="fold-body">
+        <details class="sources-acc">
+          <summary class="sources-acc-head"><h2 data-i18n="footer-h">出典と数え方</h2><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+          <div class="sources-acc-body">
+            <p data-i18n="footer-p">収録は全56頭です。日付は公式記録を優先し、図表、ファン情報の順で補っています。</p>
+            <p class="sources-subhead" data-i18n="footer-summary">出典の詳細・照合メモ<span class="hint">確定の根拠や例外、番号の付け方の細部はこちら</span></p>
             <p data-i18n="foot-f1">展示図表「日本に来たウォンバットたち」は、制作者・展示場所は未確認で、2025年10月20日に撮影したものです。図表の51頭と番号のない1行に加えた4頭は、五月山のリク・ソラと、ハノーファーから日本の「Zuchtstation Tokumaru」へ譲渡されたフロレンティーネとアルフレッドです。</p>
             <p data-i18n="foot-f2">通し番号は生年の古い順に振ったこのページ独自の番号で、図表に印刷された元の番号とは対応しません。出典の優先順位は、1．公式（園・市・協会の公式発表、園発行資料）＞ 2．図表（Satsukiyama DAYZOOに掲示された紙資料）＞ 3．ファンサイトなどの情報で補填、の順で、表示する値はこの優先順位に沿って選んでいます。</p>
             <p data-i18n="foot-f3">リクとソラは五月山の一員として並べています。フロレンティーネとアルフレッドは、行き先の施設の実体が不明なため「不明（Tokumaru）」のグループに正式な行として置き、帯の代わりに「日本での消息不明」と表示しています。</p>
