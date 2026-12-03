@@ -2157,8 +2157,8 @@
             '<span class="dot" style="background:' + colorOf(ind) + '"></span>' +
             '<span class="nm">' + dispName(ind) + '</span><span class="sx">' + sexShort(ind.sex) + "</span></span>" +
             '<span class="l2">' + span + "</span>";
-          label.addEventListener("click", function () { select(ind, false); });
-          label.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(ind, false); } });
+          label.addEventListener("click", function () { select(ind, true); });
+          label.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(ind, true); } });
           row.appendChild(label);
 
           var ea = entry.start, ed = entry.end;
@@ -2191,7 +2191,7 @@
             if (!isAlive(ind) && !odE.death && !deathIsSupp(ind) &&
                 (d.kind === "full" || d.kind === "month" || d.kind === "year" || d.kind === "before") &&
                 ((ind.death && ind.uncertain) || ddE.death || ind.death_before)) bar.classList.add("est-end");
-            bar.addEventListener("click", function () { select(ind, false); });
+            bar.addEventListener("click", function () { select(ind, true); });
             row.appendChild(bar);
             if (entry.aliveTag) {
               var tag = document.createElement("span");
@@ -2207,7 +2207,7 @@
             ph.style.left = (LABEL_W + 10) + "px";
             ph.textContent = ind.whereabouts_unknown ? L("日本での消息不明", "Whereabouts unknown") : L("期間不明", "Period unknown");
             ph.title = dispName(ind) + L("の詳細", " — details");
-            ph.addEventListener("click", function () { select(ind, false); });
+            ph.addEventListener("click", function () { select(ind, true); });
             row.appendChild(ph);
           }
           tlInner.appendChild(row);
@@ -2305,6 +2305,7 @@
       }
       function applyFilter() {
         var visibleGroups = {};
+        var visibleCounts = {};
         /* 個体一覧の園タブ：絞り込み・検索中は該当する園のタブだけを残す。選択中の園に該当がなければ、最初の該当園に切り替えて結果が見えるようにする */
         var filtering = state.zoo !== "ALL" || !!state.query;
         var zooHasMatch = {};
@@ -2328,7 +2329,7 @@
           if (el.dataset.scope === "seg") {
             /* 年表の帯は行ごとの園で判定する（移動で分けた帯は、それぞれの園の行だけが残る） */
             show = matchesQuery(ind) && (state.zoo === "ALL" || el.dataset.group === state.zoo);
-            if (show) visibleGroups[el.dataset.group] = true;
+            if (show) { visibleGroups[el.dataset.group] = true; visibleCounts[el.dataset.group] = (visibleCounts[el.dataset.group] || 0) + 1; }
           } else {
             show = matchesFilter(ind);
           }
@@ -2336,6 +2337,9 @@
         });
         document.querySelectorAll(".tl-group-head").forEach(function (el) {
           el.classList.toggle("hidden", !visibleGroups[el.dataset.group]);
+          /* 見出しの頭数は、いま表示されている行の数に合わせる（絞り込み中も全体数のままにしない） */
+          var gc = el.querySelector(".gcount");
+          if (gc) gc.textContent = (visibleCounts[el.dataset.group] || 0) + L("頭", "");
         });
         var n = individuals.filter(matchesFilter).length;
         var nb = barRows.filter(matchesFilter).length;
