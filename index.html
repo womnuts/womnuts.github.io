@@ -245,7 +245,7 @@
 
       /* ---------- how to read ---------- */
       .howto {
-        margin-top: 14px; background: var(--bg-raise); border: 1px solid var(--line-strong);
+        margin: 14px 0; background: var(--bg-raise); border: 1px solid var(--line-strong);
         border-top: 4px solid var(--lime);
         border-radius: 10px; padding: 0;
       }
@@ -1009,22 +1009,21 @@
         <p class="lede" data-i18n="lede-1">1900年から今日までに日本で暮らしていたウォンバットの年表です。<b>帯はその園にいた期間</b>、<b>色は出身地</b>を表します。名前や帯を選ぶと、その個体の詳しい記録が開きます。</p>
       </header>
 
-      <details class="howto howto-acc" data-i18n-aria="howto-aria" aria-label="読み方">
-        <summary class="howto-acc-head"><span class="howto-acc-title" data-i18n="howto-h">帯の見方</span><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
-        <div class="howto-acc-body">
-        <p data-i18n="howto-1">
-          帯の見方：<span class="demo-solid" aria-hidden="true"></span>右端まで色がついている帯は、終わりの年が分かっているもの。
-          <span class="demo-supp" aria-hidden="true"></span>右端だけが少し薄くなる帯は、終わりの日付がファン情報の記録で補われているもの（公式・図表では未確認）です。
-          <span class="demo-open" aria-hidden="true"></span>右へ薄くなる帯は、現在も飼育中のものと、命日の年が未確認のものがあります。飼育中の個体は、帯の右端に「飼育中」と表示しています。
-          <span class="demo-hatch" aria-hidden="true"></span>斜線が重なった部分は、その端の日付が図表の読み取り推定や補填など、確定していない情報に基づく期間です。出身地の色の凡例は、年表の上に固定表示しています。
-        </p>
-        <p data-i18n="howto-2">名前の下に<span class="conf-sample">緑色</span>で出る日付は、公式記録で確定した来園・命日だけです。</p>
-        </div>
-      </details>
-
       <section id="sec-poster" aria-labelledby="poster-h">
         <h2 id="poster-h" data-i18n="poster-h">年表の全体図</h2>
         <p class="sec-note" data-i18n="poster-note">1900年から今日までの全56頭を、1枚の画像に収めたものです。拡大すれば、帯や名前まで細かく読めます。</p>
+        <details class="howto howto-acc" data-i18n-aria="howto-aria" aria-label="読み方">
+          <summary class="howto-acc-head"><span class="howto-acc-title" data-i18n="howto-h">帯の見方</span><span class="zoo-acc-icon" aria-hidden="true"></span></summary>
+          <div class="howto-acc-body">
+          <p data-i18n="howto-1">
+            帯の見方：<span class="demo-solid" aria-hidden="true"></span>右端まで色がついている帯は、終わりの年が分かっているもの。
+            <span class="demo-supp" aria-hidden="true"></span>右端だけが少し薄くなる帯は、終わりの日付がファン情報の記録で補われているもの（公式・図表では未確認）です。
+            <span class="demo-open" aria-hidden="true"></span>右へ薄くなる帯は、現在も飼育中のものと、命日の年が未確認のものがあります。飼育中の個体は、帯の右端に「飼育中」と表示しています。
+            <span class="demo-hatch" aria-hidden="true"></span>斜線が重なった部分は、その端の日付が図表の読み取り推定や補填など、確定していない情報に基づく期間です。出身地の色の凡例は、年表の上に固定表示しています。
+          </p>
+          <p data-i18n="howto-2">名前の下に<span class="conf-sample">緑色</span>で出る日付は、公式記録で確定した来園・命日だけです。</p>
+          </div>
+        </details>
         <figure class="poster-fig">
           <button type="button" class="poster-thumb" id="poster-open" aria-haspopup="dialog"><img data-i18n-alt="poster-alt" src="assets/timeline-poster.png" width="3000" height="5666" alt="日本に来たウォンバットたち年表の全体図。1900年から2026年まで、全56頭を園ごとに並べ、出身地の色で在園期間の帯を示した図。番号は生年順、斜線は日付が推定の部分、ウォレスは2018年の移動で東山と茶臼山の2行に分かれ、飼育中の6頭には「飼育中」の表示がある。" /><span class="poster-zoom-hint" data-i18n="poster-zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>タップで拡大</span></button>
         </figure>
