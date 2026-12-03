@@ -348,6 +348,32 @@
         .cal-day { width: 4.3em; }
         .cal-row { gap: 8px; padding: 9px 4px; }
       }
+      /* ---------- monthly calendar accordions (沿革と同じ操作感) ---------- */
+      .cal-acc-list { display: grid; gap: 8px; }
+      .cal-acc {
+        background: var(--bg-raise); border: 1px solid var(--line); border-radius: 10px;
+        padding: 0;
+      }
+      .cal-acc-head {
+        cursor: pointer; list-style: none;
+        display: flex; align-items: center; gap: 10px;
+        padding: 11px 16px; min-height: 2.75rem;
+      }
+      .cal-acc-head::-webkit-details-marker { display: none; }
+      .cal-acc-title {
+        flex: 1 1 auto; font-size: 0.98rem; font-weight: 900; line-height: 1.45;
+        display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+      }
+      .cal-acc-title .cal-mcount { font-size: 0.76rem; font-weight: 700; color: var(--ink-faint); }
+      .cal-acc-head:hover .cal-acc-title { color: var(--sky-deep); }
+      details[open] > .cal-acc-head { border-bottom: 1px solid var(--line); }
+      details[open] > .cal-acc-head .zoo-acc-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+      .cal-acc-body { padding: 10px 16px 14px; }
+      .cal-acc-body .cal-count { margin: 0 0 2px; }
+      @media (max-width: 640px) {
+        .cal-acc-head { padding: 11px 12px; }
+        .cal-acc-body { padding: 10px 8px 12px; }
+      }
 
       /* ---------- how to read ---------- */
       .howto {
@@ -1140,8 +1166,6 @@
           <li><span class="cal-dot cal-arrival" aria-hidden="true"></span><span data-i18n="cal-lg-arrival">来園日</span></li>
           <li><span class="cal-dot cal-death" aria-hidden="true"></span><span data-i18n="cal-lg-death">命日</span></li>
         </ul>
-        <div class="cal-months" id="cal-months" role="group" data-i18n-aria="cal-months-aria" aria-label="月を選ぶ"></div>
-        <p class="cal-count" id="cal-count"></p>
         <div id="cal-body"></div>
       </section>
 
@@ -2559,11 +2583,11 @@
 
       /* ---------- monthly anniversary calendar: same official dates as the header box, grouped by month ---------- */
       var calMonth = new Date().getMonth() + 1;
+      var calOpenState = {};
+      calOpenState[calMonth] = true;
       function renderCalendar() {
-        var monthsEl = document.getElementById("cal-months");
-        var countEl = document.getElementById("cal-count");
         var bodyEl = document.getElementById("cal-body");
-        if (!monthsEl || !bodyEl) return;
+        if (!bodyEl) return;
         var TYPE_ORDER = { birth: 0, arrival: 1, death: 2 };
         function typeLabel(ind, key) {
           if (key === "birth") return L("誕生日", "Birthday");
@@ -2602,49 +2626,15 @@
             return TYPE_ORDER[a.key] - TYPE_ORDER[b.key];
           });
         }
-        /* month selector */
-        monthsEl.innerHTML = "";
-        for (var mo = 1; mo <= 12; mo++) {
-          (function (m) {
-            var cnt = byMonth(full, m).length + byMonth(monthOnly, m).length;
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.setAttribute("aria-pressed", m === calMonth ? "true" : "false");
-            btn.appendChild(document.createTextNode(LANG === "en" ? MONTHS_EN[m - 1] : m + "月"));
-            var c = document.createElement("span");
-            c.className = "cal-mcount";
-            c.textContent = cnt + L("件", "");
-            btn.appendChild(c);
-            btn.addEventListener("click", function () { calMonth = m; renderCalendar(); });
-            monthsEl.appendChild(btn);
-          })(mo);
-        }
         var now = new Date();
         var curY = now.getFullYear(), tMo = now.getMonth() + 1, tD = now.getDate();
-        var list = byMonth(full, calMonth);
-        var moList = byMonth(monthOnly, calMonth);
-        var total = list.length + moList.length;
-        if (countEl) {
-          countEl.innerHTML = "";
-          var b = document.createElement("b");
-          b.textContent = LANG === "en" ? MONTHS_EN[calMonth - 1] : calMonth + "月";
-          countEl.appendChild(b);
-          countEl.appendChild(document.createTextNode(L("の記念日は ", " — ") + total + L("件です。", total === 1 ? " anniversary." : " anniversaries.")));
-        }
         bodyEl.innerHTML = "";
-        if (!total) {
-          var ep = document.createElement("p");
-          ep.className = "cal-empty";
-          ep.textContent = L("この月に、確定した日付の記念日はありません。", "No confirmed anniversaries fall in this month.");
-          bodyEl.appendChild(ep);
-          return;
-        }
         var wdays = ["日", "月", "火", "水", "木", "金", "土"];
         var wdaysEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
         function makeRow(ev, isMonthOnly) {
           var row = document.createElement("div");
           row.className = "cal-row";
-          var isToday = !isMonthOnly && calMonth === tMo && ev.d === tD;
+          var isToday = !isMonthOnly && ev.mo === tMo && ev.d === tD;
           if (isToday) row.className += " today";
           var day = document.createElement("span");
           day.className = "cal-day";
@@ -2704,20 +2694,67 @@
           row.appendChild(chip);
           return row;
         }
-        var listEl = document.createElement("div");
-        listEl.className = "cal-list";
-        list.forEach(function (ev) { listEl.appendChild(makeRow(ev, false)); });
-        bodyEl.appendChild(listEl);
-        if (moList.length) {
-          var head = document.createElement("p");
-          head.className = "cal-monthonly-head";
-          head.textContent = L("日付は月までしか分からない記念日", "Known only to the month (the day is not confirmed)");
-          bodyEl.appendChild(head);
-          var moEl = document.createElement("div");
-          moEl.className = "cal-list";
-          moList.forEach(function (ev) { moEl.appendChild(makeRow(ev, true)); });
-          bodyEl.appendChild(moEl);
+        var accList = document.createElement("div");
+        accList.className = "cal-acc-list";
+        for (var mo2 = 1; mo2 <= 12; mo2++) {
+          (function (m) {
+            var list = byMonth(full, m);
+            var moList = byMonth(monthOnly, m);
+            var total = list.length + moList.length;
+            var det = document.createElement("details");
+            det.className = "cal-acc";
+            if (calOpenState[m]) det.open = true;
+            det.addEventListener("toggle", function () { calOpenState[m] = det.open; if (det.open) calMonth = m; });
+            var sum = document.createElement("summary");
+            sum.className = "cal-acc-head";
+            var title = document.createElement("span");
+            title.className = "cal-acc-title";
+            title.appendChild(document.createTextNode(LANG === "en" ? MONTHS_EN[m - 1] : m + "月"));
+            var c = document.createElement("span");
+            c.className = "cal-mcount";
+            c.textContent = total + L("件", "");
+            title.appendChild(c);
+            sum.appendChild(title);
+            var icon = document.createElement("span");
+            icon.className = "zoo-acc-icon";
+            icon.setAttribute("aria-hidden", "true");
+            sum.appendChild(icon);
+            det.appendChild(sum);
+            var accBody = document.createElement("div");
+            accBody.className = "cal-acc-body";
+            var countEl = document.createElement("p");
+            countEl.className = "cal-count";
+            var b = document.createElement("b");
+            b.textContent = LANG === "en" ? MONTHS_EN[m - 1] : m + "月";
+            countEl.appendChild(b);
+            countEl.appendChild(document.createTextNode(L("の記念日は ", " — ") + total + L("件です。", total === 1 ? " anniversary." : " anniversaries.")));
+            accBody.appendChild(countEl);
+            if (!total) {
+              var ep = document.createElement("p");
+              ep.className = "cal-empty";
+              ep.textContent = L("この月に、確定した日付の記念日はありません。", "No confirmed anniversaries fall in this month.");
+              accBody.appendChild(ep);
+            } else {
+              var listEl = document.createElement("div");
+              listEl.className = "cal-list";
+              list.forEach(function (ev) { listEl.appendChild(makeRow(ev, false)); });
+              accBody.appendChild(listEl);
+              if (moList.length) {
+                var head = document.createElement("p");
+                head.className = "cal-monthonly-head";
+                head.textContent = L("日付は月までしか分からない記念日", "Known only to the month (the day is not confirmed)");
+                accBody.appendChild(head);
+                var moEl = document.createElement("div");
+                moEl.className = "cal-list";
+                moList.forEach(function (ev) { moEl.appendChild(makeRow(ev, true)); });
+                accBody.appendChild(moEl);
+              }
+            }
+            det.appendChild(accBody);
+            accList.appendChild(det);
+          })(mo2);
         }
+        bodyEl.appendChild(accList);
       }
 
       /* ---------- language toggle (JA / EN) ---------- */
