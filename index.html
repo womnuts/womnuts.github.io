@@ -645,6 +645,8 @@
         border: 1px solid var(--line); border-radius: 10px;
         padding: 12px 14px 13px;
       }
+      /* 個体一覧の中で開く詳細パネル（チップのパネルと園タブの間に出す） */
+      .detail-list { margin-top: 0; margin-bottom: 10px; }
       .chips { display: flex; flex-wrap: wrap; gap: 5px; }
       .chip {
         display: inline-flex; align-items: center; gap: 5px;
@@ -1851,7 +1853,7 @@
       var zooOrder = ["旭山動物園", "円山動物園", "恩賜上野動物園", "多摩動物公園", "金沢動物園", "茶臼山動物園", "東山動植物園", "天王寺動物園", "Satsukiyama DAYZOO", "ひびき動物ワールド", "四季の里旭志", "阿蘇カドリー・ドミニオン", "沖縄こどもの国", "姫路市立動物園", "不明"];
       individuals.forEach(function (ind) { if (zooOrder.indexOf(ind.zoo) === -1) zooOrder.push(ind.zoo); });
 
-      var state = { zoo: "ALL", selectedKey: null, query: "" };
+      var state = { zoo: "ALL", selectedKey: null, query: "", detailTarget: "timeline" };
       var listZoo = null; /* 個体一覧で選択中の園タブ */
       var barRows = [];
       var nobarEl = null;
@@ -1952,14 +1954,28 @@
       /* ---------- detail (3 layers) ---------- */
       var detailEl = document.getElementById("detail");
       function esc(s) { return s; }
+      /* 詳細パネルは2か所ある：年表の上（従来）と個体一覧の中。選んだ入口に応じて出し分ける */
+      function activeDetailEl() {
+        if (state.detailTarget === "list") {
+          var le = document.getElementById("detail-list");
+          if (le) return le;
+        }
+        return detailEl;
+      }
       function renderDetail(ind) {
+        var listDetailEl = document.getElementById("detail-list");
         if (!ind) {
           detailEl.classList.add("hidden");
           detailEl.innerHTML = "";
+          if (listDetailEl) { listDetailEl.classList.add("hidden"); listDetailEl.innerHTML = ""; }
           return;
         }
-        detailEl.classList.remove("hidden");
-        detailEl.style.setProperty("--sw", colorOf(ind));
+        var targetEl = activeDetailEl();
+        [detailEl, listDetailEl].forEach(function (el) {
+          if (el && el !== targetEl) { el.classList.add("hidden"); el.innerHTML = ""; }
+        });
+        targetEl.classList.remove("hidden");
+        targetEl.style.setProperty("--sw", colorOf(ind));
         var zooDisp = indZoos(ind).length > 1 ? dispZoo(ind.zoo) + " → " + dispZoo(TRANSFER_TO[ind.number]) : dispZoo(ind.zoo);
 
         var ea = effArrival(ind), ed = effDeath(ind);
@@ -2069,15 +2085,16 @@
         html += '<details class="fold"><summary><span class="step">3</span>' + L("算出・推定と補足", "Derived estimates and supplements") + '<span class="hint">' + L("年齢からの逆算など", "Back-calculations from age, etc.") + "</span></summary>" +
           '<div class="fold-body">' + l3 + "</div></details>";
 
-        detailEl.innerHTML = html;
+        targetEl.innerHTML = html;
       }
-      function select(ind, scroll) {
+      function select(ind, scroll, target) {
         state.selectedKey = ind ? ind._key : null;
+        state.detailTarget = target === "list" ? "list" : "timeline";
         renderDetail(ind);
         document.querySelectorAll("[data-key]").forEach(function (el) {
           el.classList.toggle("selected", !!ind && el.dataset.key === ind._key);
         });
-        if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (scroll) activeDetailEl().scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
       /* ---------- timeline ---------- */
@@ -2266,6 +2283,11 @@
       listPanel.className = "zoo-panel";
       listPanel.id = "list-panel";
       listEl.appendChild(listPanel);
+      var listDetail = document.createElement("div");
+      listDetail.className = "detail detail-list hidden";
+      listDetail.id = "detail-list";
+      listDetail.setAttribute("aria-live", "polite");
+      listEl.appendChild(listDetail);
       listEl.appendChild(tabsEl);
       renderListPanel();
       }
@@ -2287,7 +2309,7 @@
           b.innerHTML = '<span class="chip-no">' + (ind.number === null || ind.number === undefined ? "—" : ind.number) + "</span>" +
             '<span class="chip-dot" style="background:' + colorOf(ind) + '"></span>' + dispName(ind);
           if (state.selectedKey === ind._key) b.classList.add("selected");
-          b.addEventListener("click", function () { select(ind, true); });
+          b.addEventListener("click", function () { select(ind, true, "list"); });
           chips.appendChild(b);
         });
         panelEl.appendChild(chips);
