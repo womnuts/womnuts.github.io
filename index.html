@@ -970,7 +970,6 @@
       <div class="toc-bar">
         <nav aria-label="目次 / Contents">
           <a href="#sec-poster" data-toc="sec-poster" data-i18n="toc-poster">全体図</a>
-          <a href="#sec-search" data-toc="sec-search" data-i18n="toc-search">検索</a>
           <a href="#sec-list" data-toc="sec-list" data-i18n="toc-list">個体一覧</a>
           <a href="#sec-family" data-toc="sec-family" data-i18n="toc-family">家系図</a>
           <a href="#sec-stats" data-toc="sec-stats" data-i18n="toc-stats">数字</a>
@@ -1036,49 +1035,13 @@
         <p class="poster-save-note" data-i18n="poster-save-note">アプリ内の表示では長押しや保存が効かないことがあります。その場合は、このページの公開リンクをスマホのブラウザ（ChromeやSafariなど）で開いてから保存してください。</p>
       </section>
 
-      <section id="sec-search" aria-labelledby="tl-h">
-        <h2 id="tl-h" data-i18n="tl-h">年表検索エンジン</h2>
-        <p class="sec-note" data-i18n="tl-note">園ごとにまとめて並べています。名前や帯を選ぶと、その個体の記録を検索して表示します。</p>
-
-        <div class="zoo-filter-bar">
-          <div class="filters filters-main" id="filters-main" role="group" data-i18n-aria="filters-aria" aria-label="園で絞り込み"></div>
-          <button type="button" class="zoo-filter-toggle" id="zoo-filter-toggle" aria-expanded="false" aria-controls="filters-zoos" data-i18n-aria="zoo-filter-toggle-aria" aria-label="園館の一覧を開く・閉じる"><span class="zoo-acc-icon" aria-hidden="true"></span></button>
-        </div>
-        <div class="filters filters-zoos hidden" id="filters-zoos" role="group" data-i18n-aria="filters-aria" aria-label="園で絞り込み"></div>
-        <div class="control-row">
-          <label class="search-box" data-i18n-text="search-label">名前で探す
-            <input type="search" id="name-search" data-i18n-ph="search-ph" placeholder="例：ウォレス" autocomplete="off" />
-          </label>
-          <div class="jump-bar" role="group" data-i18n-aria="jump-aria" aria-label="年代へジャンプ">
-            <span class="jump-label" data-i18n="jump-label">年代ジャンプ</span>
-            <button type="button" data-jump="1900" data-i18n="jump-1900">1900年代</button>
-            <button type="button" data-jump="1930" data-i18n="jump-1930">1930年代</button>
-            <button type="button" data-jump="1980" data-i18n="jump-1980">1980〜90年代（ピーク）</button>
-            <button type="button" data-jump="2000" data-i18n="jump-2000">2000年代以降</button>
-            <button type="button" data-jump="all" data-i18n="jump-all">全体</button>
-          </div>
-        </div>
-        <p class="showing" id="showing"></p>
-        <p class="no-results hidden" id="no-results" data-i18n="no-results">条件に合う個体が見つかりませんでした。名前の表記や、園の絞り込みを変えてみてください。</p>
-
-        <div class="detail" id="detail" aria-live="polite"></div>
-
-        <div style="height:16px"></div>
-        <div class="legend-bar">
-          <span class="legend-title" data-i18n="legend-title">出身地の色</span>
-          <ul class="origins" id="origins"></ul>
-        </div>
-        <div class="tl-scroll" id="tl-scroll">
-          <div class="tl-inner" id="tl-inner"></div>
-        </div>
-        <div class="tl-nobar-note" id="nobar-note"></div>
-      </section>
-
       <section id="sec-list" aria-labelledby="list-h">
         <h2 id="list-h" data-i18n="list-h">個体一覧</h2>
         <p class="sec-note" data-i18n="list-note">全頭を園ごとにまとめ、名前を選ぶと、その個体の詳細が年表の上に表示されます。</p>
         <div id="list"></div>
       </section>
+
+      <div class="detail hidden" id="detail" aria-live="polite"></div>
 
       <section id="sec-family" aria-labelledby="family-h">
         <h2 id="family-h" data-i18n="family-h">家系図</h2>
@@ -1672,11 +1635,8 @@
       var zooOrder = ["旭山動物園", "円山動物園", "恩賜上野動物園", "多摩動物公園", "金沢動物園", "茶臼山動物園", "東山動植物園", "天王寺動物園", "Satsukiyama DAYZOO", "ひびき動物ワールド", "四季の里旭志", "阿蘇カドリー・ドミニオン", "沖縄こどもの国", "姫路市立動物園", "不明"];
       individuals.forEach(function (ind) { if (zooOrder.indexOf(ind.zoo) === -1) zooOrder.push(ind.zoo); });
 
-      var state = { zoo: "ALL", selectedKey: null, query: "", detailTarget: "timeline" };
+      var state = { selectedKey: null, detailTarget: "shared" };
       var listZoo = null; /* 個体一覧で選択中の園タブ */
-      var barRows = [];
-      var nobarEl = null;
-      var noBar = [];
       function keyOf(ind, idx) { return ind.number === null || ind.number === undefined ? "x" + idx : "n" + ind.number; }
       individuals.forEach(function (ind, i) { ind._key = keyOf(ind, i); });
 
@@ -1719,61 +1679,10 @@
         }
       }
 
-      /* ---------- origins (compact, no counts) ---------- */
-      var originsEl = document.getElementById("origins");
-      function renderOrigins() {
-        originsEl.innerHTML = "";
-        DATA.legend.forEach(function (lg) {
-          var code = lg.origin_code === "?" ? null : lg.origin_code;
-          var li = document.createElement("li");
-          var nm = LANG === "en" ? (lg.origin_code === "?" ? "Unknown" : (ORIGIN_CODE_EN[lg.origin_code] || lg.origin_name)) : lg.origin_name;
-          li.innerHTML = '<span class="swatch" style="--sw:' + colorVar(code) + ';background:' + colorVar(code) + '"></span><span>' + nm + "</span>";
-          originsEl.appendChild(li);
-        });
-      }
-      /* ---------- filters (園館の一覧はアコーディオン: 初期状態は閉) ---------- */
-      var filtersMainEl = document.getElementById("filters-main");
-      var filtersZoosEl = document.getElementById("filters-zoos");
-      var zooFilterToggle = document.getElementById("zoo-filter-toggle");
-      function syncFilterPressed() {
-        [filtersMainEl, filtersZoosEl].forEach(function (box) {
-          if (!box) return;
-          Array.prototype.forEach.call(box.children, function (c) {
-            if (c.dataset && c.dataset.zoo) c.setAttribute("aria-pressed", c.dataset.zoo === state.zoo ? "true" : "false");
-          });
-        });
-      }
-      function addFilterBtn(label, value, container) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.textContent = label;
-        b.setAttribute("aria-pressed", state.zoo === value ? "true" : "false");
-        b.dataset.zoo = value;
-        b.addEventListener("click", function () {
-          state.zoo = value;
-          syncFilterPressed();
-          applyFilter();
-        });
-        container.appendChild(b);
-      }
-      function renderFilters() {
-        filtersMainEl.innerHTML = "";
-        filtersZoosEl.innerHTML = "";
-        addFilterBtn(L("全園", "All zoos"), "ALL", filtersMainEl);
-        zooOrder.forEach(function (z) { if (z !== "不明") addFilterBtn(dispZoo(z), z, filtersZoosEl); });
-      }
-      if (zooFilterToggle && filtersZoosEl) {
-        zooFilterToggle.addEventListener("click", function () {
-          var open = zooFilterToggle.getAttribute("aria-expanded") === "true";
-          zooFilterToggle.setAttribute("aria-expanded", open ? "false" : "true");
-          filtersZoosEl.classList.toggle("hidden", open);
-        });
-      }
-
       /* ---------- detail (3 layers) ---------- */
       var detailEl = document.getElementById("detail");
       function esc(s) { return s; }
-      /* 詳細パネルは2か所ある：年表の上（従来）と個体一覧の中。選んだ入口に応じて出し分ける */
+      /* 詳細パネルは2か所ある：共通パネル（個体一覧と家系図の間）と個体一覧の中。選んだ入口に応じて出し分ける */
       function activeDetailEl() {
         if (state.detailTarget === "list") {
           var le = document.getElementById("detail-list");
@@ -1908,7 +1817,7 @@
       }
       function select(ind, scroll, target) {
         state.selectedKey = ind ? ind._key : null;
-        state.detailTarget = target === "list" ? "list" : "timeline";
+        state.detailTarget = target === "list" ? "list" : "shared";
         renderDetail(ind);
         document.querySelectorAll("[data-key]").forEach(function (el) {
           el.classList.toggle("selected", !!ind && el.dataset.key === ind._key);
@@ -1916,158 +1825,7 @@
         if (scroll) activeDetailEl().scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
-      /* ---------- timeline ---------- */
-      function buildTimelineAndList() {
-      var tlInner = document.getElementById("tl-inner");
-      tlInner.innerHTML = "";
-      tlInner.style.width = (LABEL_W + TL_W + 30) + "px";
-
-      var axis = document.createElement("div");
-      axis.className = "tl-axis";
-      var corner = document.createElement("div");
-      corner.className = "corner";
-      corner.style.width = LABEL_W + "px";
-      corner.textContent = L("名前（選ぶと詳細）", "Name (select for details)");
-      axis.appendChild(corner);
-      for (var y = START_YEAR; y <= END_YEAR; y += 10) {
-        var tick = document.createElement("div");
-        tick.className = "tick";
-        tick.style.left = xOf(y) + "px";
-        tick.textContent = y;
-        axis.appendChild(tick);
-      }
-      tlInner.appendChild(axis);
-
-      var grid = document.createElement("div");
-      grid.className = "tl-grid";
-      grid.style.left = "0";
-      grid.style.width = tlInner.style.width;
-      for (var gy = START_YEAR; gy <= END_YEAR; gy += 5) {
-        var gl = document.createElement("div");
-        gl.className = "gl" + (gy % 10 === 0 ? " decade" : "");
-        gl.style.left = xOf(gy) + "px";
-        grid.appendChild(gl);
-      }
-      tlInner.appendChild(grid);
-
-      barRows = individuals.filter(function (i) { return !!effArrival(i); });
-      var tlRows = individuals.filter(function (i) { return !!effArrival(i) || i.period_unknown || i.whereabouts_unknown; });
-      /* 園を移った個体は移動日を境に帯を分け、移動前・移動後の両方の園に1行ずつ出す（詳細は同じ個体のものを開く） */
-      function entriesOf(ind) {
-        var to = TRANSFER_TO[ind.number];
-        if (to && ind.official_transfer && effArrival(ind)) {
-          return [
-            { ind: ind, zoo: ind.zoo, start: effArrival(ind), end: ind.official_transfer, aliveTag: false },
-            { ind: ind, zoo: to, start: ind.official_transfer, end: effDeath(ind), aliveTag: isAlive(ind) }
-          ];
-        }
-        return [{ ind: ind, zoo: ind.zoo, start: effArrival(ind), end: effDeath(ind), aliveTag: isAlive(ind) }];
-      }
-      var tlEntries = [];
-      tlRows.forEach(function (ind) { entriesOf(ind).forEach(function (e) { tlEntries.push(e); }); });
-      zooOrder.forEach(function (zoo) {
-        var rows = tlEntries.filter(function (e) { return e.zoo === zoo; });
-        if (!rows.length) return;
-        var gh = document.createElement("div");
-        gh.className = "tl-group-head";
-        gh.dataset.group = zoo;
-        gh.innerHTML = "<span>" + dispZoo(zoo) + '<span class="gcount">' + rows.length + L("頭", "") + "</span></span>";
-        tlInner.appendChild(gh);
-
-        rows.forEach(function (entry) {
-          var ind = entry.ind;
-          var row = document.createElement("div");
-          row.className = "tl-row";
-          row.dataset.group = zoo;
-          row.dataset.key = ind._key;
-          row.dataset.scope = "seg";
-
-          var label = document.createElement("div");
-          label.className = "tl-label";
-          label.style.width = LABEL_W + "px";
-          label.setAttribute("role", "button");
-          label.setAttribute("tabindex", "0");
-          label.title = dispName(ind) + L("の詳細", " — details");
-          var span = confirmedSpan(ind);
-          label.innerHTML = '<span class="l1"><span class="no">' + (ind.number === null || ind.number === undefined ? "—" : ind.number) + "</span>" +
-            '<span class="dot" style="background:' + colorOf(ind) + '"></span>' +
-            '<span class="nm">' + dispName(ind) + '</span><span class="sx">' + sexShort(ind.sex) + "</span></span>" +
-            '<span class="l2">' + span + "</span>";
-          label.addEventListener("click", function () { select(ind, true); });
-          label.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(ind, true); } });
-          row.appendChild(label);
-
-          var ea = entry.start, ed = entry.end;
-          if (ea) {
-            var a = parseDate(ea, false);
-            var d = parseDate(ed, true);
-            var bar = document.createElement("button");
-            bar.type = "button";
-            bar.className = "bar";
-            bar.dataset.key = ind._key;
-            bar.style.setProperty("--sw", colorOf(ind));
-            bar.style.background = colorOf(ind);
-            bar.style.left = xOf(a.frac) + "px";
-            bar.setAttribute("aria-label", dispName(ind) + "（" + dispZoo(entry.zoo) + "）" + fmtDate(ea) + " 〜 " + (ed ? (tf(ind, "death_display") || fmtDate(ed)) : (entry.aliveTag ? L("現在も飼育中", "still living") : L("終わりは未確定", "end not settled"))));
-            if (d.kind === "full" || d.kind === "month" || d.kind === "year" || d.kind === "before") {
-              bar.style.width = Math.max(6, (d.frac - a.frac) * PX) + "px";
-              if (deathIsSupp(ind)) {
-                bar.classList.add("supp-end");
-                bar.style.background = "linear-gradient(to right, " + colorOf(ind) + " calc(100% - 20px), transparent)";
-              }
-            } else {
-              bar.classList.add("open-end");
-              bar.style.background = "linear-gradient(to right, " + colorOf(ind) + " 45%, transparent 97%)";
-              bar.style.width = Math.max(60, xOf(END_YEAR) - xOf(a.frac)) + "px";
-            }
-            /* estimated ends: chart-reading estimates / derived / supplementary (not official) */
-            var odE = ind.official_dates || {};
-            var ddE = ind.derived_dates || {}, sdE = ind.supp_dates || {};
-            if (!odE.arrival && ind.arrival && (ind.uncertain || sdE.arrival || ddE.arrival)) bar.classList.add("est-start");
-            if (!isAlive(ind) && !odE.death && !deathIsSupp(ind) &&
-                (d.kind === "full" || d.kind === "month" || d.kind === "year" || d.kind === "before") &&
-                ((ind.death && ind.uncertain) || ddE.death || ind.death_before)) bar.classList.add("est-end");
-            bar.addEventListener("click", function () { select(ind, true); });
-            row.appendChild(bar);
-            if (entry.aliveTag) {
-              var tag = document.createElement("span");
-              tag.className = "bar-alive";
-              var bw = parseFloat(bar.style.width) || 60;
-              tag.style.left = (xOf(a.frac) + bw - 52) + "px";
-              tag.textContent = L("飼育中", "Living");
-              row.appendChild(tag);
-            }
-          } else {
-            var ph = document.createElement("div");
-            ph.className = "bar-unknown";
-            ph.style.left = (LABEL_W + 10) + "px";
-            ph.textContent = ind.whereabouts_unknown ? L("日本での消息不明", "Whereabouts unknown") : L("期間不明", "Period unknown");
-            ph.title = dispName(ind) + L("の詳細", " — details");
-            ph.addEventListener("click", function () { select(ind, true); });
-            row.appendChild(ph);
-          }
-          tlInner.appendChild(row);
-        });
-      });
-
-      /* no-bar note */
-      noBar = individuals.filter(function (i) { return !effArrival(i) && !i.period_unknown && !i.whereabouts_unknown; });
-      nobarEl = document.getElementById("nobar-note");
-      if (noBar.length) {
-        nobarEl.innerHTML = L("帯を引いていない個体（", "Individuals without a bar (") + noBar.length + L("件）：", "): ") +
-          noBar.map(function (i) {
-            return '<button type="button" data-nobar="' + i._key + '">' + (i.number === null || i.number === undefined ? L("番号なし", "No number") : (LANG === "en" ? "No. " + i.number : i.number + "番")) + " " + dispName(i) + "（" + dispZoo(i.zoo) + "）</button>";
-          }).join(L("、", ", ")) + L("。名前を選ぶと詳細を表示します。", ". Select a name to see the details.");
-        nobarEl.querySelectorAll("[data-nobar]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var ind = individuals.filter(function (i) { return i._key === b.dataset.nobar; })[0];
-            select(ind, true);
-          });
-        });
-      } else {
-        nobarEl.classList.add("hidden");
-      }
-
+      function buildList() {
       /* ---------- individual list: zoo tabs + panel (月別カレンダーと同じ考え方) ---------- */
       var listEl = document.getElementById("list");
       listEl.innerHTML = "";
@@ -2134,79 +1892,14 @@
         panelEl.appendChild(chips);
       }
 
-      /* ---------- filter apply ---------- */
-      var showingEl = document.getElementById("showing");
+      /* ---------- list tabs: 選択中タブの pressed 同期 ---------- */
       var byKey = {};
       individuals.forEach(function (i) { byKey[i._key] = i; });
-      var noResultsEl = document.getElementById("no-results");
-      function matchesQuery(ind) { if (!state.query) return true; var q = state.query.toLowerCase(); return ind.name.indexOf(state.query) !== -1 || (NAME_EN[ind.number] || "").toLowerCase().indexOf(q) !== -1; }
-      function matchesFilter(ind) {
-        if (state.zoo !== "ALL" && indZoos(ind).indexOf(state.zoo) === -1) return false;
-        return matchesQuery(ind);
-      }
       function applyFilter() {
-        var visibleGroups = {};
-        var visibleCounts = {};
-        /* 個体一覧の園タブ：絞り込み・検索中は該当する園のタブだけを残す。選択中の園に該当がなければ、最初の該当園に切り替えて結果が見えるようにする */
-        var filtering = state.zoo !== "ALL" || !!state.query;
-        var zooHasMatch = {};
-        zooOrder.forEach(function (zoo) {
-          zooHasMatch[zoo] = individuals.some(function (i) { return i.zoo === zoo && matchesFilter(i); });
-        });
-        if (filtering && listZoo && !zooHasMatch[listZoo]) {
-          var firstMatch = zooOrder.filter(function (zoo) { return zooHasMatch[zoo]; })[0];
-          if (firstMatch) { listZoo = firstMatch; renderListPanel(); }
-        }
         document.querySelectorAll("[data-list-tab]").forEach(function (b) {
-          b.classList.toggle("hidden", filtering && !zooHasMatch[b.dataset.listTab]);
           b.setAttribute("aria-pressed", b.dataset.listTab === listZoo ? "true" : "false");
         });
-        var listPanelEl = document.getElementById("list-panel");
-        if (listPanelEl) listPanelEl.classList.toggle("hidden", filtering && !zooOrder.some(function (zoo) { return zooHasMatch[zoo]; }));
-        document.querySelectorAll("[data-group][data-key]").forEach(function (el) {
-          var ind = byKey[el.dataset.key];
-          if (!ind) { el.classList.add("hidden"); return; }
-          var show;
-          if (el.dataset.scope === "seg") {
-            /* 年表の帯は行ごとの園で判定する（移動で分けた帯は、それぞれの園の行だけが残る） */
-            show = matchesQuery(ind) && (state.zoo === "ALL" || el.dataset.group === state.zoo);
-            if (show) { visibleGroups[el.dataset.group] = true; visibleCounts[el.dataset.group] = (visibleCounts[el.dataset.group] || 0) + 1; }
-          } else {
-            show = matchesFilter(ind);
-          }
-          el.classList.toggle("hidden", !show);
-        });
-        document.querySelectorAll(".tl-group-head").forEach(function (el) {
-          el.classList.toggle("hidden", !visibleGroups[el.dataset.group]);
-          /* 見出しの頭数は、いま表示されている行の数に合わせる（絞り込み中も全体数のままにしない） */
-          var gc = el.querySelector(".gcount");
-          if (gc) gc.textContent = (visibleCounts[el.dataset.group] || 0) + L("頭", "");
-        });
-        var n = individuals.filter(matchesFilter).length;
-        var nb = barRows.filter(matchesFilter).length;
-        var label = state.zoo === "ALL" ? L("全園", "All zoos") : dispZoo(state.zoo);
-        if (state.query) label += LANG === "en" ? " · search “" + state.query + "”" : " ・ 「" + state.query + "」で検索";
-        showingEl.textContent = LANG === "en" ? label + ": " + n + " individuals, " + nb + " with bars in the timeline" : label + "：" + n + "件中、年表に帯表示 " + nb + "頭";
-        nobarEl.classList.toggle("hidden", state.zoo !== "ALL" || !!state.query || !noBar.length);
-        noResultsEl.classList.toggle("hidden", n !== 0);
       }
-
-      /* ---------- name search ---------- */
-      var searchInput = document.getElementById("name-search");
-      searchInput.addEventListener("input", function () {
-        state.query = searchInput.value.trim();
-        applyFilter();
-      });
-
-      /* ---------- decade jump ---------- */
-      var tlScroll = document.getElementById("tl-scroll");
-      document.querySelectorAll("[data-jump]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var v = b.getAttribute("data-jump");
-          var left = v === "all" ? 0 : Math.max(0, xOf(+v) - LABEL_W);
-          tlScroll.scrollTo({ left: left, behavior: "smooth" });
-        });
-      });
 
       /* ---------- family tree: open the same detail panel ---------- */
       document.addEventListener("click", function (e) {
@@ -2417,9 +2110,7 @@
       }
       function buildAll() {
         renderCurrentCount();
-        renderOrigins();
-        renderFilters();
-        buildTimelineAndList();
+        buildList();
         renderRankings();
         renderAnniversaries();
         renderDetail(state.selectedKey ? byKey[state.selectedKey] : null);
