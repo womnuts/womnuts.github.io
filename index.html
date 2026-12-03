@@ -690,15 +690,17 @@
         background: var(--bg-raise); color: var(--ink); border: 1px solid var(--line-strong);
       }
       .lb-close:hover { border-color: var(--wine); color: var(--wine-deep); }
-      .lb-scroll {
-        flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch;
-        padding: 12px 12px 24px; cursor: grab;
+      .lb-stage {
+        flex: 1 1 auto; position: relative; overflow: hidden;
+        touch-action: none; cursor: grab;
       }
-      .lb-scroll.dragging { cursor: grabbing; }
-      .lb-scroll img {
-        display: block; margin: 0 auto; width: auto; max-width: none; height: auto;
+      .lb-stage.dragging { cursor: grabbing; }
+      .lb-stage img {
+        position: absolute; left: 0; top: 0;
+        width: auto; max-width: none; height: auto;
         background: var(--bg-raise); border-radius: 6px;
-        -webkit-user-drag: none; user-select: none;
+        transform-origin: 0 0;
+        -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none;
       }
       .poster-fig figcaption { font-size: 0.83rem; color: var(--ink-soft); margin-top: 8px; }
       .poster-actions {
@@ -1477,7 +1479,7 @@
       <div class="lb-bar">
         <button type="button" class="lb-close" id="lb-close" data-i18n="lb-close">閉じる</button>
       </div>
-      <div class="lb-scroll" id="lb-scroll">
+      <div class="lb-stage" id="lb-stage">
         <img id="lb-img" src="assets/timeline-poster.png" width="3000" height="5666" alt="" draggable="false" />
       </div>
     </div>
@@ -2467,20 +2469,77 @@
         });
       })();
 
-      /* ---------- poster lightbox ---------- */
+      /* ---------- poster lightbox（画面に収まる大きさで開き、ピンチで拡大・縮小、ドラッグで移動） ---------- */
       (function () {
         var openBtn = document.getElementById("poster-open");
         var box = document.getElementById("poster-lightbox");
         var closeBtn = document.getElementById("lb-close");
         var lbImg = document.getElementById("lb-img");
-        var lbScroll = document.getElementById("lb-scroll");
-        if (!openBtn || !box) return;
+        var stage = document.getElementById("lb-stage");
+        if (!openBtn || !box || !lbImg || !stage) return;
+
+        var INSET = 12; /* 画像と画面端の余白 */
+        var scale = 1, fitScale = 1, maxScale = 1, tx = 0, ty = 0;
+        var pointers = {};
+        var pointerCount = 0;
+        var pinch = null;
+        var downInfo = null;
+        var lastTapAt = 0;
+
+        function natW() { return lbImg.naturalWidth || 3000; }
+        function natH() { return lbImg.naturalHeight || 5666; }
+        function stageRect() { return stage.getBoundingClientRect(); }
+
+        function computeFit() {
+          var r = stageRect();
+          fitScale = Math.min((r.width - INSET * 2) / natW(), (r.height - INSET * 2) / natH());
+          maxScale = Math.max(fitScale * 8, 1);
+          if (scale < fitScale) scale = fitScale;
+          if (scale > maxScale) scale = maxScale;
+        }
+        function clampPan() {
+          var r = stageRect();
+          var vw = r.width - INSET * 2, vh = r.height - INSET * 2;
+          var w = natW() * scale, h = natH() * scale;
+          if (w <= vw) tx = INSET + (vw - w) / 2;
+          else tx = Math.min(INSET, Math.max(INSET + vw - w, tx));
+          if (h <= vh) ty = INSET + (vh - h) / 2;
+          else ty = Math.min(INSET, Math.max(INSET + vh - h, ty));
+        }
+        function apply() {
+          clampPan();
+          lbImg.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+        }
+        function resetView() {
+          computeFit();
+          scale = fitScale;
+          tx = 0; ty = 0;
+          apply(); /* 等倍フィットでは clampPan が中央寄せする */
+        }
+        function zoomAt(cx, cy, newScale) {
+          newScale = Math.min(maxScale, Math.max(fitScale, newScale));
+          var ix = (cx - tx) / scale, iy = (cy - ty) / scale;
+          scale = newScale;
+          tx = cx - ix * scale;
+          ty = cy - iy * scale;
+          apply();
+        }
+        function onImage(x, y) {
+          return x >= tx && x <= tx + natW() * scale && y >= ty && y <= ty + natH() * scale;
+        }
+        function pointerList() {
+          var pts = [];
+          for (var k in pointers) { if (Object.prototype.hasOwnProperty.call(pointers, k)) pts.push(pointers[k]); }
+          return pts;
+        }
+
         function openLb() {
           var thumb = openBtn.querySelector("img");
-          if (thumb && lbImg) lbImg.alt = thumb.alt || "";
+          if (thumb) lbImg.alt = thumb.alt || "";
           box.classList.remove("hidden");
           document.body.style.overflow = "hidden";
-          if (lbScroll) { lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0; }
+          pointers = {}; pointerCount = 0; pinch = null; downInfo = null; lastTapAt = 0;
+          resetView();
           if (closeBtn) closeBtn.focus();
         }
         function closeLb() {
@@ -2490,24 +2549,81 @@
         }
         openBtn.addEventListener("click", openLb);
         closeBtn.addEventListener("click", closeLb);
-        /* 原寸表示の画像をマウスでつかんでパンできるようにする（タッチは通常スクロール） */
-        if (lbScroll) {
-          var drag = null;
-          lbScroll.addEventListener("pointerdown", function (e) {
-            if (e.pointerType !== "mouse" || e.button !== 0) return;
-            drag = { x: e.clientX, y: e.clientY, sl: lbScroll.scrollLeft, st: lbScroll.scrollTop };
-            lbScroll.classList.add("dragging");
-          });
-          window.addEventListener("pointermove", function (e) {
-            if (!drag) return;
-            lbScroll.scrollLeft = drag.sl - (e.clientX - drag.x);
-            lbScroll.scrollTop = drag.st - (e.clientY - drag.y);
-          });
-          window.addEventListener("pointerup", function () {
-            drag = null;
-            lbScroll.classList.remove("dragging");
-          });
+
+        stage.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+          pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+          pointerCount++;
+          if (pointerCount === 1) {
+            downInfo = { x: e.clientX, y: e.clientY, t: Date.now() };
+            pinch = null;
+          } else if (pointerCount === 2) {
+            var pts = pointerList();
+            pinch = { d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) };
+            downInfo = null;
+          }
+          stage.classList.add("dragging");
+        });
+        stage.addEventListener("pointermove", function (e) {
+          var p = pointers[e.pointerId];
+          if (!p) return;
+          var dx = e.clientX - p.x, dy = e.clientY - p.y;
+          p.x = e.clientX; p.y = e.clientY;
+          if (pointerCount === 1) {
+            tx += dx; ty += dy;
+            apply();
+          } else if (pointerCount === 2 && pinch) {
+            var pts = pointerList();
+            if (pts.length === 2) {
+              var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+              var r = stageRect();
+              var mx = (pts[0].x + pts[1].x) / 2 - r.left;
+              var my = (pts[0].y + pts[1].y) / 2 - r.top;
+              if (pinch.d > 0 && d > 0) zoomAt(mx, my, scale * d / pinch.d);
+              pinch.d = d;
+            }
+          }
+        });
+        function endPointer(e) {
+          if (!pointers[e.pointerId]) return;
+          delete pointers[e.pointerId];
+          pointerCount--;
+          if (pointerCount < 2) pinch = null;
+          if (pointerCount > 0) { downInfo = null; return; }
+          stage.classList.remove("dragging");
+          if (!downInfo) return;
+          var moved = Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y);
+          var dt = Date.now() - downInfo.t;
+          downInfo = null;
+          if (moved >= 8 || dt >= 500) return;
+          var r = stageRect();
+          var x = e.clientX - r.left, y = e.clientY - r.top;
+          if (!onImage(x, y)) { closeLb(); return; } /* 背景タップで閉じる */
+          var now = Date.now();
+          if (now - lastTapAt < 350) { /* ダブルタップでフィット／拡大を切り替え */
+            lastTapAt = 0;
+            if (scale > fitScale * 1.05) resetView();
+            else zoomAt(x, y, Math.min(maxScale, fitScale * 3));
+          } else {
+            lastTapAt = now;
+          }
         }
+        stage.addEventListener("pointerup", endPointer);
+        stage.addEventListener("pointercancel", endPointer);
+        stage.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          var r = stageRect();
+          zoomAt(e.clientX - r.left, e.clientY - r.top, scale * Math.exp(-e.deltaY * 0.0016));
+        }, { passive: false });
+        stage.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+        window.addEventListener("resize", function () {
+          if (box.classList.contains("hidden")) return;
+          var ratio = fitScale > 0 ? scale / fitScale : 1;
+          computeFit();
+          scale = Math.min(maxScale, Math.max(fitScale, fitScale * ratio));
+          apply();
+        });
         box.addEventListener("click", function (e) { if (e.target === box) closeLb(); });
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && !box.classList.contains("hidden")) closeLb();
