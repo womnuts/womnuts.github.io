@@ -364,6 +364,19 @@
       @media (max-width: 640px) {
         .cal-panel { padding: 10px 8px 12px; }
       }
+      /* ---------- monthly calendar list accordion (件数は残して一覧だけ畳む, 他のアコーディオンと同じ操作感) ---------- */
+      .cal-list-acc-head {
+        cursor: pointer; list-style: none;
+        display: flex; align-items: center; gap: 10px;
+        padding: 2px 0 4px; min-height: 2.25rem;
+      }
+      .cal-list-acc-head::-webkit-details-marker { display: none; }
+      .cal-list-acc-head .cal-count { flex: 0 1 auto; margin: 0; }
+      .cal-list-acc-head:hover .cal-count b { color: var(--wine-deep); }
+      .cal-list-acc-head:hover .zoo-acc-icon { border-color: var(--wine); }
+      .cal-list-acc-head:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 2px; }
+      details[open] > .cal-list-acc-head .zoo-acc-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+      .cal-list-acc-body { padding-top: 2px; }
 
       /* ---------- how to read ---------- */
       .howto {
@@ -2607,6 +2620,7 @@
 
       /* ---------- monthly anniversary calendar: same official dates as the header box, grouped by month ---------- */
       var calMonth = new Date().getMonth() + 1;
+      var calListOpen = true;
       function renderCalendar() {
         var bodyEl = document.getElementById("cal-body");
         if (!bodyEl) return;
@@ -2737,6 +2751,7 @@
             btn.addEventListener("click", function () {
               if (calMonth === m) return;
               calMonth = m;
+              calListOpen = true;
               renderCalendar();
             });
             tabs.appendChild(btn);
@@ -2748,34 +2763,49 @@
         var selList = byMonth(full, calMonth);
         var selMoList = byMonth(monthOnly, calMonth);
         var selTotal = selList.length + selMoList.length;
-        var countEl = document.createElement("p");
+        var acc = document.createElement("details");
+        acc.className = "cal-list-acc";
+        acc.open = calListOpen;
+        acc.addEventListener("toggle", function () { calListOpen = acc.open; });
+        var accHead = document.createElement("summary");
+        accHead.className = "cal-list-acc-head";
+        var countEl = document.createElement("span");
         countEl.className = "cal-count";
         var b = document.createElement("b");
         b.textContent = LANG === "en" ? MONTHS_EN[calMonth - 1] : calMonth + "月";
         countEl.appendChild(b);
         countEl.appendChild(document.createTextNode(L("の記念日は ", " — ") + selTotal + L("件です。", selTotal === 1 ? " anniversary." : " anniversaries.")));
-        panel.appendChild(countEl);
+        accHead.appendChild(countEl);
+        var accIcon = document.createElement("span");
+        accIcon.className = "zoo-acc-icon";
+        accIcon.setAttribute("aria-hidden", "true");
+        accHead.appendChild(accIcon);
+        acc.appendChild(accHead);
+        var accBody = document.createElement("div");
+        accBody.className = "cal-list-acc-body";
         if (!selTotal) {
           var ep = document.createElement("p");
           ep.className = "cal-empty";
           ep.textContent = L("この月に、確定した日付の記念日はありません。", "No confirmed anniversaries fall in this month.");
-          panel.appendChild(ep);
+          accBody.appendChild(ep);
         } else {
           var listEl = document.createElement("div");
           listEl.className = "cal-list";
           selList.forEach(function (ev) { listEl.appendChild(makeRow(ev, false)); });
-          panel.appendChild(listEl);
+          accBody.appendChild(listEl);
           if (selMoList.length) {
             var head = document.createElement("p");
             head.className = "cal-monthonly-head";
             head.textContent = L("日付は月までしか分からない記念日", "Known only to the month (the day is not confirmed)");
-            panel.appendChild(head);
+            accBody.appendChild(head);
             var moEl = document.createElement("div");
             moEl.className = "cal-list";
             selMoList.forEach(function (ev) { moEl.appendChild(makeRow(ev, true)); });
-            panel.appendChild(moEl);
+            accBody.appendChild(moEl);
           }
         }
+        acc.appendChild(accBody);
+        panel.appendChild(acc);
         bodyEl.appendChild(panel);
       }
 
