@@ -624,10 +624,25 @@
       }
       .chip-group {
         background: var(--bg-raise); border: 1px solid var(--line); border-radius: 10px;
-        padding: 9px 11px 10px;
+        padding: 0;
       }
-      .chip-group-head { margin: 0 0 6px; font-size: 0.88rem; font-weight: 900; display: flex; align-items: baseline; gap: 7px; }
-      .chip-group-head .chip-count { font-size: 0.74rem; font-weight: 500; color: var(--ink-faint); }
+      /* ---------- individual list zoo groups (accordion, 沿革と同じ操作感) ---------- */
+      .chip-acc-head {
+        cursor: pointer; list-style: none;
+        display: flex; align-items: center; gap: 7px;
+        padding: 9px 11px; min-height: 2.75rem;
+        font-size: 0.88rem; font-weight: 900; line-height: 1.45;
+      }
+      .chip-acc-head::-webkit-details-marker { display: none; }
+      .chip-acc-head .chip-group-title { flex: 0 1 auto; }
+      .chip-acc-head .chip-count { font-size: 0.74rem; font-weight: 500; color: var(--ink-faint); white-space: nowrap; }
+      .chip-acc-head .zoo-acc-icon { margin-left: auto; }
+      .chip-acc-head:hover .chip-group-title { color: var(--wine-deep); }
+      .chip-acc-head:hover .zoo-acc-icon { border-color: var(--wine); }
+      .chip-acc-head:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+      details[open] > .chip-acc-head { border-bottom: 1px solid var(--line); }
+      details[open] > .chip-acc-head .zoo-acc-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+      .chip-acc-body { padding: 9px 11px 10px; }
       .chips { display: flex; flex-wrap: wrap; gap: 5px; }
       .chip {
         display: inline-flex; align-items: center; gap: 5px;
@@ -2218,19 +2233,22 @@
         nobarEl.classList.add("hidden");
       }
 
-      /* ---------- compact chip list (grouped by zoo, name-only chips) ---------- */
+      /* ---------- compact chip list (grouped by zoo, name-only chips; each zoo is an accordion, open by default) ---------- */
       var listEl = document.getElementById("list");
       listEl.innerHTML = "";
       zooOrder.forEach(function (zoo) {
         var members = individuals.filter(function (i) { return i.zoo === zoo; });
         if (!members.length) return;
-        var group = document.createElement("div");
-        group.className = "chip-group";
+        var group = document.createElement("details");
+        group.className = "chip-group chip-acc";
+        group.open = true;
         group.dataset.listGroup = zoo;
-        var head = document.createElement("h3");
-        head.className = "chip-group-head";
-        head.innerHTML = dispZoo(zoo) + '<span class="chip-count">' + members.length + L("頭", "") + "</span>";
+        var head = document.createElement("summary");
+        head.className = "chip-acc-head";
+        head.innerHTML = '<span class="chip-group-title">' + dispZoo(zoo) + '</span><span class="chip-count">' + members.length + L("頭", "") + '</span><span class="zoo-acc-icon" aria-hidden="true"></span>';
         group.appendChild(head);
+        var body = document.createElement("div");
+        body.className = "chip-acc-body";
         var chips = document.createElement("div");
         chips.className = "chips";
         members.forEach(function (ind) {
@@ -2245,7 +2263,8 @@
           b.addEventListener("click", function () { select(ind, true); });
           chips.appendChild(b);
         });
-        group.appendChild(chips);
+        body.appendChild(chips);
+        group.appendChild(body);
         listEl.appendChild(group);
       });
       }
@@ -2285,6 +2304,8 @@
             if (!c.classList.contains("hidden")) any = true;
           });
           g.classList.toggle("hidden", !any);
+          /* 絞り込み・検索中は、該当する園のアコーディオンを開いて結果が見えるようにする */
+          if (any && (state.zoo !== "ALL" || state.query) && "open" in g) g.open = true;
         });
         var n = individuals.filter(matchesFilter).length;
         var nb = barRows.filter(matchesFilter).length;
