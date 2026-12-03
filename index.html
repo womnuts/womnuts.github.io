@@ -2233,7 +2233,7 @@
         nobarEl.classList.add("hidden");
       }
 
-      /* ---------- compact chip list (grouped by zoo, name-only chips; each zoo is an accordion, open by default) ---------- */
+      /* ---------- compact chip list (grouped by zoo, name-only chips; each zoo is an accordion, closed by default) ---------- */
       var listEl = document.getElementById("list");
       listEl.innerHTML = "";
       zooOrder.forEach(function (zoo) {
@@ -2241,7 +2241,6 @@
         if (!members.length) return;
         var group = document.createElement("details");
         group.className = "chip-group chip-acc";
-        group.open = true;
         group.dataset.listGroup = zoo;
         var head = document.createElement("summary");
         head.className = "chip-acc-head";
@@ -2641,7 +2640,7 @@
 
       /* ---------- monthly anniversary calendar: same official dates as the header box, grouped by month ---------- */
       var calMonth = new Date().getMonth() + 1;
-      var calListOpen = true;
+      var calListOpen = false;
       function renderCalendar() {
         var bodyEl = document.getElementById("cal-body");
         if (!bodyEl) return;
@@ -2772,7 +2771,6 @@
             btn.addEventListener("click", function () {
               if (calMonth === m) return;
               calMonth = m;
-              calListOpen = true;
               renderCalendar();
             });
             tabs.appendChild(btn);
