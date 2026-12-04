@@ -190,6 +190,19 @@
       .lens p{margin:0;font-size:15px}
       .lens p + p{margin-top:8px}
 
+      /* ecological relationships */
+      .eco-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:6px}
+      .eco{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+      .eco.wide{grid-column:1/-1}
+      .eco h4{font-family:"Shippori Mincho B1",serif;font-size:19px;font-weight:800;margin:0 0 2px;line-height:1.45}
+      .eco .latin{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}
+      .eco .rel{display:inline-block;font-size:12px;font-weight:900;color:var(--moss);letter-spacing:.05em;border:1.5px solid var(--moss);border-radius:999px;padding:1px 12px;margin-bottom:10px}
+      .eco p{margin:0;font-size:14.5px}
+      .eco.human{background:var(--forest-deep);color:var(--hero-ink);border:none}
+      .eco.human .latin{color:#b9c6da}
+      .eco.human .rel{color:var(--gold-bright);border-color:var(--gold-bright)}
+      .eco.human .extlink{color:var(--gold-bright);border-bottom-color:rgba(227,184,98,.55)}
+
 
       /* external source links */
       .extlink{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ochre);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
@@ -264,7 +277,8 @@
       @media (max-width:760px){
         .sign-row,.plush-story{grid-template-columns:1fr}
         .plush-price{text-align:left}
-        .species,.bases,.orgs,.duo,.books,.lens-grid{grid-template-columns:1fr}
+        .species,.bases,.orgs,.duo,.books,.lens-grid,.eco-grid{grid-template-columns:1fr}
+        .eco.wide{grid-column:auto}
         .famous{grid-template-columns:1fr}
         .person.star{grid-template-columns:1fr}
         .region{grid-template-columns:1fr}
@@ -313,6 +327,7 @@
           <a class="toc-sub" href="#australia" data-i18n="toc-australia">本国3種とキタケバナの回復</a>
           <a class="toc-sub" href="#evolution" data-i18n="toc-evolution">進化と親戚たち</a>
           <a class="toc-sub" href="#world" data-i18n="toc-world">世界の飼育の地図</a>
+          <a class="toc-sub" href="#ecology" data-i18n="toc-ecology">生態系のつながり</a>
           <a class="toc-sub" href="#wild-death" data-i18n="toc-wild-death">野生の死因</a>
         </div>
         <div class="toc-group">
@@ -491,6 +506,69 @@
         </div>
 
         <div class="note" data-i18n="world-note"><b>野外に定着した個体群は、どこにもない。</b>19世紀の「順化」の時代、多くの動物が世界各地の野外に放たれたが、ウォンバットは放たれなかった。豪州外のウォンバットは、いまもすべて人の管理のもとで暮らしている。</div>
+      </section>
+
+      <section class="subsec" id="ecology">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="eco-h">生態系のつながり ― ウォンバットと関わる生き物たち</h3><p data-i18n="eco-sub">巣穴を介して、食う・食われるを介して。野生のウォンバットと特に関係の深い顔ぶれを、裏付けのあるものだけ抜粋する。</p></div></div>
+
+        <p data-i18n="eco-intro">ウォンバットは単独で暮らす動物だが、野生では決して独りではない。掘った巣穴は他の生き物の住まいになり、体は捕食者の糧になり、糞は菌の乗り物になる。ここでは、研究論文や研究機関の発表で裏付けの取れた関係の中から、特に関係の深いものを取り上げる。証拠の薄い話は、その旨を明記して分けてある。</p>
+
+        <div class="eco-grid">
+          <article class="eco">
+            <h4 data-i18n="eco1-h">ヒゼンダニ</h4>
+            <p class="latin" data-i18n="eco1-latin"><i>Sarcoptes scabiei</i> ／ 疥癬を引き起こすダニ</p>
+            <span class="rel" data-i18n="eco1-rel">寄生 ― 一番深い関係</span>
+            <p data-i18n="eco1-p">ウォンバットにとって最も深刻な相手。感染の主経路は体同士の接触ではなく、<strong>巣穴</strong>である。ウォンバットは1〜9日ごとに寝る巣穴を乗り換え、ダニは寝床の部屋に残って次の住人を待つ。「貸し手」としての習性が、そのまま弱点になっている。タスマニア中部では7年間で個体数が<strong>80%減</strong>り分布も55%縮小し、ナラウンタプ国立公園では<strong>94%減</strong>が記録された。ダニはヨーロッパの入植者とその家畜と一緒に持ち込まれたと考えられているが、系統の調査はまだ少なく、起源は完全には解けていない。</p>
+            <a class="extlink" href="https://royalsocietypublishing.org/rsbl/article/19/8/20230169/63345/Density-independent-decline-from-an" target="_blank" rel="noopener" data-i18n="eco1-src1">出典：Carver et al. 2023（Biology Letters）</a><a class="extlink" href="https://link.springer.com/article/10.1186/s13071-016-1578-2" target="_blank" rel="noopener" data-i18n="eco1-src2">出典：Fraser et al. 2016（起源の総説）</a>
+          </article>
+          <article class="eco">
+            <h4 data-i18n="eco2-h">ディンゴ</h4>
+            <p class="latin" data-i18n="eco2-latin"><i>Canis familiaris</i> ／ オーストラリアの野生イヌ</p>
+            <span class="rel" data-i18n="eco2-rel">捕食 ― 成体のほぼ唯一の天敵</span>
+            <p data-i18n="eco2-p">ミナミケバナにとって、成体を狙う<strong>唯一の主要な天敵</strong>とされる。その個体群の大半は全長5,500kmのドッグフェンスの南側にいて、ディンゴから少なくとも80年は隔てられてきた。キタケバナでは打撃が数字で残っている。エッピング・フォレストで2000〜01年に<strong>15〜20頭</strong>がディンゴに殺され、2002年にコロニーを囲む<strong>20kmの防護柵</strong>が作られた。わずか数十頭の個体群にとって、捕食はそのまま存亡だった。</p>
+            <a class="extlink" href="https://connectsci.au/am/article/48/1/AM25034/271911/Prey-naivety-in-southern-hairy-nosed-wombats" target="_blank" rel="noopener" data-i18n="eco2-src1">出典：Sansom et al. 2026（Australian Mammalogy）</a><a class="extlink" href="https://ielc.libguides.com/sdzg/factsheets/wombats/population" target="_blank" rel="noopener" data-i18n="eco2-src2">出典：サンディエゴ動物園ファクトシート</a>
+          </article>
+          <article class="eco">
+            <h4 data-i18n="eco3-h">巣穴の同居者たち</h4>
+            <p class="latin" data-i18n="eco3-latin">クロアシイワワラビー、コガタペンギン、ブッシュラット ほか</p>
+            <span class="rel" data-i18n="eco3-rel">片利共生 ― 住まいの借り手</span>
+            <p data-i18n="eco3-p">ウォンバットは意図せず「大家」になる。南オーストラリアのウェッジ島では、ミナミケバナの巣穴にカメラを向けた調査で<strong>11種</strong>の利用が記録され、クロアシイワワラビーは<strong>1,795回</strong>と、家主のウォンバット本人（1,674回）より多く映っていた。同居者には海鳥の<strong>コガタペンギン</strong>もいる。本土のウーマルガマでも、ブッシュラット、アジャイルアンテキヌス、レースモニター（オオトカゲ）などが巣穴で活発になり、その結びつきは<strong>山火事の後ほど強まった</strong>。巣穴の中は1日の温度変化が1℃未満（地上では約24℃）で、火災後の生態学的な避難所になりうる。</p>
+            <a class="extlink" href="https://www.publish.csiro.au/AM/AM15052" target="_blank" rel="noopener" data-i18n="eco3-src1">出典：Old et al.（Australian Mammalogy、ウェッジ島）</a><a class="extlink" href="https://academic.oup.com/jmammal/article/105/4/752/7675394" target="_blank" rel="noopener" data-i18n="eco3-src2">出典：Linley et al. 2024（Journal of Mammalogy）</a>
+          </article>
+          <article class="eco">
+            <h4 data-i18n="eco4-h">タスマニアデビル</h4>
+            <p class="latin" data-i18n="eco4-latin"><i>Sarcophilus harrisii</i> ／ タスマニアのみ</p>
+            <span class="rel" data-i18n="eco4-rel">捕食・死骸利用 ＋ 巣穴の借り手</span>
+            <p data-i18n="eco4-p">食べる側であり、借りる側でもある二重の関係。デビルは死骸をあさり、ときに生きた獲物も狩る肉食動物で、タスマニア州政府の資料ではウォンバットは好物のひとつに挙げられている。一方、メスが子を置く安全な巣として「<strong>しばしばウォンバットの巣穴</strong>」が使われる。ただし、デビルがウォンバットの個体数にどれほど影響しているかを測った研究はなく、関係の深さの割に、数字はまだない。</p>
+            <a class="extlink" href="https://nre.tas.gov.au/conservation/threatened-species-and-communities/lists-of-threatened-species/threatened-species-vertebrates/save-the-tasmanian-devil-program/about-the-tasmanian-devil?TermStoreId=1ef22625-cc38-467d-a034-f68dd2efbffc&TermSetId=c698e33e-0cc6-4c0a-bd03-6c81ac21cf06&TermId=9df1a5fa-8685-4042-944a-fac368e55a75" target="_blank" rel="noopener" data-i18n="eco4-src">出典：タスマニア州政府（デビルについて）</a>
+          </article>
+          <article class="eco">
+            <h4 data-i18n="eco5-h">菌根菌（トリュフ様の菌類）</h4>
+            <p class="latin" data-i18n="eco5-latin">植物の根と共生する菌類の仲間</p>
+            <span class="rel" data-i18n="eco5-rel">胞子の運び屋か ― 2026年の新発見</span>
+            <p data-i18n="eco5-p">いちばん新しい関係。2026年、ミナミケバナの糞から<strong>生きた菌根菌の成分</strong>が初めて見つかった。掘ったり食べたりする際に取り込まれた菌が、糞と一緒に運ばれて、植物の健康を支える――その可能性を示す最初の手がかりである。ただし研究はまだこの1件だけで、ポトルーやベトングのような「菌を食べて運ぶ専門家」と同じ扱いはできない。ウォンバットの行動範囲は狭いため運搬距離は短いが、糞の量そのものは多い。</p>
+            <a class="extlink" href="https://connectsci.au/am/article/48/3/AM25046/276254/The-southern-hairy-nosed-wombat-Lasiorhinus" target="_blank" rel="noopener" data-i18n="eco5-src1">出典：Norris 2026（Australian Mammalogy）</a><a class="extlink" href="https://www.scimex.org/newsfeed/southern-hairy-nosed-wombat-found-to-deliver-key-environmental-benefits" target="_blank" rel="noopener" data-i18n="eco5-src2">出典：ニューイングランド大学（SciMex配信）</a>
+          </article>
+          <article class="eco">
+            <h4 data-i18n="eco6-h">イネ科の草</h4>
+            <p class="latin" data-i18n="eco6-latin"><i>Poa</i> 属 ほか ／ 主食の植物たち</p>
+            <span class="rel" data-i18n="eco6-rel">食事 ― そして土づくりの相手</span>
+            <p data-i18n="eco6-p">食べる側と食べられる側の、毎日の関係。ヒメウォンバットの食事は最大で<strong>97%が草</strong>で、糞のDNA調査では<strong>209種</strong>の植物が検出された（多くは外来種だった）。関係は一方通行ではない。巣穴の周りでは短く刈られた「放牧の輪」が新芽を促し、掘り返しは土を柔らかくして水を通し、糞の窒素は草の被覆を増やす。なおキタケバナの生息地では、外来の<strong>バッフェルグラス</strong>が在来の草に置き換わることが脅威として挙げられ、除去が保全の仕事になっている。</p>
+            <a class="extlink" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11103767/" target="_blank" rel="noopener" data-i18n="eco6-src1">出典：Old et al. 2024（Ecology and Evolution、DNA調査）</a><a class="extlink" href="https://ielc.libguides.com/sdzg/factsheets/wombats/diet" target="_blank" rel="noopener" data-i18n="eco6-src2">出典：サンディエゴ動物園ファクトシート（食性）</a>
+          </article>
+          <article class="eco human wide">
+            <h4 data-i18n="eco7-h">人間</h4>
+            <p class="latin" data-i18n="eco7-latin"><i>Homo sapiens</i> ／ 世界中に分布し、ウォンバットの生息地にも進出</p>
+            <span class="rel" data-i18n="eco7-rel">生息地の改変・事故 ― そして保全</span>
+            <p data-i18n="eco7-p">他の動物と同じ書式で記すなら、人間はウォンバットにとって最も影響の大きい隣人である。車との衝突では、市民科学 WomSAT に2015〜19年だけで<strong>2,391件</strong>の死亡報告が寄せられた。川沿いの巣穴と牧草地を行き来するウォンバットは農地の柵を壊して衝突を招くが、実験では開閉式の「<strong>ウォンバットゲート</strong>」が締め出し型の柵よりうまく通行を調整した。疥癬のダニを持ち込んだ可能性のある側でもある。一方で、エッピング・フォレストの防護柵、巣穴フラップによる疥癬治療、新しい個体群への移送など、ウォンバットを守る最大の担い手もまた人間である。害する側と守る側を、同じ1種が兼ねている。</p>
+            <a class="extlink" href="https://ouci.dntb.gov.ua/works/7BwwyoJ4/" target="_blank" rel="noopener" data-i18n="eco7-src1">出典：Mayadunnage et al.（ロードキル集計）</a><a class="extlink" href="https://static1.squarespace.com/static/5d0991e19ea6e200018bdb37/t/60b9754dc4c90973c867303e/1622766930234/Managing+fence+damage+by+bare.pdf" target="_blank" rel="noopener" data-i18n="eco7-src2">出典：Borchard &amp; Wright（ウォンバットゲートの実験、PDF）</a>
+          </article>
+        </div>
+
+        <div class="note" data-i18n="eco-myth"><b>伝説と記録は分けておく。</b>2019〜20年の大火災のとき、「ウォンバットが他の動物を巣穴へ案内した」という話が広まったが、ファクトチェックでは<strong>虚偽</strong>と判定された。本当なのは「案内」ではなく、掘られた巣穴が結果として避難所になることのほうである（カメラ調査は火災の1〜2年後のもので、炎の中での避難を直接見た記録ではない）。同じく有名な「キツネの頭蓋骨をお尻で押し潰す」という話も、本と飼育員の逸話が出どころで、研究で裏付けられてはいない。むしろカメラは、キツネと子ギツネがウォンバットと同じ巣穴を同じ夜に使った、異例の記録を捉えている。</div>
+        <a class="extlink" href="https://www.aap.com.au/factcheck/did-wombats-shepherd-other-animals-into-their-burrows-during-the-bushfires/" target="_blank" rel="noopener" data-i18n="eco-myth-src1">出典：AAP FactCheck（案内説の検証）</a><a class="extlink" href="https://phys.org/news/2020-01-debunking-viral-tales-wombat-heroes.html" target="_blank" rel="noopener" data-i18n="eco-myth-src2">出典：Phys.org（研究者による解説）</a><a class="extlink" href="https://wwf.org.au/news/2024/remarkable-images-show-a-wombat-sharing-its-burrow-with-a-fox" target="_blank" rel="noopener" data-i18n="eco-myth-src3">出典：WWF-Australia（キツネとの同夜利用）</a>
+
+        <p class="small" style="margin:16px 0 0" data-i18n="eco-weak">あえて外した顔ぶれもある。オナガイヌワシはペリット（吐き戻し）から毛が見つかっただけで、獲物か死骸かも判別できない。ハリモグラは巣穴の入口をのぞいた記録があるにとどまる。ウサギは草をめぐる競合相手とされるが、ウォンバット相手に量った研究は見つからなかった。関係が「ない」のではなく、裏付けがまだ足りない、という扱いである。</p>
       </section>
 
       <section class="subsec" id="wild-death">
@@ -1248,6 +1326,7 @@
 "toc-australia": "The Three Species at Home & the Northern Hairy-nosed Recovery",
 "toc-evolution": "Evolution & Relatives",
 "toc-world": "A World Map of Wombats in Captivity",
+"toc-ecology": "Ecological Connections",
 "toc-wild-death": "Causes of Death in the Wild",
 "toc-ch2": "Chapter 2: People Who Live with Wombats",
 "toc-famous": "Famous Wombats",
@@ -1343,6 +1422,55 @@
 "sa-p": "The only place keeping wombats is the <strong>São Paulo Aquarium</strong>. Even within the same southern hemisphere, it shows how rare a crossing between continents is.",
 "sa-src": "Source: Attractions Management",
 "world-note": "<b>No population has ever established itself in the wild anywhere.</b> In the 19th-century age of “acclimatisation”, many animals were released into the wild around the world, but the wombat was not among them. Every wombat outside Australia still lives under human care today.",
+"eco-h": "Ecological Connections — The Creatures Bound Up with Wombats",
+"eco-sub": "Through burrows, and through eating and being eaten. A selection, from among the creatures most deeply connected to wild wombats, of only those relationships that are backed by evidence.",
+"eco-intro": "The wombat lives alone, but in the wild it is never on its own. The burrows it digs become homes for other creatures, its body becomes food for predators, and its droppings become a vehicle for fungi. Here we take up, from among the relationships documented in research papers and releases from research institutions, those that run deepest. Claims with thin evidence are set apart and labelled as such.",
+"eco1-h": "The Mange Mite",
+"eco1-latin": "<i>Sarcoptes scabiei</i> / The mite that causes sarcoptic mange",
+"eco1-rel": "Parasitism — the deepest relationship of all",
+"eco1-p": "The most serious counterpart a wombat has. The main route of infection is not body-to-body contact but the <strong>burrow</strong>. Wombats switch the burrow they sleep in every 1–9 days, and the mites stay behind in the bedding chamber, waiting for the next occupant. The very habit that makes the wombat a landlord is its weakness. In central Tasmania a population <strong>fell by 80%</strong> over seven years and its range shrank by 55%; at Narawntapu National Park a decline of <strong>94%</strong> was recorded. The mite is thought to have been brought in with European settlers and their domestic animals, but phylogenetic sampling is still sparse and the origin is not fully resolved.",
+"eco1-src1": "Source: Carver et al. 2023 (Biology Letters)",
+"eco1-src2": "Source: Fraser et al. 2016 (review of origins)",
+"eco2-h": "Dingo",
+"eco2-latin": "<i>Canis familiaris</i> / Australia's wild dog",
+"eco2-rel": "Predation — almost the only predator of adults",
+"eco2-p": "For the southern hairy-nosed wombat, the dingo is regarded as the <strong>only major predator</strong> of adults. Most of that population lives south of the 5,500-km Dog Fence and has been separated from dingoes for at least 80 years. For the northern hairy-nosed wombat, the damage is on record in numbers: at Epping Forest, <strong>15–20 animals</strong> were killed by dingoes in 2000–01, and in 2002 a <strong>20-km predator-proof fence</strong> was built around the colony. For a population of only a few dozen animals, predation was a matter of survival itself.",
+"eco2-src1": "Source: Sansom et al. 2026 (Australian Mammalogy)",
+"eco2-src2": "Source: San Diego Zoo Global factsheet",
+"eco3-h": "The Burrow Lodgers",
+"eco3-latin": "Black-footed rock-wallaby, little penguin, bush rat and others",
+"eco3-rel": "Commensalism — tenants of the burrows",
+"eco3-p": "The wombat becomes a landlord without meaning to. On Wedge Island in South Australia, a camera study of southern hairy-nosed wombat burrows recorded <strong>11 species</strong> using them, and the black-footed rock-wallaby appeared <strong>1,795 times</strong> — more often than the wombats themselves (1,674). Among the lodgers is a seabird, the <strong>little penguin</strong>. On the mainland at Woomargama, too, bush rats, agile antechinus and lace monitors were more active at burrows, and the association <strong>grew stronger after bushfire</strong>. Inside a burrow the daily temperature swings by less than 1 °C (against about 24 °C on the surface), so burrows can serve as ecological refuges after fire.",
+"eco3-src1": "Source: Old et al. (Australian Mammalogy, Wedge Island)",
+"eco3-src2": "Source: Linley et al. 2024 (Journal of Mammalogy)",
+"eco4-h": "Tasmanian Devil",
+"eco4-latin": "<i>Sarcophilus harrisii</i> / Tasmania only",
+"eco4-rel": "Predator & scavenger — and a burrow tenant",
+"eco4-p": "A double relationship: on the eating side, and on the borrowing side. The devil is a carnivore that scavenges carcasses and sometimes hunts live prey, and Tasmanian Government material lists the wombat among its favourites. At the same time, the secure den in which a female leaves her young is “<strong>often a wombat burrow</strong>”. Yet no study has measured how much devils affect wombat numbers: for all the depth of the relationship, the figures do not yet exist.",
+"eco4-src": "Source: Tasmanian Government (About the Tasmanian devil)",
+"eco5-h": "Mycorrhizal Fungi (Truffle-like Fungi)",
+"eco5-latin": "Fungi that live in symbiosis with plant roots",
+"eco5-rel": "Spore courier? — a new finding of 2026",
+"eco5-p": "The newest relationship. In 2026, <strong>living mycorrhizal material</strong> was found for the first time in the droppings of the southern hairy-nosed wombat. Fungi taken in while digging or feeding may be carried out in the scats and go on to support plant health — this study is the first clue to that possibility. But it is still a single study, and the wombat cannot yet be treated like the proven fungal specialists, the potoroos and bettongs. Its home range is small, so the carrying distance is short — but the volume of droppings is large.",
+"eco5-src1": "Source: Norris 2026 (Australian Mammalogy)",
+"eco5-src2": "Source: University of New England (via SciMex)",
+"eco6-h": "Native Grasses",
+"eco6-latin": "<i>Poa</i> spp. and others / The staple food plants",
+"eco6-rel": "Food — and partners in soil-making",
+"eco6-p": "An everyday relationship of eater and eaten. The common wombat's diet is up to <strong>97% grasses</strong>, and DNA analysis of its droppings detected <strong>209 plant species</strong> (most of them introduced species). The relationship is not one-way. Around the warrens, close-cropped “grazing halos” encourage fresh shoots; digging loosens the soil and lets water in; nitrogen in the scats increases grass cover. In the northern hairy-nosed wombat's habitat, meanwhile, the introduced <strong>buffel grass</strong> replacing native grasses is listed as a threat, and removing it is part of the conservation work.",
+"eco6-src1": "Source: Old et al. 2024 (Ecology and Evolution, DNA study)",
+"eco6-src2": "Source: San Diego Zoo Global factsheet (diet)",
+"eco7-h": "Humans",
+"eco7-latin": "<i>Homo sapiens</i> / Distributed worldwide, and advancing into wombat habitat",
+"eco7-rel": "Habitat change & accidents — and conservation",
+"eco7-p": "Written in the same format as the other animals, humans are the most influential neighbour a wombat has. In collisions with vehicles, the citizen-science project WomSAT received <strong>2,391 reports</strong> of wombat deaths in 2015–19 alone. Wombats moving between riverside burrows and pasture break farm fences and cause conflict, but in experiments, swinging “<strong>wombat gates</strong>” regulated their passage better than exclusion fencing. Humans may also be the side that brought the mange mite in. And yet the Epping Forest predator fence, burrow-flap mange treatment, and translocations to new populations are also human work: the greatest protector of wombats is human, too. One and the same species is both the harmer and the guardian.",
+"eco7-src1": "Source: Mayadunnage et al. (roadkill tally)",
+"eco7-src2": "Source: Borchard & Wright (the wombat-gate experiment, PDF)",
+"eco-myth": "<b>Legend and record are kept apart.</b> During the great fires of 2019–20, a story spread that wombats had guided other animals into their burrows; fact-checkers rated it <strong>false</strong>. What is true is not the guiding, but that dug burrows end up serving as refuges (the camera studies ran one to two years after the fires, so no one has directly observed sheltering during the flames). The other famous tale — that a wombat crushes a fox's skull with its rump — likewise comes from a book and carers' anecdotes, and has not been backed by research. Instead, cameras have caught the exceptional record of a fox and her cub using the same burrow as a wombat on the same night.",
+"eco-myth-src1": "Source: AAP FactCheck (the herding claim)",
+"eco-myth-src2": "Source: Phys.org (a researcher's explanation)",
+"eco-myth-src3": "Source: WWF-Australia (the fox, same night)",
+"eco-weak": "Some faces were deliberately left out. For the wedge-tailed eagle, wombat appeared only as hair in pellets, and even prey versus carrion could not be told apart. For the echidna, there is only a record of one peering into a burrow entrance. The rabbit is said to compete for grass, but no study measuring it against wombats was found. The treatment here is not “no relationship”, but “not enough evidence yet”.",
 "wd-h": "Causes of Death in the Wild",
 "wd-sub": "What takes a wild wombat's life? The numbers remain, cause by cause and region by region.",
 "wd-intro": "There are no statistics that tally wild wombat deaths by cause. The figures exist separately, by cause and by region, and there is no integrated dataset that compares them on equal footing — that is the present state of things. Here, the numbers found in research and official sources are set out cause by cause.",
