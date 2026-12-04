@@ -1474,6 +1474,31 @@
       .card:disabled { opacity: .55; cursor: default; }
       .actions button:disabled { opacity: .55; cursor: default; }
 
+      /* ---------- language toggle (日本語 / English) ----------
+         A segmented pill with one button per language; the
+         active language is filled with the accent colour.
+         It lives only on the start overlay (pinned to that
+         overlay's top-right corner) and at the top of the
+         result panel — never over the game itself — so the
+         language can be chosen before a round and changed
+         again on the result screen, and switching re-renders
+         every label in the new language (see applyLang). */
+      .lang-toggle {
+        display: inline-flex;
+        background: var(--panel); border: 2px solid var(--accent);
+        border-radius: 999px; padding: 3px; box-shadow: var(--shadow);
+      }
+      .lang-toggle button {
+        border: 0; background: transparent; color: var(--ink);
+        border-radius: 999px; padding: 6px 14px; min-height: 36px;
+        font-size: .9rem; font-weight: 900; line-height: 1;
+      }
+      .lang-toggle button.active { background: var(--accent); color: var(--accent-ink); }
+      .lang-toggle button:active { transform: scale(.96); }
+      .lang-toggle button:focus-visible { outline: 3px solid var(--card-sel); outline-offset: 2px; }
+      #startOverlay .lang-toggle { position: absolute; top: 14px; right: 14px; }
+      .end-panel .lang-toggle { align-self: flex-end; }
+
       @media (max-width: 420px) {
         .wrap { padding: 6px 10px 10px; }
         .hand { gap: 6px; }
@@ -1509,7 +1534,7 @@
   <body>
     <div class="wrap">
       <div class="runner-band" id="runnerBand" aria-hidden="true">
-        <img class="band-logo" src="assets/title-logo.png" alt="">
+        <img class="band-logo" id="bandLogo" src="assets/title-logo.png" alt="">
         <div class="runner"><img src="assets/chars/runner.webp" alt=""></div>
       </div>
       <section class="scene" id="scene" aria-label="訪問中の生きもの">
@@ -1522,14 +1547,18 @@
           <div class="score" id="progress" role="status" aria-label="0"></div>
           <div class="combo-dock" id="comboDock" aria-hidden="true"></div>
         </div>
-        <div class="timer" id="timer" role="timer" aria-label="残り時間 60秒"><img class="timer-snake" src="assets/aodaisho-peek.webp" alt="" aria-hidden="true"><img class="timer-art" src="assets/stump-timer.webp" alt="" aria-hidden="true"><span class="timer-tint" aria-hidden="true"></span><span class="time-face"><span class="time-num" id="timeNum">60</span><span class="time-unit">秒</span></span></div>
+        <div class="timer" id="timer" role="timer" aria-label="残り時間 60秒"><img class="timer-snake" src="assets/aodaisho-peek.webp" alt="" aria-hidden="true"><img class="timer-art" src="assets/stump-timer.webp" alt="" aria-hidden="true"><span class="timer-tint" aria-hidden="true"></span><span class="time-face"><span class="time-num" id="timeNum">60</span><span class="time-unit" data-i18n="secUnit">秒</span></span></div>
         <button class="sound-btn" id="soundBtn" type="button" aria-label="音をオフにする" aria-pressed="true"><img class="sound-on" src="assets/sound-tag-on.webp" alt="" aria-hidden="true"><img class="sound-off" src="assets/sound-tag-off.webp" alt="" aria-hidden="true"></button>
         <div class="overlay hidden" id="endOverlay">
           <div class="end-panel">
+            <div class="lang-toggle" role="group" aria-label="Language / 言語">
+              <button type="button" data-lang-btn="ja" aria-pressed="true">日本語</button>
+              <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+            </div>
             <div class="final-score" role="status" id="finalScore"><span class="final-heart" aria-hidden="true">♥</span><span class="final-num" id="finalNum">0</span></div>
-            <div class="best-line"><span class="best-heart" aria-hidden="true">♥</span><span>ベスト</span><span class="best-num" id="bestNum">0</span><span class="best-new" id="bestNew" hidden>ベスト更新！</span></div>
+            <div class="best-line"><span class="best-heart" aria-hidden="true">♥</span><span data-i18n="best">ベスト</span><span class="best-num" id="bestNum">0</span><span class="best-new" id="bestNew" hidden data-i18n="bestNew">ベスト更新！</span></div>
             <div class="met-row" id="metRow" aria-hidden="true"></div>
-            <button class="big-btn" id="againBtn" type="button">もういちど</button>
+            <button class="big-btn" id="againBtn" type="button" data-i18n="again">もういちど</button>
           </div>
         </div>
         <div class="help-overlay hidden" id="helpOverlay">
@@ -1666,6 +1695,147 @@
 
             <button class="help-close-bottom" id="helpCloseBtn2" type="button">とじる</button>
           </div>
+
+          <!-- The English help panel: the same content as the
+               Japanese panel above, in English. applyLang shows
+               exactly one of the two panels — this one while the
+               language is English — and hides the other, so the
+               あそびかた / How to Play button always opens the
+               panel in the current language. Like the Japanese
+               panel, it carries no rare-visitor information. -->
+          <div class="help-panel" id="helpPanelEn" role="dialog" aria-modal="true" aria-label="How to Play" hidden>
+            <div class="help-head">
+              <span class="help-title">How to Play</span>
+              <button class="help-x" id="helpCloseBtnEn" type="button" aria-label="Close How to Play">×</button>
+            </div>
+
+            <div class="help-sample">
+              <span class="s-bubble" aria-hidden="true"><img src="assets/icons/carrot4.png" alt=""></span>
+              <img class="s-char" src="assets/natto-thinking-sample.png" alt="Natto, a pixel-art character, looking up at a speech bubble and thinking — a sample visitor">
+            </div>
+
+            <p>
+              Critters show you what they want in a speech bubble — a <strong>60-second critter-care puzzle</strong>.
+              Collect lots of 💚 before time runs out!
+            </p>
+            <div class="help-chips">
+              <span class="chip">1 round · <b>60 seconds</b></span>
+              <span class="chip">Hand of <b>5 cards</b></span>
+              <span class="chip"><b>Tap</b> to play</span>
+            </div>
+
+            <h2><span class="mark">1</span>How to play</h2>
+            <ol class="help-steps">
+              <li>
+                <span class="step-title">A critter arrives</span>
+                All sorts of critters come to visit you.
+              </li>
+              <li>
+                <span class="step-title">Look at the bubble</span>
+                The icon in the critter's speech bubble is the thing it wants.
+              </li>
+              <li>
+                <span class="step-title">Hand over the matching card</span>
+                From your hand of 5 cards, tap the one that matches the bubble to hand it over.
+              </li>
+              <li>
+                <span class="step-title">Get it right and score 💚!</span>
+                When the critter gets what it wants, you score 💚 and the next critter arrives. The slot of the card you handed over is refilled with a new card.
+              </li>
+            </ol>
+
+            <h2><span class="mark">2</span>If you hand over the wrong card</h2>
+            <p>
+              Hand over a card that <strong>isn't what the critter wants</strong> and that's a mistake.
+              A mistake <strong>replaces your whole hand</strong>.
+              Don't rush — compare the bubble and your hand carefully before handing a card over.
+            </p>
+
+            <h2><span class="mark">3</span>Watching over &amp; sending off</h2>
+            <div class="help-heart-line">
+              <img src="assets/icons/heart2.png" alt="Heart icon">
+              <p>
+                If the card the critter wants isn't in your hand, you don't have to hand anything over.
+                You can send the critter on its way with the <strong>“Watch Quietly”</strong> button.
+                Sending off scores <strong>1 point</strong>, and your hand stays exactly as it is.
+              </p>
+            </div>
+            <p>
+              Sometimes a critter asks to be <strong>quietly watched over</strong>, showing a heart in its bubble instead of food.
+              Then the “Watch Quietly” button is the right answer.
+            </p>
+            <div class="help-note">
+              <span class="note-title">Careful</span>
+              If you send a critter off while you are holding the card it wants, your whole hand is replaced. If you have the card, hand it over!
+            </div>
+
+            <h2><span class="mark">4</span>Meet the cards</h2>
+            <h3>Food cards</h3>
+            <div class="help-cardgrid">
+              <div class="help-mini"><img src="assets/icons/carrot4.png" alt="Carrot icon"><span class="name">Carrot</span><span class="pts-tag">2 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/apple6.png" alt="Apple icon"><span class="name">Apple</span><span class="pts-tag">2 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/sweetpotato6.png" alt="Sweet potato icon"><span class="name">Sweet Potato</span><span class="pts-tag">2 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/grass.png" alt="Italian ryegrass icon"><span class="name">Italian Ryegrass</span><span class="pts-tag">2 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/hay.png" alt="Timothy hay icon"><span class="name">Timothy Hay</span><span class="pts-tag">2 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/pellet.png" alt="Pellets icon"><span class="name">Pellets</span><span class="pts-tag">2 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/water.png" alt="Water icon"><span class="name">Water</span><span class="pts-tag">2 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/mealworm.png" alt="Mealworms icon"><span class="name">Mealworms</span><span class="pts-tag">2 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/komatsuna4.png" alt="Komatsuna icon"><span class="name">Komatsuna</span><span class="pts-tag">2 pts</span></div>
+            </div>
+            <h3>Special cards</h3>
+            <div class="help-cardgrid">
+              <div class="help-mini"><img src="assets/icons/pumpkin5.png" alt="Pumpkin icon"><span class="name">Pumpkin</span><span class="pts-tag">5 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/almond.png" alt="Almond icon"><span class="name">Almond</span><span class="pts-tag">5 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/trimming.png" alt="Trimming icon"><span class="name">Trimming</span><span class="pts-tag">5 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/brush.png" alt="Brushing icon"><span class="name">Brushing</span><span class="pts-tag">5 pts</span></div>
+              <div class="help-mini"><img src="assets/icons/mouse.png" alt="Frozen mouse icon"><span class="name">Frozen Mouse</span><span class="pts-tag">5 pts</span></div>
+            </div>
+            <h3>Cards anyone can take</h3>
+            <div class="help-tool">
+              <img src="assets/icons/feeder-haynet.webp" alt="Feeder icon">
+              <div>
+                <span class="tname">Feeder</span>
+                <p>A card you can hand to any critter. It scores <strong>1 point</strong>, and <strong>triples your next critter's correct answer</strong>.</p>
+              </div>
+            </div>
+            <div class="help-tool">
+              <img src="assets/icons/cleaning.webp" alt="Cleaning icon">
+              <div>
+                <span class="tname">Cleaning</span>
+                <p>A card you can hand to any critter. It scores <strong>1 point</strong>, and <strong>adds 10 seconds</strong> to the clock right away.</p>
+              </div>
+            </div>
+
+            <h2><span class="mark">5</span>Scoring guide</h2>
+            <div class="help-scores">
+              <div class="row">
+                <span class="what">Right card<small>Hand over the card shown in the bubble</small></span>
+                <span class="pts">2<small> pts</small></span>
+              </div>
+              <div class="row">
+                <span class="what">Special card<small>Hand over that critter's favourite</small></span>
+                <span class="pts">5<small> pts</small></span>
+              </div>
+              <div class="row">
+                <span class="what">Watch quietly<small>Watch over a critter that asked for it (worth 3 for some critters)</small></span>
+                <span class="pts">2<small> pts</small></span>
+              </div>
+              <div class="row">
+                <span class="what">Send off · Feeder · Cleaning<small>Send a critter off, or hand over a card anyone can take</small></span>
+                <span class="pts">1<small> pt</small></span>
+              </div>
+            </div>
+
+            <h2><span class="mark">6</span>Tips for a high score</h2>
+            <ul class="help-tips">
+              <li><strong>Correct answers in a row build your combo and multiply your points.</strong> ×1.5 at 3 in a row, ×2 at 5, ×3 at 8. As the multiplier rises, the beetle beside your score grows: egg → larva → pupa → adult. A mistake — or sending a critter off while holding the card it wants — resets the combo to zero.</li>
+              <li><strong>Correct answers are worth a little more in the final seconds.</strong> Keep delivering until the very end!</li>
+              <li><strong>The Feeder pays off most right before a big request.</strong> If a special card looks playable next, hand over a Feeder first for a big boost.</li>
+              <li><strong>Cleaning rescues you when time runs short.</strong> If the clock worries you, using it early is a fine plan too.</li>
+            </ul>
+
+            <button class="help-close-bottom" id="helpCloseBtn2En" type="button">Close</button>
+          </div>
         </div>
       </section>
 
@@ -1680,10 +1850,14 @@
            before; the end overlay stays inside the scene,
            unchanged. -->
       <div class="overlay" id="startOverlay">
+        <div class="lang-toggle" role="group" aria-label="Language / 言語">
+          <button type="button" data-lang-btn="ja" aria-pressed="true">日本語</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
         <div class="start-best" id="startBest" hidden></div>
         <div class="start-actions">
-          <button class="big-btn" id="startBtn" type="button">はじめる</button>
-          <button class="help-btn" id="helpBtn" type="button">あそびかた</button>
+          <button class="big-btn" id="startBtn" type="button" data-i18n="start">はじめる</button>
+          <button class="help-btn" id="helpBtn" type="button" data-i18n="howto">あそびかた</button>
         </div>
       </div>
 
@@ -1698,7 +1872,7 @@
            button is also a larger tap target than before. Its
            behaviour is unchanged. -->
       <div class="actions">
-        <button id="sendOffBtn" type="button"><img src="assets/icons/heart2.png" alt="" aria-hidden="true">そっと見守る</button>
+        <button id="sendOffBtn" type="button"><img src="assets/icons/heart2.png" alt="" aria-hidden="true"><span data-i18n="watchBtn">そっと見守る</span></button>
       </div>
     </div>
 
@@ -1706,26 +1880,26 @@
     "use strict";
     /* ================= cards ================= */
     var CARDS = {
-      carrot: { name: "にんじん", icon: "carrot4.png" },
-      apple: { name: "りんご", icon: "apple6.png" },
-      sweetpotato: { name: "甘藷", icon: "sweetpotato6.png" },
-      almond: { name: "アーモンド", icon: "almond.png" },
-      pumpkin: { name: "カボチャ", icon: "pumpkin5.png" },
-      grass: { name: "イタライ", icon: "grass.png" },
-      hay: { name: "チモシー", icon: "hay.png" },
-      pellet: { name: "ペレット", icon: "pellet.png" },
-      water: { name: "お水", icon: "water.png" },
-      brush: { name: "ブラッシング", icon: "brush.png" },
-      trimming: { name: "トリミング", icon: "trimming.png" },
-      watch: { name: "そっと見守る", icon: "heart2.png" },
-      mealworm: { name: "ミルワーム", icon: "mealworm.png" },
-      frozenmouse: { name: "冷凍マウス", icon: "mouse.png" },
-      komatsuna: { name: "小松菜", icon: "komatsuna4.png" },
-      feeder: { name: "フィーダー", icon: "feeder-haynet.webp" },
-      cleaning: { name: "おそうじ", icon: "cleaning.webp" },
-      corn: { name: "とうもろこし", icon: "corn.png" },
-      rusk: { name: "ラスク", icon: "rusk3.png" },
-      koufuku: { name: "会議", icon: "koufuku7.png" }
+      carrot: { name: "にんじん", en: "Carrot", icon: "carrot4.png" },
+      apple: { name: "りんご", en: "Apple", icon: "apple6.png" },
+      sweetpotato: { name: "甘藷", en: "Sweet Potato", icon: "sweetpotato6.png" },
+      almond: { name: "アーモンド", en: "Almond", icon: "almond.png" },
+      pumpkin: { name: "カボチャ", en: "Pumpkin", icon: "pumpkin5.png" },
+      grass: { name: "イタライ", en: "Ryegrass", icon: "grass.png" },
+      hay: { name: "チモシー", en: "Timothy", icon: "hay.png" },
+      pellet: { name: "ペレット", en: "Pellets", icon: "pellet.png" },
+      water: { name: "お水", en: "Water", icon: "water.png" },
+      brush: { name: "ブラッシング", en: "Brushing", icon: "brush.png" },
+      trimming: { name: "トリミング", en: "Trimming", icon: "trimming.png" },
+      watch: { name: "そっと見守る", en: "Watch Quietly", icon: "heart2.png" },
+      mealworm: { name: "ミルワーム", en: "Mealworms", icon: "mealworm.png" },
+      frozenmouse: { name: "冷凍マウス", en: "Frozen Mouse", icon: "mouse.png" },
+      komatsuna: { name: "小松菜", en: "Komatsuna", icon: "komatsuna4.png" },
+      feeder: { name: "フィーダー", en: "Feeder", icon: "feeder-haynet.webp" },
+      cleaning: { name: "おそうじ", en: "Cleaning", icon: "cleaning.webp" },
+      corn: { name: "とうもろこし", en: "Corn", icon: "corn.png" },
+      rusk: { name: "ラスク", en: "Rusk", icon: "rusk3.png" },
+      koufuku: { name: "会議", en: "Meeting", icon: "koufuku7.png" }
     };
     var CARD_IDS = Object.keys(CARDS);
     function cardIcon(cid) { return '<img src="assets/icons/' + CARDS[cid].icon + '" alt="" aria-hidden="true">'; }
@@ -1852,6 +2026,92 @@
 
     /* ================= game state ================= */
     var $ = function (id) { return document.getElementById(id); };
+
+    /* ================= language (日本語 / English) =================
+       The whole game plays in one of two languages, switched
+       with the 日本語 / EN pill on the start overlay and the
+       result panel (see .lang-toggle). The English title is
+       "Critter Connect", with its own title logo in the same
+       pixel-art style (assets/title-logo-en.png). The choice
+       is kept in memory only — nothing is stored — and the
+       first load follows the browser's language: English
+       browsers open in English, everything else in Japanese.
+       applyLang re-renders every language-bearing surface:
+       the static labels (via the data-i18n dictionary below),
+       the title logo, the page title and description, the
+       help panel (two full panels, one per language, exactly
+       one shown), and every dynamic render — hand, score,
+       timer, best chip, bubble and button aria-labels. Card
+       names come from CARDS' en field via cardName(). The
+       toggle is reachable only while no round is running, so
+       a switch can never land mid-celebration. */
+    var lang = "ja";
+    try {
+      if ((navigator.language || "").toLowerCase().indexOf("en") === 0) lang = "en";
+    } catch (e) { /* no navigator: keep Japanese */ }
+    var I18N = {
+      start: { ja: "はじめる", en: "Start" },
+      howto: { ja: "あそびかた", en: "How to Play" },
+      again: { ja: "もういちど", en: "Play Again" },
+      best: { ja: "ベスト", en: "Best" },
+      bestNew: { ja: "ベスト更新！", en: "New Best!" },
+      watchBtn: { ja: "そっと見守る", en: "Watch Quietly" },
+      secUnit: { ja: "秒", en: "sec" }
+    };
+    function T(key) { return I18N[key][lang]; }
+    /* Pick one of two ready-made strings by language — for
+       sentences built inline at their call sites. */
+    function TS(ja, en) { return lang === "en" ? en : ja; }
+    var LOGO_SRC = { ja: "assets/title-logo.png", en: "assets/title-logo-en.png" };
+    var PAGE_TEXT = {
+      ja: {
+        title: "イキモノ・コネクト",
+        desc: "ドットイラストで動く生きものお世話ゲーム「イキモノ・コネクト」。試作版「きもち、どうぞ」の正式版です。来てくれた生きものがほしいものを渡して、ハートを集めよう。"
+      },
+      en: {
+        title: "Critter Connect",
+        desc: "Critter Connect is a pixel-art critter-care game. Hand each visiting critter what it asks for in its speech bubble and collect hearts!"
+      }
+    };
+    function cardName(cid) { return lang === "en" ? CARDS[cid].en : CARDS[cid].name; }
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.title = PAGE_TEXT[lang].title;
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute("content", PAGE_TEXT[lang].desc);
+      var ogt = document.querySelector('meta[property="og:title"]');
+      if (ogt) ogt.setAttribute("content", PAGE_TEXT[lang].title);
+      var ogd = document.querySelector('meta[property="og:description"]');
+      if (ogd) ogd.setAttribute("content", PAGE_TEXT[lang].desc);
+      $("bandLogo").src = LOGO_SRC[lang];
+      var statics = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < statics.length; i++) {
+        var key = statics[i].getAttribute("data-i18n");
+        if (I18N[key]) statics[i].textContent = I18N[key][lang];
+      }
+      var btns = document.querySelectorAll("[data-lang-btn]");
+      for (var b = 0; b < btns.length; b++) {
+        var on = btns[b].getAttribute("data-lang-btn") === lang;
+        btns[b].classList.toggle("active", on);
+        btns[b].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      $("helpPanel").hidden = lang !== "ja";
+      $("helpPanelEn").hidden = lang !== "en";
+      $("scene").setAttribute("aria-label", TS("訪問中の生きもの", "The visiting critter"));
+      $("hand").setAttribute("aria-label", TS("手札のカード", "Your hand of cards"));
+      $("soundBtn").setAttribute("aria-label", soundOn ? TS("音をオフにする", "Turn sound off") : TS("音をオンにする", "Turn sound on"));
+      if (visitor) $("bubble").setAttribute("aria-label", TS("ほしいもの：", "Wants: ") + cardName(visitor.want));
+      renderHand();
+      renderScore();
+      renderTimer();
+      renderStartBest();
+      if (gameState === "over") $("finalScore").setAttribute("aria-label", TS("スコア ", "Score ") + heartCount);
+    }
+    function setLang(next) {
+      if (next !== "ja" && next !== "en") return;
+      lang = next;
+      applyLang();
+    }
     var hand = [];
     var selected = -1;
     var visitor = null;
@@ -2039,8 +2299,8 @@
       var el = $("startBest");
       if (bestScore === null) { el.hidden = true; return; }
       el.hidden = false;
-      el.innerHTML = '<span class="score-heart" aria-hidden="true">♥</span><span>ベスト ' + bestScore + "</span>";
-      el.setAttribute("aria-label", "ベストスコア " + bestScore);
+      el.innerHTML = '<span class="score-heart" aria-hidden="true">♥</span><span>' + T("best") + " " + bestScore + "</span>";
+      el.setAttribute("aria-label", TS("ベストスコア ", "Best score ") + bestScore);
     }
     /* Round generation: every startGame bumps this. Async effect
        callbacks (card flight, leave/hearts timers) capture the current
@@ -2819,7 +3079,7 @@
       var a = visitor.animal;
       var bubble = $("bubble");
       bubble.innerHTML = "<span class=\"want-chip\">" + cardIcon(visitor.want) + "</span>";
-      bubble.setAttribute("aria-label", "ほしいもの：" + CARDS[visitor.want].name);
+      bubble.setAttribute("aria-label", TS("ほしいもの：", "Wants: ") + cardName(visitor.want));
       var abtn = $("animalBtn");
       abtn.style.setProperty("--r", a.art.ratio);
       abtn.classList.toggle("wide", !!a.art.wide);
@@ -2958,9 +3218,9 @@
         var b = document.createElement("button");
         b.type = "button";
         b.className = "card" + (i === selected ? " selected" : "");
-        b.innerHTML = cardIcon(cid) + '<span class="card-name">' + CARDS[cid].name + "</span>";
+        b.innerHTML = cardIcon(cid) + '<span class="card-name">' + cardName(cid) + "</span>";
         b.setAttribute("aria-pressed", i === selected ? "true" : "false");
-        b.setAttribute("aria-label", "カード：" + CARDS[cid].name + (i === selected ? "（選択中）" : ""));
+        b.setAttribute("aria-label", TS("カード：", "Card: ") + cardName(cid) + (i === selected ? TS("（選択中）", " (selected)") : ""));
         b.disabled = gameState !== "playing";
         b.addEventListener("click", function () {
           if (busy || gameState !== "playing") return;
@@ -2982,8 +3242,8 @@
       var tierUp = tier > lastComboTier;
       lastComboTier = tier;
       el.setAttribute("aria-label", String(heartCount) +
-        (combo > 0 ? "、" + combo + "コンボ ×" + mult : "") +
-        (feederBoost ? "（フィーダーの3倍が有効）" : ""));
+        (combo > 0 ? TS("、", ", ") + combo + TS("コンボ ×", " combo ×") + mult : "") +
+        (feederBoost ? TS("（フィーダーの3倍が有効）", " (feeder triple active)") : ""));
       el.innerHTML = '<span class="score-heart" aria-hidden="true">♥</span><span class="score-num">' + heartCount + "</span>" +
         /* While the feeder's triple is armed for the current
            visitor, the small ×3 chip (see the .boost-mark CSS)
@@ -3006,7 +3266,7 @@
          onward; the score's aria-label above still
          announces the combo to assistive tech (the combo
          group itself is aria-hidden). */
-      $("comboDock").innerHTML = '<span class="beetle-frame"><img src="' + COMBO_IMGS[tier] + '" alt="" class="t' + tier + (tierUp ? ' tier-up' : "") + '"></span>' + combo + "コンボ ×" + mult;
+      $("comboDock").innerHTML = '<span class="beetle-frame"><img src="' + COMBO_IMGS[tier] + '" alt="" class="t' + tier + (tierUp ? ' tier-up' : "") + '"></span>' + combo + TS("コンボ ×", " combo ×") + mult;
     }
 
     /* Floating celebration: hearts plus small star sparkles.
@@ -4283,7 +4543,7 @@
       var t = Math.max(0, Math.ceil(timeLeft));
       $("timeNum").textContent = t;
       var el = $("timer");
-      el.setAttribute("aria-label", "残り時間 " + t + "秒");
+      el.setAttribute("aria-label", TS("残り時間 " + t + "秒", t + " seconds left"));
       if (gameState === "playing" && t <= 10) el.classList.add("urgent");
       else el.classList.remove("urgent");
     }
@@ -4373,7 +4633,7 @@
       if (timerId) { clearInterval(timerId); timerId = null; }
       busy = false;
       $("finalNum").textContent = heartCount;
-      $("finalScore").setAttribute("aria-label", "スコア " + heartCount);
+      $("finalScore").setAttribute("aria-label", TS("スコア ", "Score ") + heartCount);
       /* Personal best: a first-ever finish just records the score;
          the ベスト更新 badge is for beating an existing best. */
       var isNewBest = bestScore !== null && heartCount > bestScore;
@@ -4443,6 +4703,7 @@
        state, timer, draw or score is touched. */
     function openHelp() {
       $("helpPanel").scrollTop = 0;
+      $("helpPanelEn").scrollTop = 0;
       $("helpOverlay").classList.remove("hidden");
     }
     function closeHelp() {
@@ -4451,6 +4712,17 @@
     $("helpBtn").addEventListener("click", openHelp);
     $("helpCloseBtn").addEventListener("click", closeHelp);
     $("helpCloseBtn2").addEventListener("click", closeHelp);
+    $("helpCloseBtnEn").addEventListener("click", closeHelp);
+    $("helpCloseBtn2En").addEventListener("click", closeHelp);
+    /* Language toggle: both pills (start overlay and result
+       panel) drive the same setLang; applyLang keeps their
+       active states in sync. */
+    var langBtns = document.querySelectorAll("[data-lang-btn]");
+    for (var lb = 0; lb < langBtns.length; lb++) {
+      langBtns[lb].addEventListener("click", function () {
+        setLang(this.getAttribute("data-lang-btn"));
+      });
+    }
     $("helpOverlay").addEventListener("click", function (e) {
       if (e.target === $("helpOverlay")) closeHelp();
     });
@@ -4459,7 +4731,7 @@
       var b = $("soundBtn");
       b.classList.toggle("is-off", !soundOn);
       b.setAttribute("aria-pressed", soundOn ? "true" : "false");
-      b.setAttribute("aria-label", soundOn ? "音をオフにする" : "音をオンにする");
+      b.setAttribute("aria-label", soundOn ? TS("音をオフにする", "Turn sound off") : TS("音をオンにする", "Turn sound on"));
       if (!soundOn) stopBgm(0.4);
       else {
         playPon();
@@ -4504,7 +4776,14 @@
     /* Preload the combo beetle's four stages, so a stage
        change in the combo dock never waits on a download. */
     COMBO_IMGS.forEach(function (src) { var pre = new Image(); pre.src = src; });
+    /* Preload the English title logo too, so the first switch
+       to English never flashes an empty band. */
+    var preLogoEn = new Image(); preLogoEn.src = LOGO_SRC.en;
     for (var i = 0; i < 5; i++) hand.push(drawCard());
+    /* Settle the initial language (the browser-language
+       default chosen where lang is declared) over every
+       label before the first visitor arrives. */
+    applyLang();
     renderScore();
     renderTimer();
     renderStartBest();
