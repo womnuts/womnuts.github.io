@@ -6,4 +6,8 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://womnuts.github.io/universe/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
 </urlset>

@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ウォンバット・ユニヴァース ― ポケットから世界へ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root{
+        --bg:#ece1c6; --surface:#faf4e3; --surface2:#e3d6b4;
+        --ink:#1e2c44; --ink-soft:#5d5643; --line:#c3ae7d;
+        --forest:#1d3a5f; --forest-deep:#10233c; --moss:#43655b;
+        --ochre:#8f6210; --ochre-soft:#f1e3bc; --clay:#8f4d1c;
+        --gold:#c99a3f; --gold-bright:#e3b862;
+        --dot:rgba(29,58,95,.10);
+        --lc:#4a7a3d; --nt:#8a6d1e; --cr:#a03a24;
+        --hero-ink:#f6efdc;
+        --radius:10px;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d1828; --surface:#152740; --surface2:#1d3353;
+          --ink:#ece3cd; --ink-soft:#b3ab93; --line:#3d4f6e;
+          --forest:#2c4a73; --forest-deep:#081222; --moss:#8fb3a6;
+          --ochre:#d9a84e; --ochre-soft:#2e2716; --clay:#e2a468;
+          --gold:#c99a3f; --gold-bright:#e8c476;
+          --dot:rgba(236,227,205,.06);
+          --lc:#8fce84; --nt:#e0cd6a; --cr:#ef9a86;
+          --hero-ink:#f6efdc;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+      body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1.15px);background-size:26px 26px;color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.85;font-size:16px}
+      img{max-width:100%;display:block}
+      a{color:var(--ochre)}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+      /* ---------- Hero ---------- */
+      .hero{background-color:var(--forest-deep);background-image:linear-gradient(rgba(227,184,98,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(227,184,98,.06) 1px,transparent 1px);background-size:44px 44px,44px 44px;background-position:0 0,0 0;background-repeat:repeat,repeat;color:var(--hero-ink);padding:0 0 56px;border-bottom:6px double var(--gold)}
+      .hero-body{padding-top:52px}
+      .hero .series{font-size:14px;letter-spacing:.3em;font-weight:900;color:var(--gold-bright);margin:0 0 16px}
+      h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(24px,calc((100vw - 40px) / 12.3),80px);line-height:1.18;letter-spacing:0;margin:0 0 10px;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+      h1::after{content:"";display:block;width:92px;height:6px;background:var(--gold);border-radius:3px;margin-top:18px}
+      .tagline{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(20px,3.4vw,32px);letter-spacing:.14em;color:var(--gold-bright);margin:8px 0 22px}
+      .lead{font-size:clamp(15px,2.6vw,18px);line-height:2;max-width:46em;margin:0}
+      .credit{margin-top:14px;font-size:13px;color:#b9c6da}
+      .fan-note{margin:0 0 16px;font-size:12.5px;line-height:1.7;color:#a3b4cb}
+
+      /* ---------- TOC ---------- */
+      nav.toc{background:var(--surface);border-bottom:1px solid var(--line)}
+      nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 4px;padding-top:8px;padding-bottom:8px}
+      nav.toc a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
+      nav.toc a:hover{background:var(--surface2)}
+      nav.toc a.active{background:var(--forest);color:#ffffff}
+      nav.toc a .no{color:var(--ochre);margin-right:5px;font-size:11px}
+      nav.toc a.active .no{color:var(--gold-bright)}
+
+      /* ---------- Sections ---------- */
+      section{padding:52px 0 8px}
+      .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--forest);padding-bottom:10px;margin-bottom:26px}
+      .sec-head .num{font-family:"Shippori Mincho B1",serif;font-size:30px;font-weight:800;color:var(--ochre);line-height:1}
+      h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(23px,4.4vw,31px);font-weight:800;margin:0;line-height:1.4}
+      .sec-head p{margin:0;color:var(--ink-soft);font-size:14px}
+      h3{font-family:"Shippori Mincho B1",serif;font-size:20px;font-weight:800;margin:30px 0 12px}
+      p{margin:0 0 14px}
+      .small{font-size:13.5px;color:var(--ink-soft)}
+
+      /* species cards */
+      .species{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      .sp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+      .sp .body{padding:18px 18px 18px}
+      .sp h3{margin:0 0 4px;font-size:19px}
+      .sp .latin{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px}
+      .badge{display:inline-block;font-size:12px;font-weight:900;border-radius:6px;padding:3px 10px;margin-bottom:10px;color:#fff}
+      .badge.lc{background:var(--lc)} .badge.cr{background:var(--cr)}
+      @media (prefers-color-scheme: dark){ .badge{color:#0d1526} }
+      .sp p{font-size:14.5px;margin:0}
+
+      /* recovery story */
+      .story{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-top:22px}
+      .recovery{display:flex;align-items:stretch;gap:0;margin:18px 0 6px;flex-wrap:wrap}
+      .rec-step{flex:1 1 150px;text-align:center;padding:14px 8px;background:var(--surface2);border-radius:10px}
+      .rec-step .big{font-family:"Shippori Mincho B1",serif;font-size:30px;font-weight:800;color:var(--clay);display:block;line-height:1.2}
+      .rec-step .lbl{font-size:12.5px;color:var(--ink-soft)}
+      .rec-arrow{align-self:center;font-size:22px;color:var(--ochre);padding:0 8px;font-weight:900}
+      .bases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+      .bases div{border-top:3px solid var(--moss);padding-top:8px;font-size:14px}
+      .bases b{display:block;font-size:15px}
+      .callout{background:var(--ochre-soft);border-radius:var(--radius);padding:18px 22px;margin-top:22px}
+      .callout b{color:var(--clay)}
+      @media (prefers-color-scheme: dark){ .callout b{color:var(--ochre)} }
+
+      /* region list */
+      .regions{display:grid;gap:14px}
+      .region{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;display:grid;grid-template-columns:150px 1fr;gap:6px 22px}
+      .region h3{margin:0;font-size:19px}
+      .region .tag{font-size:12px;font-weight:900;color:var(--ochre);letter-spacing:.08em}
+      .region p{margin:0;font-size:15px}
+      .note{border:1.5px dashed var(--moss);border-radius:var(--radius);padding:16px 22px;margin-top:18px;font-size:15px}
+      .note b{color:var(--forest)}
+      @media (prefers-color-scheme: dark){ .note b{color:var(--moss)} }
+
+      /* famous individuals */
+      .famous{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+      .person{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+      .person.star{grid-column:1/-1;background:var(--forest-deep);color:var(--hero-ink);border:none}
+      .person .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+      .person h3{margin:0;font-size:20px}
+      .person .where{font-size:13px;font-weight:700;color:var(--ochre)}
+      .person.star .where{color:var(--gold-bright)}
+      .person p{margin:0;font-size:15px}
+      .person .age{font-family:"Shippori Mincho B1",serif;font-weight:800;color:var(--clay)}
+      .person.star .age{color:var(--gold-bright)}
+
+      /* protectors */
+      .orgs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+      .org{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+      .org h3{margin:0 0 2px;font-size:17.5px;line-height:1.5}
+      .org .meta{font-size:12.5px;font-weight:900;color:var(--moss);letter-spacing:.05em;margin-bottom:8px}
+      .org p{margin:0;font-size:14.5px}
+      .org .stat{font-weight:900;color:var(--clay)}
+
+      /* fan culture */
+      .quote{background:var(--forest-deep);color:var(--hero-ink);border-radius:var(--radius);padding:28px 30px;margin-bottom:22px}
+      .quote blockquote{margin:0;font-family:"Shippori Mincho B1",serif;font-size:clamp(20px,3.8vw,27px);font-weight:800;line-height:1.7}
+      .quote .by{margin-top:12px;font-size:13.5px;color:#c6d2e4}
+      .quote p{font-size:15px;margin:14px 0 0}
+      .fans{display:grid;gap:0}
+      .fan{display:grid;grid-template-columns:86px 1fr;gap:4px 18px;padding:16px 4px;border-bottom:1px solid var(--line)}
+      .fan .yr{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:20px;color:var(--ochre)}
+      .fan h3{margin:0;font-size:17px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900}
+      .fan p{margin:2px 0 0;font-size:14.5px;color:var(--ink-soft);grid-column:2}
+      .fan h3{grid-column:2}
+      .fan .yr{grid-row:1/3}
+      /* words & quotes */
+      .words{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin-top:22px}
+      .words h3{margin-top:0}
+      .words blockquote{margin:0 0 14px;padding-left:16px;border-left:3px solid var(--ochre);font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:17px;line-height:1.7}
+      .words blockquote .src{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:13px;color:var(--ink-soft);margin-top:4px}
+      .words p{font-size:15px}
+      .words p:last-child{margin-bottom:0}
+
+      .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+      .duo .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+      .duo h3{margin-top:0}
+
+      /* timeline japan */
+      .tl{position:relative;margin-top:6px}
+      .tl-item{display:grid;grid-template-columns:110px 1fr;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+      .tl-item .yr{font-family:"Shippori Mincho B1",serif;font-size:24px;font-weight:800;color:var(--forest)}
+      @media (prefers-color-scheme: dark){ .tl-item .yr{color:var(--moss)} }
+      .tl-item h3{margin:0;font-size:17px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900}
+      .tl-item p{margin:2px 0 0;font-size:15px;color:var(--ink-soft)}
+      .linkbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-top:26px;text-align:center;box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line)}
+      .linkbox p{margin-bottom:16px}
+      .btn{display:inline-flex;align-items:center;min-height:48px;background:var(--ochre);color:#fff;text-decoration:none;font-weight:900;border-radius:99px;padding:10px 28px;font-size:16px}
+      .btn:hover{filter:brightness(1.08)}
+
+      /* books */
+      .books{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+      .book{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px}
+      .book h4{font-family:"Shippori Mincho B1",serif;font-size:17.5px;font-weight:800;margin:0 0 2px;line-height:1.5}
+      .book .meta{font-size:13px;font-weight:700;color:var(--ochre);margin-bottom:6px}
+      .book p{margin:0;font-size:14.5px}
+
+      /* media, goods & signs */
+      .sign-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:14px}
+      .sign-row h4{font-family:"Shippori Mincho B1",serif;font-size:19px;font-weight:800;margin:0 0 6px;line-height:1.45}
+      .sign-row p{margin:0;font-size:15px}
+      .plush-story{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+      .plush-story h4{font-family:"Shippori Mincho B1",serif;font-size:19px;font-weight:800;margin:0 0 6px;line-height:1.45}
+      .plush-story p{margin:0;font-size:15px}
+      .plush-price{font-family:"Shippori Mincho B1",serif;font-weight:800;color:var(--clay);text-align:right;line-height:1.25}
+      .plush-price .amount{font-size:30px;display:block}
+      .plush-price .unit{font-size:13px;color:var(--ink-soft);font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+
+      /* interdisciplinary lens */
+      .lens-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:6px}
+      .lens{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+      .lens .field{font-size:12px;font-weight:900;color:var(--moss);letter-spacing:.08em;margin-bottom:4px}
+      .lens h3{margin:0 0 8px;font-size:19px;line-height:1.45}
+      .lens p{margin:0;font-size:15px}
+      .lens p + p{margin-top:8px}
+
+
+      /* external source links */
+      .extlink{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ochre);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+      .extlink:hover{border-bottom-color:var(--ochre)}
+      .extlink::after{content:"↗";font-size:11px;margin-left:3px}
+      .extlink + .extlink{margin-left:14px}
+      a.inl{color:inherit;text-decoration:underline;text-decoration-color:var(--ochre);text-underline-offset:3px}
+      .quote .extlink{color:var(--gold-bright);border-bottom-color:rgba(227,184,98,.55)}
+      .person.star .extlink{color:var(--gold-bright);border-bottom-color:rgba(227,184,98,.55)}
+      .fan .extlink{grid-column:2;justify-self:start}
+      .morelinks{margin-top:16px;font-size:13px;color:var(--ink-soft)}
+      .morelinks a{font-weight:700}
+
+      /* ---------- Chapters & subsections (5-chapter layout) ---------- */
+      .chapter-head{background:var(--forest-deep);color:var(--hero-ink);border-radius:var(--radius);border:1px solid var(--gold);border-top:5px solid var(--gold);padding:26px 28px;margin-top:64px}
+      .chapter-head.first{margin-top:36px}
+      .chapter-head .ch-label{display:inline-block;font-size:13px;letter-spacing:.16em;font-weight:900;color:var(--gold-bright);border:1.5px solid var(--gold-bright);border-radius:999px;padding:3px 16px;margin:0 0 12px}
+      .chapter-head h2{color:var(--hero-ink);font-size:clamp(26px,5vw,36px);margin:0}
+      .chapter-head .ch-intro{margin:8px 0 0;font-size:15px;line-height:1.8;color:#ccd8e8;max-width:44em}
+      .sub-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--forest);padding-bottom:10px;margin-bottom:26px}
+      .sub-head .sub-label{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--ochre);white-space:nowrap;border:1.5px solid var(--ochre);border-radius:999px;padding:2px 12px}
+      .sub-head h3{font-family:"Shippori Mincho B1",serif;font-size:clamp(21px,4.2vw,28px);font-weight:800;margin:0;line-height:1.4}
+      .sub-head p{margin:2px 0 0;color:var(--ink-soft);font-size:14px}
+      section.subsec{padding:38px 0 8px}
+
+      /* ---------- TOC (chapters + subsections) ---------- */
+      nav.toc .wrap{display:block;padding-top:10px;padding-bottom:10px}
+      .toc-group{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:5px 0}
+      .toc-group + .toc-group{border-top:1px dashed var(--line)}
+      .toc-group a{white-space:nowrap}
+      nav.toc a.toc-ch{background:var(--surface2);font-weight:900}
+      nav.toc a.toc-sub{font-size:12.5px;font-weight:500;color:var(--ink-soft);padding:6px 10px;min-height:32px}
+      nav.toc a.toc-sub.active{background:var(--forest);color:#ffffff}
+      nav.toc a.toc-ch.active{background:var(--forest);color:#ffffff}
+      @media (max-width:760px){ .chapter-head{padding:22px 20px} }
+
+      /* ---------- Chapter tabs & pager (page-turning) ---------- */
+      .chapter[hidden]{display:none}
+      .ch-tabs{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+      .ch-tabs .tabs-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}
+      .ch-tab{flex:1 1 150px;display:flex;flex-direction:column;align-items:flex-start;gap:0;background:transparent;border:1px solid transparent;border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ink);font-family:inherit;text-align:left;line-height:1.35}
+      .ch-tab .tab-no{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--ochre);border:1.5px solid var(--ochre);border-radius:999px;padding:0 9px;margin-bottom:3px}
+      .ch-tab .tab-title{font-size:13.5px;font-weight:700}
+      .ch-tab:hover{background:var(--surface2)}
+      .ch-tab.active{background:var(--forest);color:#ffffff}
+      .ch-tab.active .tab-no{color:var(--gold-bright);border-color:var(--gold-bright)}
+      .pager{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+      .pager-btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--surface);border:1.5px solid var(--moss);border-radius:12px;padding:10px 20px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:15px;font-weight:900;line-height:1.45;text-align:left}
+      .pager-btn .to{font-size:12px;font-weight:700;color:var(--ink-soft)}
+      .pager-btn:hover{background:var(--surface2)}
+      .pager-btn.next{margin-left:auto;align-items:flex-end;text-align:right;background:var(--ochre);border-color:var(--ochre);color:#fff}
+      .pager-btn.next .to{color:rgba(255,255,255,.88)}
+      .pager-btn.next:hover{filter:brightness(1.08);background:var(--ochre)}
+      @media (max-width:760px){
+        .ch-tab{flex-basis:calc(50% - 6px)}
+        .pager-btn{flex:1 1 100%}
+        .pager-btn.next{margin-left:0}
+      }
+
+      /* ---------- language toggle ---------- */
+      .lang-toggle{display:flex;justify-content:flex-end;margin:0 0 20px}
+      .lang-toggle button{cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:5px 16px;min-height:2rem;background:transparent;color:var(--hero-ink);border:1px solid var(--gold)}
+      .lang-toggle button:first-child{border-radius:999px 0 0 999px;border-right:none}
+      .lang-toggle button:last-child{border-radius:0 999px 999px 0}
+      .lang-toggle button[aria-pressed="true"]{background:var(--gold);color:#14273f;border-color:var(--gold)}
+
+      footer{margin-top:56px;background:var(--forest-deep);color:#ccd6e4;padding:36px 0 44px;font-size:13.5px;line-height:1.9;border-top:6px double var(--gold)}
+      footer h3{color:#ffffff;font-size:16px;margin:0 0 8px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900}
+      footer p{margin:0 0 10px}
+      footer code{background:rgba(255,255,255,.14);padding:1px 7px;border-radius:5px;font-size:12.5px;color:#e6ddc4}
+
+      @media (max-width:760px){
+        .sign-row,.plush-story{grid-template-columns:1fr}
+        .plush-price{text-align:left}
+        .species,.bases,.orgs,.duo,.books,.lens-grid{grid-template-columns:1fr}
+        .famous{grid-template-columns:1fr}
+        .person.star{grid-template-columns:1fr}
+        .region{grid-template-columns:1fr}
+        .fan{grid-template-columns:64px 1fr}
+        .tl-item{grid-template-columns:84px 1fr}
+        section{padding-top:40px}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero-body">
+        <div class="lang-toggle" role="group" aria-label="言語 / Language">
+          <button type="button" id="lang-btn-ja" aria-pressed="true">日本語</button>
+          <button type="button" id="lang-btn-en" aria-pressed="false">English</button>
+        </div>
+        <p class="series">WOMBAT UNIVERSE</p>
+        <h1 data-i18n="h1">ウォンバット・ユニヴァース</h1>
+        <p class="fan-note" data-i18n="fan-note">このページは、ウォンバットを愛する個人が運営する非公式のファンサイトです。関係団体の承認は得ておりません。</p>
+        <p class="tagline" data-i18n="tagline">ポケットから世界へ</p>
+        <p class="lead" data-i18n="lead">『ウォンバット・クロニクル ― 日本版』の姉妹編。本国オーストラリアの3種の今、世界へ渡ったウォンバットたち、彼らを守る人たち、そして200年続くファンの文化をまとめた総合ポータル。</p>
+      </div>
+    </header>
+
+    <nav class="ch-tabs" aria-label="章" data-i18n-aria="tabs-aria">
+      <div class="wrap tabs-row">
+        <button type="button" class="ch-tab" data-go="1"><span class="tab-no" data-i18n="ch1-label">第1章</span><span class="tab-title" data-i18n="tab1-title">動物としてのウォンバット</span></button>
+        <button type="button" class="ch-tab" data-go="2"><span class="tab-no" data-i18n="ch2-label">第2章</span><span class="tab-title" data-i18n="tab2-title">ウォンバットと生きる人々</span></button>
+        <button type="button" class="ch-tab" data-go="3"><span class="tab-no" data-i18n="ch3-label">第3章</span><span class="tab-title" data-i18n="tab3-title">文化の中のウォンバット</span></button>
+        <button type="button" class="ch-tab" data-go="4"><span class="tab-no" data-i18n="ch4-label">第4章</span><span class="tab-title" data-i18n="tab4-title">ウォンバットから広がる学び</span></button>
+      </div>
+    </nav>
+
+        <nav class="toc" aria-label="目次" data-i18n-aria="toc-aria">
+      <div class="wrap">
+        <div class="toc-group">
+          <a class="toc-ch" href="#ch1" data-i18n="toc-ch1">第1章 動物としてのウォンバット</a>
+          <a class="toc-sub" href="#australia" data-i18n="toc-australia">本国3種とキタケバナの回復</a>
+          <a class="toc-sub" href="#evolution" data-i18n="toc-evolution">進化と親戚たち</a>
+          <a class="toc-sub" href="#world" data-i18n="toc-world">世界の飼育の地図</a>
+          <a class="toc-sub" href="#wild-death" data-i18n="toc-wild-death">野生の死因</a>
+        </div>
+        <div class="toc-group">
+          <a class="toc-ch" href="#ch2" data-i18n="toc-ch2">第2章 ウォンバットと生きる人々</a>
+          <a class="toc-sub" href="#famous" data-i18n="toc-famous">有名なウォンバットたち</a>
+          <a class="toc-sub" href="#protectors" data-i18n="toc-protectors">守る人たち</a>
+          <a class="toc-sub" href="#causes-of-death" data-i18n="toc-causes">飼育下の死因</a>
+        </div>
+        <div class="toc-group">
+          <a class="toc-ch" href="#ch3" data-i18n="toc-ch3">第3章 文化の中のウォンバット</a>
+          <a class="toc-sub" href="#tradition" data-i18n="toc-tradition">伝承と物語</a>
+          <a class="toc-sub" href="#fan-culture" data-i18n="toc-fan-culture">ファンと人の文化</a>
+          <a class="toc-sub" href="#works" data-i18n="toc-works">作品になったウォンバット</a>
+          <a class="toc-sub" href="#objects-town" data-i18n="toc-objects">モノとまちに残るウォンバット</a>
+        </div>
+        <div class="toc-group">
+          <a class="toc-ch" href="#ch4" data-i18n="toc-ch4">第4章 ウォンバットから広がる学び</a>
+          <a class="toc-sub" href="#lens" data-i18n="toc-lens">分野の入口</a>
+          <a class="toc-sub" href="#education" data-i18n="toc-education">教育の現場</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <div class="chapter" data-ch="1">
+      <div class="chapter-head first" id="ch1">
+        <p class="ch-label" data-i18n="ch1-label">第1章</p>
+        <h2 data-i18n="ch1-h2">動物としてのウォンバット</h2>
+        <p class="ch-intro" data-i18n="ch1-intro">本国の3種の今と、世界へ渡った仲間たちの地図。まずは動物そのものから。</p>
+      </div>
+
+      <section class="subsec" id="australia">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="aus-h">本国3種とキタケバナの回復</h3><p data-i18n="aus-sub">ウォンバットは3種だけ。その3種の明暗が、いま大きく分かれている。</p></div></div>
+
+        <div class="species">
+          <article class="sp">
+            <div class="body">
+              <h3 data-i18n="sp1-h">ヒメウォンバット</h3>
+              <p class="latin" data-i18n="sp1-latin">Common Wombat ／ <i>Vombatus ursinus</i></p>
+              <span class="badge lc" data-i18n="sp1-badge">IUCN：Least Concern</span>
+              <p data-i18n="sp1-p">2024年評価で成熟個体は<strong>100万〜200万</strong>、個体数は安定。ただしバス海峡の亜種のみ <strong>Vulnerable</strong>（危急）に指定されている。</p>
+              <a class="extlink" href="https://www.iucnredlist.org/species/40556/258654868" target="_blank" rel="noopener" data-i18n="sp1-src">出典：IUCN Red List</a>
+            </div>
+          </article>
+          <article class="sp">
+            <div class="body">
+              <h3 data-i18n="sp2-h">ミナミケバナウォンバット</h3>
+              <p class="latin" data-i18n="sp2-latin">Southern Hairy-nosed Wombat ／ <i>Lasiorhinus latifrons</i></p>
+              <span class="badge lc" data-i18n="sp2-badge">IUCN：Least Concern（2024年格上げ）</span>
+              <p data-i18n="sp2-p">2024年の再評価で <strong>Near Threatened から Least Concern へ</strong>変更された。成熟個体は<strong>25万〜50万</strong>で、増加傾向にある。</p>
+              <a class="extlink" href="https://www.iucnredlist.org/species/40555/258654451" target="_blank" rel="noopener" data-i18n="sp2-src">出典：IUCN Red List</a>
+            </div>
+          </article>
+          <article class="sp">
+            <div class="body">
+              <h3 data-i18n="sp3-h">キタケバナウォンバット</h3>
+              <p class="latin" data-i18n="sp3-latin">Northern Hairy-nosed Wombat ／ <i>Lasiorhinus krefftii</i></p>
+              <span class="badge cr" data-i18n="sp3-badge">IUCN・豪州法とも Critically Endangered</span>
+              <p data-i18n="sp3-p">3種の中で唯一、絶滅の瀬戸際にある種。かつて35頭まで減った個体群の回復が、いまも続けられている（下記）。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="story">
+          <h3 style="margin-top:0" data-i18n="story-h">キタケバナの回復の物語 ― 35頭からの帰還</h3>
+          <div class="recovery">
+            <div class="rec-step"><span class="big" data-i18n="rec1-big">35頭</span><span class="lbl" data-i18n="rec1-lbl">1980年代初頭<br />絶滅寸前まで減少</span></div>
+            <div class="rec-arrow" aria-hidden="true">→</div>
+            <div class="rec-step"><span class="big" data-i18n="rec2-big">約415頭</span><span class="lbl" data-i18n="rec2-lbl">2024年<br />クイーンズランド州政府</span></div>
+          </div>
+          <p data-i18n="story-p">回復を支える拠点は3か所。第3拠点は2025年に<strong>「Dhuny Yumba（ウォンバットの家）国立公園」</strong>として指定された。そしてこの回復の中心人物が、30年間にわたり保全専任を務めた <strong>Alan Horsup 博士</strong>である。</p>
+          <div class="bases">
+            <div data-i18n="base1"><b>エッピング・フォレスト</b>約400頭（2022年センサス）。本拠地であり、個体群のほぼ全体がここに暮らす。</div>
+            <div data-i18n="base2"><b>Richard Underwood Nature Refuge</b>約18頭。第2の拠点として個体群を分けた。</div>
+            <div data-i18n="base3"><b>Dhuny Yumba 国立公園</b>2025年指定の第3拠点。2024年に22頭の移送が始まり、2025年8月には37頭になった。「ウォンバットの家」の名を持つ。</div>
+          </div>
+          <p class="small" style="margin:14px 0 0" data-i18n="story-note">拠点ごとの頭数は時点の異なる概数で、単純に足し合わせると公式総数とは一致しない。総数としては、クイーンズランド州政府の約415頭（2024年）を採っている。</p>
+          <a class="extlink" href="https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/creating-new-populations" target="_blank" rel="noopener" data-i18n="story-src">出典：クイーンズランド州政府（新しい個体群づくり）</a>
+        </div>
+
+        <div class="callout">
+          <p style="margin:0" data-i18n="aus-callout"><b>脅威は身近なところに。</b>3種に共通する脅威は、ヒゼンダニによる<strong>疥癬</strong>と、道路での事故（<strong>ロードキル</strong>）。市民科学プロジェクト <a class="inl" href="https://WomSat.org.au/" target="_blank" rel="noopener"><strong>WomSAT</strong></a>（2015年開始）は、一般の人の目撃報告を研究に活かす仕組みで、累計報告は<strong>2万5千件超</strong>。道端で見かけた1件の報告が、そのまま保全のデータになる。</p>
+        </div>
+      </section>
+
+      <section class="subsec" id="evolution">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="evo-h">進化と親戚たち</h3><p data-i18n="evo-sub">一番近い生きている親戚はコアラ。だが系譜をたどれば、そこには巨大な絶滅動物たちが並んでいる。</p></div></div>
+
+        <p data-i18n="evo-p1">ウォンバットに一番近い、いま生きている親戚は<strong>コアラ</strong>である。ウォンバット科とコアラ科は姉妹群で、2つを合わせて<strong>ウォンバット形亜目</strong>を作る。カンガルー類とポッサム類も同じ双前歯目の仲間だが、こちらは亜目の中の別の枝に分かれている。ウォンバットとコアラが分かれた時期は、分子による推定で<strong>約3500万〜4000万年前</strong>と幅がある。</p>
+
+        <h3 data-i18n="evo-extinct-h">絶滅した親戚たち ― 9科のうち7科</h3>
+        <p data-i18n="evo-extinct-p">ウォンバット形亜目は全部で9科。そのうち<strong>7科はすでに絶滅</strong>し、生き残っているのはウォンバット科とコアラ科だけである。絶滅した仲間たちには、驚くような顔ぶれが並ぶ。</p>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="dip-h">ディプロトドン</h4>
+            <p class="meta" data-i18n="dip-meta">ディプロトドン科 ／ 史上最大の有袋類</p>
+            <p data-i18n="dip-p">体重は最大で<strong>約2,800kg</strong>。史上最大の有袋類とされる巨獣で、ウォンバットと同じ亜目の親戚にあたる。</p>
+            <a class="extlink" href="https://australian.museum/learn/australia-over-time/extinct-animals/diprotodon-optatum/" target="_blank" rel="noopener" data-i18n="dip-src">出典：オーストラリア博物館</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="thy-h">ティラコレオ</h4>
+            <p class="meta" data-i18n="thy-meta">ティラコレオ科 ／ 肉食に転じた変わり種</p>
+            <p data-i18n="thy-p">草食の祖先から<strong>肉食に転じた</strong>異色の存在。「有袋ライオン」とも呼ばれるが、ライオンではなくウォンバット形亜目の仲間である。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="pal-h">パロルケステス類</h4>
+            <p class="meta" data-i18n="pal-meta">パロルケステス科 ／ 「有袋類のバク」</p>
+            <p data-i18n="pal-p">鼻先の形から<strong>「有袋類のバク」</strong>と呼ばれるグループ。バクに似た暮らしをしていたとみられる親戚たちである。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="muk-h">ムクピルナ</h4>
+            <p class="meta" data-i18n="muk-meta">ムクピルナ科 ／ 2020年に記載</p>
+            <p data-i18n="muk-p"><strong>約2500万年前</strong>の地層から見つかり、<strong>2020年に記載</strong>されたばかりの親戚。ウォンバット類の初期の姿を伝える化石である。</p>
+          </article>
+        </div>
+
+        <h3 data-i18n="teeth-h">歯が語る進化 ― 根のない歯は、後から手に入れた</h3>
+        <p data-i18n="teeth-p">現生のウォンバット3種はすべて、<strong>根がなく一生伸び続ける歯</strong>を持つ。これは有袋類の中で<strong>唯一</strong>の特徴である。ところが最古級のウォンバット科<strong>リゾファスコロヌス</strong>は、名のとおり<strong>「根のある歯」</strong>を持っていた。つまり根のない歯は、ウォンバット科の出発点からあった性質ではなく、進化の途中で獲得されたものだということになる。</p>
+
+        <h3 data-i18n="giant-h">巨大な絶滅ウォンバット</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="pha-h">ファスコロヌス</h4>
+            <p class="meta" data-i18n="pha-meta">絶滅した巨大ウォンバット ／ 約4万年前に絶滅</p>
+            <p data-i18n="pha-p">体重は<strong>約150〜250kg</strong>と推定される（推定には幅がある）。現生種の何倍もの大きさのウォンバットが、<strong>約4万年前</strong>まで生きていた。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="ram-h">ラムサイア</h4>
+            <p class="meta" data-i18n="ram-meta">絶滅した大型ウォンバット ／ 約100kg</p>
+            <p data-i18n="ram-p">体重<strong>約100kg</strong>級の大型種。ただし大きさに似合わず、<strong>巣穴暮らしはしていなかった</strong>とされる。大きなウォンバットが、必ずしも穴掘り名人だったわけではない。</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <p style="margin:0" data-i18n="evo-callout"><b>後ろ向きの袋は、コアラとの共通点。</b>ウォンバットの育児嚢（袋）の開口部は後ろ向きで、これは掘るときに<strong>土が子どもにかからない</strong>ための工夫とされる。この後ろ向きの袋は、木の上で暮らす<strong>コアラとも共通</strong>する特徴で、2つの科が姉妹群であることを体のつくりからも物語っている。</p>
+        </div>
+
+        <div class="note" data-i18n="evo-note"><b>見た目で呼ばれた名前と、取り違え注意。</b>ヨーロッパの入植者はウォンバットを<strong>「アナグマ」</strong>と呼び、百科事典 <strong>Britannica</strong> は<strong>ウッドチャック（マーモット類）</strong>になぞらえて紹介する。いずれも姿かたちからの類推で、実際の親戚ではない。また「木登りするウォンバットの親戚」として語られるのは、ウォンバット科ではなく<strong>ニンバドン</strong>の話である。名前の似た話の取り違えに注意したい。</div>
+      </section>
+
+      <section class="subsec" id="world">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="world-h">世界の飼育の地図</h3><p data-i18n="world-sub">豪州外で飼われるのはヒメとミナミケバナの2種のみ。キタケバナは豪州外にいない。</p></div></div>
+
+        <p data-i18n="world-intro">世界合計の公式値はないが、豪州外の飼育は<strong>総計で数十頭規模</strong>。日本の年表で数える国内の個体数とは違い、世界では「点」で散らばる小さな個体群が、計画繁殖の網でつながれている。</p>
+
+        <div class="regions">
+          <article class="region">
+            <div><span class="tag">EUROPE</span><h3 data-i18n="eu-h">ヨーロッパ</h3></div>
+            <div>
+            <p data-i18n="eu-p">世界で最も層が厚い地域。<strong>EEP</strong>（欧州絶滅危惧種繁殖計画、2004年開始、調整園はデュイスブルク）のもとで管理される。ドイツは4園（デュイスブルク、ハノーファー、ヴィルヘルマ、ハレ）、そのほかブダペスト、プラハ、コペンハーゲン、ボーバル、BestZoo、La Torbiera、ハマートンなど。欧州唯一のミナミケバナはロングリートの <strong>Ellie</strong> 1頭。</p>
+            <a class="extlink" href="https://zoo-duisburg.de/unser-zoo/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=429&amp;cHash=e4fd6ce61ab54f69ea4bc131cad33c6c" target="_blank" rel="noopener" data-i18n="eu-src1">出典：デュイスブルク動物園（EEP調整園）</a><a class="extlink" href="https://www.longleat.co.uk/things-to-do/animals/southern-hairy-nosed-wombat" target="_blank" rel="noopener" data-i18n="eu-src2">出典：ロングリート</a>
+            </div>
+          </article>
+          <article class="region">
+            <div><span class="tag">NORTH AMERICA</span><h3 data-i18n="na-h">北米</h3></div>
+            <div>
+            <p data-i18n="na-p">ミナミケバナ<strong>約10頭</strong>をブルックフィールド動物園が中心になって管理する。トロント、ズー・マイアミ、ロサンゼルス、コロンバスなどに分散し、<strong>2026年にはトロントとマイアミで繁殖</strong>があった。</p>
+            <a class="extlink" href="https://www.torontozoo.com/mediaroom/press2026/20261007" target="_blank" rel="noopener" data-i18n="na-src1">出典：トロント動物園</a><a class="extlink" href="https://themiami.org/news/zoo-miami-announces-historic-wombat-birth" target="_blank" rel="noopener" data-i18n="na-src2">出典：ズー・マイアミ</a>
+            </div>
+          </article>
+          <article class="region">
+            <div><span class="tag">ASIA</span><h3 data-i18n="asia-h">アジア</h3></div>
+            <div>
+            <p data-i18n="asia-p">日本の2園6頭のほか、タイ・カオキアオの<strong>アイサ1頭</strong>、インドネシアのタマンサファリプリゲン。アジアのウォンバットは、園ごとに「その国で唯一に近い存在」になりやすい。</p>
+            <a class="extlink" href="https://thepattayanews.com/2025/11/16/khao-kheow-open-zoo-welcomes-new-star-aunt-aisa-only-wombat-currently-on-display-in-thailand/" target="_blank" rel="noopener" data-i18n="asia-src1">出典：The Pattaya News（カオキアオ）</a><a class="extlink" href="https://tamansafari.com/taman-safari-prigen/australiana-zone/" target="_blank" rel="noopener" data-i18n="asia-src2">出典：タマン・サファリ・プリゲン</a>
+            </div>
+          </article>
+          <article class="region">
+            <div><span class="tag">SOUTH AMERICA</span><h3 data-i18n="sa-h">中南米</h3></div>
+            <div>
+            <p data-i18n="sa-p">飼育があるのは<strong>サンパウロ水族館のみ</strong>。南半球の同じ側にいながら、大陸を越えた移動はそれだけ稀だということでもある。</p>
+            <a class="extlink" href="https://www.attractionsmanagement.com/attractions-news/Sao-Paulo-Aquarium-welcomes-first-polar-bears-to-Brazil-in-US5m-expansion/315303" target="_blank" rel="noopener" data-i18n="sa-src">出典：Attractions Management</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="note" data-i18n="world-note"><b>野外に定着した個体群は、どこにもない。</b>19世紀の「順化」の時代、多くの動物が世界各地の野外に放たれたが、ウォンバットは放たれなかった。豪州外のウォンバットは、いまもすべて人の管理のもとで暮らしている。</div>
+      </section>
+
+      <section class="subsec" id="wild-death">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="wd-h">野生の死因</h3><p data-i18n="wd-sub">野生では何が命を奪うのか。数字は死因ごとに、地域ごとに残っている。</p></div></div>
+
+        <p data-i18n="wd-intro">野生のウォンバットについて、死因別に集計した統計はありません。数字は死因ごと・地域ごとに分かれて存在していて、それらを同じ土俵で比べる統合データはない、というのが現状です。ここでは、研究や公的資料に残る数字を死因ごとに並べます。</p>
+
+        <h3 data-i18n="wd-road-h">交通事故（ロードキル）</h3>
+        <p data-i18n="wd-road-p">ニューサウスウェールズ州の研究では、保護区内の最適な生息地において、年間のロードキルが州の総個体数の<strong>最大13.6%</strong>に達しうると推計されています。市民からの報告では冬季に多く、大半は疥癬にかかっていない健康な個体でした。健康な個体がそのまま命を落とす点で、病気とは性質の違う死因です。</p>
+        <a class="extlink" href="https://opus.lib.uts.edu.au/handle/10453/22171" target="_blank" rel="noopener" data-i18n="wd-road-src">出典：Roger et al. 2012（UTSリポジトリ）</a>
+
+        <h3 data-i18n="wd-mange-h">疥癬（ヒゼンダニ）</h3>
+        <p data-i18n="wd-mange-p">ヒゼンダニによる疥癬の有病率は、局地調査で<strong>7.0〜40.7%</strong>と幅があります。ふだんは低く推移しますが局地的に大発生し、タスマニアのナラウンタプ国立公園では2010年から2016年に個体数が<strong>94%減</strong>りました。衰弱して保護された個体では<strong>62%</strong>が重度の疥癬だったのに対し、健康な個体群では<strong>4%</strong>にとどまります。ふだんの個体群では目立たなくても、衰弱した個体の死因としては支配的です。</p>
+        <a class="extlink" href="https://www.publish.csiro.au/am/am20001" target="_blank" rel="noopener" data-i18n="wd-mange-src1">出典：Stannard et al. 2021（Australian Mammalogy）</a><a class="extlink" href="https://nre.tas.gov.au/wildlife-management/fauna-of-tasmania/mammals/possums-kangaroos-and-wombats/wombat/wombat-mange/wombat-mange-faqs" target="_blank" rel="noopener" data-i18n="wd-mange-src2">出典：タスマニア州政府（疥癬FAQ）</a>
+
+        <h3 data-i18n="wd-drought-h">干ばつ</h3>
+        <p data-i18n="wd-drought-p">ミナミケバナウォンバットは干ばつに弱く、南オーストラリアの Yookamurra 保護区では推定個体数が<strong>2,100頭（2020年）から630頭（2025年）</strong>へ減りました。干ばつの年は繁殖も止まります。死そのものだけでなく、生まれるはずの子が生まれないことも、個体群を細らせます。</p>
+
+        <h3 data-i18n="wd-other-h">そのほかの記録</h3>
+        <p data-i18n="wd-other-p">ほかにも、<strong>トキソプラズマ症</strong>の致死例、毒草による肝臓の病気の大発生、<strong>ディンゴによる捕食</strong>（キタケバナでは壊滅的な打撃になった記録があります）、人による<strong>許可捕殺</strong>（ビクトリア州で年間数千頭規模の許可）などが記録されています。</p>
+        <a class="extlink" href="https://www.sciencedirect.com/science/article/pii/S1383576914001640" target="_blank" rel="noopener" data-i18n="wd-other-src">出典：Donahoe et al. 2015（トキソプラズマ症、Parasitology International）</a>
+      </section>
+
+        <nav class="pager" aria-label="章の移動" data-i18n-aria="pager-aria">
+          <button type="button" class="pager-btn next" data-go="2" data-i18n="pager1-next">次の章へ →<span class="to">第2章 ウォンバットと生きる人々</span></button>
+        </nav>
+      </div>
+
+      <div class="chapter" data-ch="2">
+      <div class="chapter-head" id="ch2">
+        <p class="ch-label" data-i18n="ch2-label">第2章</p>
+        <h2 data-i18n="ch2-h2">ウォンバットと生きる人々</h2>
+        <p class="ch-intro" data-i18n="ch2-intro">名前で呼ばれる個体たちと、彼らを守る人たち。人とウォンバットの暮らしを見る。</p>
+      </div>
+
+      <section class="subsec" id="famous">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch2-label">第2章</span><div><h3 data-i18n="fam-h">有名なウォンバットたち</h3><p data-i18n="fam-sub">名前で呼ばれる個体たち。長寿の系譜と、動画で世界に知られた顔ぶれ。</p></div></div>
+
+        <div class="famous">
+          <article class="person star">
+            <div>
+              <div class="who" data-i18n="patrick-who"><h3>パトリック</h3><span class="where">オーストラリア・バララット</span></div>
+              <p data-i18n="patrick-p">「世界一有名なウォンバット」。2017年、飼育下の有袋類として史上最長寿の <span class="age">少なくとも30歳200日</span> で没した。その「最長寿」の座は、五月山の<strong>ワイン</strong>が継いでいる。世界の記録と日本の園が、1頭の生涯でつながっている。</p>
+              <a class="extlink" href="https://www.guinnessworldrecords.com/world-records/oldest-marsupial" target="_blank" rel="noopener" data-i18n="patrick-src">出典：ギネス世界記録</a>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="who" data-i18n="carver-who"><h3>カーバー</h3><span class="where">シカゴ・ブルックフィールド</span></div>
+            <p data-i18n="carver-p"><span class="age">34歳7か月</span>まで生きたミナミケバナ。豪州外で生まれた最初期の1頭で、北米の個体群の礎になった存在。</p>
+            <a class="extlink" href="https://en.wikipedia.org/wiki/Southern_hairy-nosed_wombat" target="_blank" rel="noopener" data-i18n="carver-src">出典：Wikipedia（原典はシカゴ動物学協会の追悼文）</a>
+          </article>
+          <article class="person">
+            <div class="who" data-i18n="hamlet-who"><h3>ハムレット</h3><span class="where">トロント</span></div>
+            <p data-i18n="hamlet-p"><span class="age">34歳</span>まで生きたミナミケバナ。その血は受け継がれ、2026年生まれのクローバーの母マティルバは、ハムレットの曾孫にあたる。</p>
+            <a class="extlink" href="https://en.wikipedia.org/wiki/Southern_hairy-nosed_wombat" target="_blank" rel="noopener" data-i18n="hamlet-src">出典：Wikipedia（Toronto Star の報道を引用）</a>
+          </article>
+          <article class="person">
+            <div class="who" data-i18n="george-who"><h3>ジョージ</h3><span class="where">オーストラリア</span></div>
+            <p data-i18n="george-p">保護された子ウォンバット。その動画が<strong>4,000万回再生</strong>され、ウォンバットの顔を世界中に届けた。</p>
+            <a class="extlink" href="https://www.straitstimes.com/asia/australianz/george-the-wombat-turns-one-warms-hearts-again" target="_blank" rel="noopener" data-i18n="george-src">出典：Straits Times（AFP配信）</a>
+          </article>
+          <article class="person">
+            <div class="who" data-i18n="aisa-who"><h3>アイサ</h3><span class="where">タイ・カオキアオ</span></div>
+            <p data-i18n="aisa-p">タイで唯一展示されているウォンバット、<span class="age">22歳</span>。頭に花冠を載せた動画や仕草がタイのSNSで人気の「アイサおばさん」。</p>
+            <a class="extlink" href="https://today.line.me/th/v3/article/9mLyBPe" target="_blank" rel="noopener" data-i18n="aisa-src">出典：LINE TODAY（園の公式紹介）</a>
+          </article>
+          <article class="person">
+            <div class="who" data-i18n="clover-who"><h3>クローバー</h3><span class="where">トロント</span></div>
+            <p data-i18n="clover-p">2026年生まれ。同園で<strong>30年以上ぶり</strong>に育った子で、名前は<strong>1万6千票超</strong>の一般投票で決まった。投票で名前をもらう子は、ファンと一緒に育っていく。</p>
+            <a class="extlink" href="https://www.torontozoo.com/mediaroom/press2026/20261007" target="_blank" rel="noopener" data-i18n="clover-src">出典：トロント動物園</a>
+          </article>
+          <article class="person">
+            <div class="who" data-i18n="otto-who"><h3>オットー</h3><span class="where">米・アルバカーキ</span></div>
+            <p data-i18n="otto-p">北米唯一のタスマニア亜種（ヒメ）の最後の1頭。2025年7月、<span class="age">16歳</span>で安楽死された。その死で、北米のタスマニア亜種はいなくなった。</p>
+            <a class="extlink" href="https://www.cabq.gov/artsculture/biopark/news/abq-biopark-grieves-the-loss-of-resident-wombat" target="_blank" rel="noopener" data-i18n="otto-src">出典：アルバカーキ市公式発表</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="subsec" id="protectors">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch2-label">第2章</span><div><h3 data-i18n="pro-h">守る人たち</h3><p data-i18n="pro-sub">豪州各地で、保護・治療・野生復帰を担う団体たち。その多くが、1頭との出会いから始まっている。</p></div></div>
+
+        <div class="orgs">
+          <article class="org">
+            <h3>Wombat Awareness Organisation</h3>
+            <p class="meta" data-i18n="org1-meta">南オーストラリア州 ／ ミナミケバナ専門</p>
+            <p data-i18n="org1-p">創設者 <strong>Brigitte Stevens</strong> は、孤児の <strong>Barney</strong> を引き取ったことがきっかけで、全財産を売って移住し団体を立ち上げた。保護中の個体は <span class="stat">157頭</span>、Facebookフォロワーは<span class="stat">約59万</span>。</p>
+            <a class="extlink" href="https://wombatawareness.com/" target="_blank" rel="noopener" data-i18n="org-link">公式ページ</a>
+          </article>
+          <article class="org">
+            <h3>Wombat Rescue</h3>
+            <p class="meta" data-i18n="org2-meta">キャンベラ周辺 ／ ヒメ専門</p>
+            <p data-i18n="org2-p">代表 <strong>Yolandi Vermaak</strong> の活動は、夜明け前に田舎道を走り、交通事故で死んだ母親の袋を確認することから始まった。巣穴フラップ式の疥癬治療を地域ぐるみで展開している。</p>
+            <a class="extlink" href="https://wombatrescue.com.au/about/about-us/" target="_blank" rel="noopener" data-i18n="org-link">公式ページ</a>
+          </article>
+          <article class="org">
+            <h3>Sleepy Burrows Wombat Sanctuary</h3>
+            <p class="meta" data-i18n="org3-meta">ニューサウスウェールズ州 ／ 2004年設立</p>
+            <p data-i18n="org3-p"><strong>Donna Stepan</strong> が2004年に設立し、累計 <span class="stat">1,700頭以上</span> を支援。Donna は OAM（オーストラリア勲章）を受章した。事前申込で教育訪問を受け付ける、唯一の団体でもある。</p>
+            <a class="extlink" href="https://sleepyburrows.com.au/about/" target="_blank" rel="noopener" data-i18n="org-link">公式ページ</a>
+          </article>
+          <article class="org">
+            <h3>Cedar Creek Wombat Rescue</h3>
+            <p class="meta" data-i18n="org4-meta">ニューサウスウェールズ州 ／ 専用病院</p>
+            <p data-i18n="org4-p">獣医看護師 <strong>Roz Holme</strong> が創設。2020年、<strong>豪州唯一のウォンバット専用病院</strong>を開院した。野生の患者を専門に診る病院は、ここだけだ。</p>
+            <a class="extlink" href="https://www.cedarcreekwombatrescue.com/wombat-hospital/" target="_blank" rel="noopener" data-i18n="org-link">公式ページ</a>
+          </article>
+          <article class="org">
+            <h3>Wombat Protection Society of Australia</h3>
+            <p class="meta" data-i18n="org5-meta">全国組織 ／ 会員制度あり</p>
+            <p data-i18n="org5-p">会長 <strong>Amanda Cox</strong> は、巣穴の入口に薬剤つきフラップを付ける投薬法の発明者。初期のフラップは、なんと<strong>アイスクリームの蓋</strong>だった。身近な材料の工夫が、野生の治療を変えた。</p>
+            <a class="extlink" href="https://www.wombatprotection.org.au/" target="_blank" rel="noopener" data-i18n="org-link">公式ページ</a>
+          </article>
+          <article class="org">
+            <h3>The Wombat Foundation</h3>
+            <p class="meta" data-i18n="org6-meta">キタケバナ専門 ／ Hairy-Nosed Day 主催</p>
+            <p data-i18n="org6-p">最も絶滅に近いキタケバナ専門の財団。毎年<strong>5月11日</strong>の <a class="inl" href="https://www.wombatfoundation.com.au/hairy-nosed-day/" target="_blank" rel="noopener"><strong>Hairy-Nosed Day</strong></a> を主催し、この種の存在を世界に知らせる日を作っている。</p>
+            <a class="extlink" href="https://www.wombatfoundation.com.au/" target="_blank" rel="noopener" data-i18n="org-link">公式ページ</a>
+          </article>
+        </div>
+        <p class="morelinks" data-i18n="pro-morelinks">関連リンク：<a href="https://mangemanagement.org.au/" target="_blank" rel="noopener">Mange Management</a>（疥癬治療）／<a href="https://wombatrescuetas.org.au/who-we-are/" target="_blank" rel="noopener">Wombat Rescue Tasmania</a></p>
+      </section>
+
+      <section class="subsec" id="causes-of-death">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch2-label">第2章</span><div><h3 data-i18n="cod-h">飼育下の死因</h3><p data-i18n="cod-sub">公表された訃報と症例報告からたどれる、飼育下の最期の記録。</p></div></div>
+
+        <p data-i18n="cod-intro">世界の園で死因まで公表された事例は多くありません。公式発表と学術報告を当たって確認できたのは<strong>17件</strong>で、血統登録（スタッドブック）全体の死因を集計した公表資料はありません。ここに並ぶのは、公表された事例の傾向であって、飼育下全体の統計ではない点に注意が必要です。</p>
+
+        <h3 data-i18n="cod-kidney-h">近年の訃報では、腎臓の病気が目立つ</h3>
+        <p data-i18n="cod-kidney-p">近年の訃報で病名まで出たものでは、腎臓の病気が目立ちます。アルバカーキの <strong>Womona</strong> は慢性腎不全、同じ園の <strong>Otto</strong> は加齢性の慢性腎臓病、タウンズビルの <strong>Tonka</strong> は腎障害で、いずれも回復の見込みがないための安楽殺でした。海外では安楽殺も含めて公表されることが少なくありません。</p>
+        <a class="extlink" href="https://www.cabq.gov/artsculture/biopark/news/abq-biopark-says-goodbye-to-womona-the-wombat" target="_blank" rel="noopener" data-i18n="cod-womona-src">出典：アルバカーキ市公式（Womona）</a><a class="extlink" href="https://www.cabq.gov/artsculture/biopark/news/abq-biopark-grieves-the-loss-of-resident-wombat" target="_blank" rel="noopener" data-i18n="cod-otto-src">出典：アルバカーキ市公式（Otto）</a>
+
+        <h3 data-i18n="cod-acute-h">若い個体の急性死は、感染症の症例報告として</h3>
+        <p data-i18n="cod-acute-p">若い個体の急性死は、感染症の症例報告として記録が残っています。<strong>トキソプラズマ症</strong>（ビクトリア州の飼育個体）、<strong>コクシジウム症</strong>（幼い2頭）、<strong>ヘルペスウイルスによる劇症肝炎</strong>（ブダペスト動物園の2歳）、<strong>慢性銅中毒</strong>、<strong>真菌による肺の病気</strong>などです。珍しい死因ほど論文になりやすいため、この顔ぶれもまた、実態そのものとは分けて読む必要があります。</p>
+        <a class="extlink" href="https://pubmed.ncbi.nlm.nih.gov/9131574/" target="_blank" rel="noopener" data-i18n="cod-toxo-src">出典：トキソプラズマ症の症例報告（PubMed）</a><a class="extlink" href="https://wildlifehealthaustralia.com.au/Portals/0/ResourceCentre/FactSheets/Mammals/Toxoplasmosis_of_Australian_Mammals.pdf" target="_blank" rel="noopener" data-i18n="cod-wha-src">出典：Wildlife Health Australia ファクトシート</a>
+
+        <p style="margin-top:22px" data-i18n="cod-elderly-p">一方で、高齢の個体では病名を出さず「安らかに永眠」とだけ発表する園も多くあります（バララットの <strong>Patrick</strong>、キャンベラの <strong>Winnie</strong> など）。死因が分かるかどうかは、個体の年齢や園の公表の方針にも左右されます。</p>
+
+        <div class="callout">
+          <p style="margin:0" data-i18n="cod-callout"><b>日本との違い。</b>日本では、死因が公表された8頭は老衰や臓器の不全が中心で、安楽殺の公表はありませんでした。海外で腎臓の病気と安楽殺が訃報に明記されるのとは、公表の仕方そのものが違っています。</p>
+        </div>
+
+        <p class="morelinks" data-i18n="cod-morelinks">飼育下で知られる健康上の問題（寄生虫・感染症・足のトラブルなど）の総覧は、飼育マニュアルにもまとめられています：<a href="https://chloelikeswombats.weebly.com/uploads/2/4/2/1/24213535/wombat_husbandry_manual.pdf" target="_blank" rel="noopener">Wombat Husbandry Manual（Treby 2005）</a></p>
+      </section>
+
+        <nav class="pager" aria-label="章の移動" data-i18n-aria="pager-aria">
+          <button type="button" class="pager-btn prev" data-go="1" data-i18n="pager2-prev">← 前の章へ<span class="to">第1章 動物としてのウォンバット</span></button>
+          <button type="button" class="pager-btn next" data-go="3" data-i18n="pager2-next">次の章へ →<span class="to">第3章 文化の中のウォンバット</span></button>
+        </nav>
+      </div>
+
+      <div class="chapter" data-ch="3">
+      <div class="chapter-head" id="ch3">
+        <p class="ch-label" data-i18n="ch3-label">第3章</p>
+        <h2 data-i18n="ch3-h2">文化の中のウォンバット</h2>
+        <p class="ch-intro" data-i18n="ch3-intro">伝承とファンの営み、本や映像、音楽やモノまで。人の文化の中に息づく姿をたどる。</p>
+      </div>
+
+      <section class="subsec" id="tradition">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch3-label">第3章</span><div><h3 data-i18n="trad-h">伝承と物語</h3><p data-i18n="trad-sub">ウォンバットと先住民の関わりは、英語の名前そのものに残っている。</p></div></div>
+
+        <div class="regions">
+          <article class="region">
+            <div><span class="tag">NAME</span><h3 data-i18n="trad-name-h">語源 ― wambad</h3></div>
+            <p data-i18n="trad-name-p">英語の <strong>wombat</strong> は、シドニー地域の先住民ダラグ語の <strong>wambad</strong> に由来する。英語の記録に現れるのは<strong>1798年</strong>から。ダラワル語では <strong>Gulung</strong> と呼ばれた。動物の名前が、その土地の言葉のまま世界に広がった例である。</p>
+          </article>
+          <article class="region">
+            <div><span class="tag">TASMANIA</span><h3 data-i18n="trad-tas-h">タスマニアの伝承 ― 『Taraba』</h3></div>
+            <p data-i18n="trad-tas-p">1830年代に記録された伝承集<strong>『Taraba』</strong>の世界は、創造の精霊<strong>モイヘルニー</strong>、その弟で星の精霊<strong>ドロマディーン</strong>、そして罰の手伝い役<strong>レイジオラッパー</strong>と<strong>ララ</strong>で満ちている。第5話<strong>「Publedina」</strong>は、文字に残る最古のウォンバット伝承。狩人にいじめられていたウォンバットの<strong>ドロゲディ</strong>を前に、モイヘルニーが狩人たちに謝るよう命じ、ドロゲディは新しい名<strong>プブレディナ</strong>を授かった。</p>
+          </article>
+          <article class="region">
+            <div><span class="tag">MAINLAND</span><h3 data-i18n="trad-main-h">本土の物語 ― ウォリーンとミラム</h3></div>
+            <p data-i18n="trad-main-p">ビクトリア州で<strong>1878年</strong>に記録された教訓譚。ウォンバットの<strong>ウォリーン</strong>とカンガルーの<strong>ミラム</strong>の物語で、利己心への罰として、ウォンバットの額は平たくなり穴に住む運命になり、カンガルーには刺さった槍が尾になったと語られる。動物の姿かたちの由来を、行いの結果として説く物語だ。</p>
+          </article>
+          <article class="region">
+            <div><span class="tag">ROCK ART</span><h3 data-i18n="trad-rock-h">岩絵と、入植後の歴史</h3></div>
+            <p data-i18n="trad-rock-p">岩絵にウォンバットが描かれるのは例外的で、ウォレミ国立公園の <strong>Eagle's Reach</strong> に白い輪郭のウォンバットがある。先住民はウォンバットを食料とし、毛皮から紐も作った。だが入植後は害獣とされ、ビクトリア州では<strong>1906年に害獣指定</strong>、<strong>1925〜1966年には懸賞金制度</strong>が置かれた。共に暮らしてきた動物が、わずかな期間で「害獣」に変えられた歴史である。</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <p style="margin:0" data-i18n="trad-callout"><b>言葉は今も生きている。</b>ウォンバットは、現代の再興言語パルワ・カニで <strong>prupilathina</strong> と呼ばれる。2025年には、タスマニア州の病院の子ども病棟が <strong>「Wombat Ward / prupilathina」</strong> と改名された。伝承の言葉が、現代の暮らしの場所の名になっている。</p>
+        </div>
+
+        <div class="note" data-i18n="trad-note"><b>現代の協働。</b>キタケバナの第3拠点では、<strong>Gunggari</strong> の Traditional Owners が州政府や The Wombat Foundation と保全に協働している。その拠点は <strong>「Dhuny Yumba（ウォンバットの家）」</strong> と名付けられた（第1章「本国3種とキタケバナの回復」）。先住民の言葉と知恵が、いまの保全の土台に戻ってきている。</div>
+      </section>
+
+      <section class="subsec" id="fan-culture">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch3-label">第3章</span><div><h3 data-i18n="fan-h">ファンと人の文化</h3><p data-i18n="fan-sub">「ウォンバッター」の系譜は、ヴィクトリア朝の画家のアトリエから始まっている。</p></div></div>
+
+        <div class="quote">
+          <h3 style="margin-top:0" data-i18n="rossetti-h">ウォンバットに魅入られた画家 ― ロセッティ</h3>
+          <p style="margin-top:0" data-i18n="rossetti-p">ラファエル前派の画家ロセッティは、元祖ウォンバッターと呼ぶにふさわしい。1869年には実際に<strong>トップ（Top）</strong>という名のウォンバットを飼い、仲間たちとの落書きや、妹クリスティーナの詩の中にもウォンバットが登場する。「好き」が絵になり、詩になり、暮らしになる――その原型がここにある。</p>
+          <a class="extlink" href="https://publicdomainreview.org/essay/o-uommibatto-how-the-pre-raphaelites-became-obsessed-with-the-wombat/" target="_blank" rel="noopener" data-i18n="rossetti-src">出典：Public Domain Review のエッセイ</a>
+        </div>
+
+        <h3 data-i18n="fans-h">著名なウォンバッターたち</h3>
+        <div class="fans">
+          <div class="fan"><span class="yr">1803</span><h3 data-i18n="fan-jos-h">ジョゼフィーヌ皇后 ― マルメゾンの動物園</h3><p data-i18n="fan-jos-p">ナポレオンの妻ジョゼフィーヌの私設動物園に、ウォンバットが届けられていた時代。皇后の動物好きが、遠い大陸の動物をフランスへ招いた。</p></div>
+          <div class="fan"><span class="yr">1808</span><h3 data-i18n="fan-home-h">エヴェラード・ホーム ― 最初の記録者</h3><p data-i18n="fan-home-p">文献上に残る最初の「ペット・ウォンバット」の記録者。その観察が、飼育下のウォンバットの姿を後世に伝えた。</p></div>
+          <div class="fan"><span class="yr" data-i18n="fan-yr-20c">20世紀</span><h3 data-i18n="fan-park-h">ルース・パーク ― 『The Muddle-Headed Wombat』</h3><p data-i18n="fan-park-p">豪州のラジオ劇は<strong>3,100話超</strong>を数えた。「どじなウォンバット」は、豪州の子どもたちの共通の思い出になった。</p></div>
+          <div class="fan"><span class="yr" data-i18n="fan-yr-now">現代</span><h3 data-i18n="fan-band-h">バンド The Wombats ― 「4人目のメンバー」</h3><p data-i18n="fan-band-p">リヴァプールのバンドは、ウォンバットのぬいぐるみを「4人目のメンバー」として連れて回った。名前だけでなく、相棒として。</p></div>
+          <div class="fan"><span class="yr">2024</span><h3 data-i18n="fan-yoda-h">与田祐希（乃木坂46）― 池田市ウォンバット応援大使</h3><p data-i18n="fan-yoda-p">2024年に任命された、日本の著名なウォンバッター。アイドルが「応援大使」になる時代が来た。</p><a class="extlink" href="https://www.city.ikeda.osaka.jp/soshiki/siminseikatsu/citypro/citypromo/18134.html" target="_blank" rel="noopener" data-i18n="src-ikeda">出典：池田市</a></div>
+        </div>
+
+        <div class="duo">
+          <div class="box">
+            <h3 data-i18n="wombatday-h">Wombat Day ― 10月22日</h3>
+            <p style="margin:0" data-i18n="wombatday-p">2005年に始まった非公式の記念日。日本にも渡り、五月山（2022年開始）と茶臼山が毎年開催している。記念日は、ファンが同じ日に同じ動物を思うための仕掛けだ。</p>
+            <a class="extlink" href="https://www.wombania.com/wombat-day.htm" target="_blank" rel="noopener" data-i18n="wombatday-src">Wombania：Wombat Day</a>
+          </div>
+          <div class="box">
+            <h3 data-i18n="fansites-h">国境を越えるファンサイトの網</h3>
+            <p style="margin:0" data-i18n="fansites-p">英語圏の <strong>Wombania</strong>（1999年〜）は、日本の牧野氏の「日本のウォンバット」を参考文献に引用し、日本のファンサイト <strong>Womland</strong> の写真を使っている。ファンの記録が国境を越えて補い合う網が、25年以上前から張られている。</p>
+          </div>
+        </div>
+
+        <div class="words">
+          <h3 data-i18n="words-h">ウォンバットにまつわる言葉</h3>
+          <blockquote data-i18n="word-rossetti">「ウォンバットは喜びであり、勝利であり、歓喜であり、狂気である！」<span class="src">― ダンテ・ゲイブリエル・ロセッティ</span></blockquote>
+          <p data-i18n="words-p1">ファンの言葉の元祖である。トップの死に際して彼が書いた墓碑銘風の詩も残る。「私は若いウォンバットを育てたことはない／その針穴のような目で私を喜ばせてくれる子を／いちばん可愛く太ったとき／尻尾のないその子は、決まって死んでしまうのだ」（大意）</p>
+          <blockquote data-i18n="word-paterson">「彼は自分にできる唯一のことをし、それを実に徹底してやる」<span class="src">― バンジョー・パターソン『Weary Will the Wombat』</span></blockquote>
+          <blockquote data-i18n="word-nash">「…だが私はウォンバットと、いかなる形でも死闘を演じようとは思わない」<span class="src">― オグデン・ナッシュ</span></blockquote>
+          <p data-i18n="words-p2">言葉遊びの <strong>「eats, roots and leaves」</strong> は、豪州で広く知られたジョーク。句読点ひとつで意味が変わる、英語ならではの笑いだ。</p>
+          <p class="small" style="margin:0" data-i18n="words-note">なお、ことわざとして定着した言い回しは確認できていない。ここに集めたのは、出典のたどれる言葉だけである。</p>
+        </div>
+
+        <div class="callout">
+          <p style="margin:0" data-i18n="fantv-callout"><b>日本のウォンバッターの現場。</b>ワインの誕生会（毎年2月11日）には数百人が集まる。五月山の24時間配信「ウォンバットてれび」は2009年から続いている。世界で唯一、ウォンバットの暮らしを24時間ライブで観られる場所である。集まること、見続けること――日本のファン文化はこの2つでできている。</p>
+          <a class="extlink" href="https://www.youtube.com/@wombattv/streams" target="_blank" rel="noopener" data-i18n="fantv-src">出典：公式YouTubeチャンネル「ウォンバットてれび」</a>
+        </div>
+      </section>
+
+      <section class="subsec" id="works">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch3-label">第3章</span><div><h3 data-i18n="works-h">作品になったウォンバット</h3><p data-i18n="works-sub">研究の土台から国民的絵本まで。本、映像、音楽――ウォンバットを主題にした作品の系譜をたどる。</p></div></div>
+
+        <h3 data-i18n="works-cat-sci">科学・リファレンス</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-wombats-h">『Wombats』</h4>
+            <p class="meta" data-i18n="book-wombats-meta">編：R. T. Wells &amp; P. A. Pridmore ／ 1998</p>
+            <p data-i18n="book-wombats-p">1994年のウォンバット会議の論文集。研究の土台となる1冊。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-triggs-h">『The Wombat: Common Wombats in Australia』</h4>
+            <p class="meta" data-i18n="book-triggs-meta">Barbara Triggs ／ 初版1988</p>
+            <p data-i18n="book-triggs-p">ウォンバットだけを主題にした最初の本とされる定番入門書。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-secretlife-h">『The Secret Life of Wombats』</h4>
+            <p class="meta" data-i18n="book-secretlife-meta">James Woodford ／ 2001</p>
+            <p data-i18n="book-secretlife-p">少年時代の巣穴観察から始まる人気科学書。Whitley Award受賞。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-secretworld-h">『The Secret World of Wombats』</h4>
+            <p class="meta" data-i18n="book-secretworld-meta">Jackie French ／ 2005</p>
+            <p data-i18n="book-secretworld-p">『Diary of a Wombat』の姉妹編ノンフィクション。</p>
+          </article>
+        </div>
+
+        <h3 data-i18n="works-cat-culture">文化・歴史</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-rossetti-h">『Rossetti's Wombat』</h4>
+            <p class="meta" data-i18n="book-rossetti-meta">John Simons ／ 2008</p>
+            <p data-i18n="book-rossetti-p">ロセッティとヴィクトリア朝の豪州動物ブームを描く文化史。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-death-h">『The Death of a Wombat』</h4>
+            <p class="meta" data-i18n="book-death-meta">文：Ivan Smith、画：Clifton Pugh ／ 1972</p>
+            <p data-i18n="book-death-p">原作ラジオは1959年のPrix Italia受賞。画集としても楽しめる。</p>
+          </article>
+        </div>
+
+        <h3 data-i18n="works-cat-picture">絵本・児童書</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-diary-h">『Diary of a Wombat』</h4>
+            <p class="meta" data-i18n="book-diary-meta">Jackie French ／ 2002</p>
+            <p data-i18n="book-diary-p">日記体の世界的ベストセラー。シリーズ全8冊。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-muddle-h">『The Muddle-Headed Wombat』</h4>
+            <p class="meta" data-i18n="book-muddle-meta">Ruth Park ／ 1962</p>
+            <p data-i18n="book-muddle-p">ラジオ発の児童文学クラシック。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-stew-h">『Wombat Stew』</h4>
+            <p class="meta" data-i18n="book-stew-meta">Marcia K. Vaughan ／ 1984</p>
+            <p data-i18n="book-stew-p">歌唱つきの国民的絵本。2005年の全国一斉読み聞かせ課題図書。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-hairy-h">『Hairy Nose, Itchy Butt』</h4>
+            <p class="meta" data-i18n="book-hairy-meta">Elizabeth Frankel ／ 2011</p>
+            <p data-i18n="book-hairy-p">保全教育プロジェクトの核となる絵本。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-weird-h">『Wombats Are Pretty Weird』</h4>
+            <p class="meta" data-i18n="book-weird-meta">Abi Cushman ／ 2023</p>
+            <p data-i18n="book-weird-p">2020年代の新しい知識絵本。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-taraba-h">『Taraba』</h4>
+            <p class="meta" data-i18n="book-taraba-meta">1997</p>
+            <p data-i18n="book-taraba-p">タスマニア先住民の伝承集。「Publedina」収録（「伝承と物語」）。</p>
+          </article>
+        </div>
+
+        <h3 data-i18n="works-cat-jp">日本語で読める本</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-poop-h">『ウォンバットのうんちはなぜ、四角いのか？』</h4>
+            <p class="meta" data-i18n="book-poop-meta">高野光太郎 ／ 2022、晶文社</p>
+            <p data-i18n="book-poop-p">日本人研究者による本格ウォンバット本。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-nikki-h">『ウォンバットのにっき』</h4>
+            <p class="meta" data-i18n="book-nikki-meta">訳：かしまあおい ／ 2005、評論社</p>
+            <p data-i18n="book-nikki-p">『Diary of a Wombat』の邦訳。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-parkjp-h">ルース・パーク邦訳シリーズ</h4>
+            <p class="meta" data-i18n="book-parkjp-meta">訳：加島葵 ／ 朔北社、全8冊、1999〜2003</p>
+            <p data-i18n="book-parkjp-p">『The Muddle-Headed Wombat』をはじめとするルース・パークの児童文学の邦訳シリーズ。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-oshiri-h">『おしりポケット ―ウォンバットのあかちゃん』</h4>
+            <p class="meta" data-i18n="book-oshiri-meta">文：ゆうきえつこ、写真：福田幸広 ／ 2016、そうえん社</p>
+            <p data-i18n="book-oshiri-p">日本の写真絵本。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-satsuki-h">『さつきやまウォンバット物語』</h4>
+            <p class="meta" data-i18n="book-satsuki-meta">川田敦子 ／ 2007、池田市公共施設管理公社</p>
+            <p data-i18n="book-satsuki-p">五月山動物園を舞台にした絵本。</p>
+          </article>
+        </div>
+
+        <h3 data-i18n="works-cat-film">映像作品</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-workit-h">『Work It Out Wombats!』</h4>
+            <p class="meta" data-i18n="book-workit-meta">PBS KIDS ／ 2023年〜</p>
+            <p data-i18n="book-workit-p">ウォンバットの3きょうだいが主人公の幼児向けアニメ。シーズン2も制作された。</p>
+            <a class="extlink" href="https://www.scetv.org/stories/2023/new-animated-preschool-series-work-it-out-wombats-premieres-february-6-pbs-kids" target="_blank" rel="noopener" data-i18n="film-workit-src">出典：SCETV</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-combat-h">『Combat Wombat』</h4>
+            <p class="meta" data-i18n="book-combat-meta">オーストラリア ／ 2020年</p>
+            <p data-i18n="book-combat-p">平凡な主婦ウォンバットがヒーローになるアニメ映画。続編も公開された。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-bulldozers-h">『Wombats: Bulldozers of the Bush』</h4>
+            <p class="meta" data-i18n="book-bulldozers-meta">1992年</p>
+            <p data-i18n="book-bulldozers-p">BBCの作品と紹介されがちだが、実際はABC（豪州放送協会）のドキュメンタリー。</p>
+            <a class="extlink" href="https://www.acmi.net.au/works/83658--lizards-of-oz-wombats-bulldozers-of-the-bush/" target="_blank" rel="noopener" data-i18n="film-bulldozers-src">出典：ACMI</a>
+          </article>
+        </div>
+        <div class="note" data-i18n="works-fatso-note"><b>ファッツォについて。</b>テレビドラマのファッツォとシドニー五輪の非公式マスコットは、<a href="#famous">第2章「有名なウォンバットたち」</a>と重なるため、ここでは参照に留める。</div>
+
+        <h3 data-i18n="works-cat-music">音楽</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-keeper-h">「ウォンバットのうた」</h4>
+            <p class="meta" data-i18n="book-keeper-meta">Keeper Girls ／ 2015年、デビュー曲</p>
+            <p data-i18n="book-keeper-p">五月山動物園の専属PRユニット Keeper Girls のデビュー曲（2015年）。</p>
+            <a class="extlink" href="https://www.sankei.com/article/20150708-6Z4VZI7Y7JKB5PB3JL75SD3NK4/" target="_blank" rel="noopener" data-i18n="music-keeper-src">出典：産経新聞</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-phish-h">「Wombat」</h4>
+            <p class="meta" data-i18n="book-phish-meta">Phish（米国）／ 2013年</p>
+            <p data-i18n="book-phish-p">米国のバンド Phish の曲。ハロウィン公演では俳優がウォンバットの着ぐるみで登場した。</p>
+            <a class="extlink" href="https://phish.net/song/wombat/chart?artist=all" target="_blank" rel="noopener" data-i18n="music-phish-src">出典：Phish.net</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-combatband-h">Combat Wombat</h4>
+            <p class="meta" data-i18n="book-combatband-meta">メルボルン ／ ヒップホップ集団</p>
+            <p data-i18n="book-combatband-p">迷彩のバンが巨大なウォンバットに見えたことが、名前の由来になった。</p>
+            <a class="extlink" href="https://combatwombat.co/about/" target="_blank" rel="noopener" data-i18n="org-link">公式ページ</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-songs-h">絵本と子ども向けの歌</h4>
+            <p class="meta" data-i18n="book-songs-meta">『Wombat Stew』／ The Wiggles</p>
+            <p data-i18n="book-songs-p">絵本『Wombat Stew』には巻末に歌の楽譜が付き、The Wiggles には11秒の小曲「Bert the Wombat」がある。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="subsec" id="objects-town">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch3-label">第3章</span><div><h3 data-i18n="objects-h">モノとまちに残るウォンバット</h3><p data-i18n="objects-sub">毛を紡ぎ、標本を残し、まちに置く。ウォンバットは人の手仕事と暮らしの風景の中にも生きている。</p></div></div>
+
+        <p data-i18n="objects-intro">画面の中に、暮らしの中に、道ばたに。ウォンバットは日常の風景にも入り込んでいる。</p>
+
+        <h3 data-i18n="objects-cat-craft">工芸</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-belt-h">毛を紡いだ紐のベルト</h4>
+            <p class="meta" data-i18n="book-belt-meta">南オーストラリア博物館 ／ 登録番号 A14331</p>
+            <p data-i18n="book-belt-p">ウォンバットの毛を紡いだ紐のベルトが収蔵されている。1926年の記録映画には毛から紐を作る場面があり、毛で帽子を編んだ記録も残る。</p>
+            <a class="extlink" href="https://unisa.edu.au/contentassets/d20e4cd5cf384ea686b504cd7a6c1d66/naturally-disturbed-catalogue.pdf" target="_blank" rel="noopener" data-i18n="belt-src">出典：南オーストラリア博物館 展覧会カタログ</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-suzuki-h">鈴木雄太のウォンバット絵画</h4>
+            <p class="meta" data-i18n="book-suzuki-meta">池田市 ／ ふるさと納税「工芸品」枠</p>
+            <p data-i18n="book-suzuki-p">地元画家・鈴木雄太のウォンバット絵画が、池田市のふるさと納税の「工芸品」枠に入っている。</p>
+          </article>
+        </div>
+
+        <h3 data-i18n="objects-cat-museum">博物館</h3>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-top-h">トップの剥製 ― 行方不明</h4>
+            <p class="meta" data-i18n="book-top-meta">ロセッティの愛した個体</p>
+            <p data-i18n="book-top-p">ロセッティの愛したトップの剥製は行方不明で、博物館に収蔵された記録はない。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-specimen-h">キタケバナウォンバットの剥製標本</h4>
+            <p class="meta" data-i18n="book-specimen-meta">メルボルン博物館 ／ C 6230</p>
+            <p data-i18n="book-specimen-p">キタケバナウォンバットの剥製標本（C 6230）が登録されている。</p>
+            <a class="extlink" href="https://collections.museumsvictoria.com.au/specimens/145569" target="_blank" rel="noopener" data-i18n="specimen-src">出典：Museums Victoria コレクション</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-diproto-h">実物大のディプロトドン</h4>
+            <p class="meta" data-i18n="book-diproto-meta">オーストラリア博物館（シドニー）／ 新常設展「Surviving Australia」、2025年12月〜</p>
+            <p data-i18n="book-diproto-p">新常設展「Surviving Australia」には、実物大のディプロトドンが立つ。</p>
+            <a class="extlink" href="https://australian.museum/about/organisation/media-centre/surviving-australia/" target="_blank" rel="noopener" data-i18n="diproto-src">出典：オーストラリア博物館</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-patrickmount-h">パトリックの剥製展示</h4>
+            <p class="meta" data-i18n="book-patrickmount-meta">バララット</p>
+            <p data-i18n="book-patrickmount-p">バララットのパトリックの剥製展示は、公式には確認できなかった。</p>
+          </article>
+        </div>
+
+        <h3 data-i18n="objects-cat-goods">グッズ</h3>
+        <div class="plush-story">
+          <div>
+            <h4 data-i18n="fatso-h">ファッツォの公式ぬいぐるみ ― 「買えないからこそ伝説になった」マスコット</h4>
+            <p data-i18n="fatso-p">公式ぬいぐるみは商業化に抗い、わずか2体しか作られなかった。そのうち1体がチャリティオークションで落札された。</p>
+            <a class="extlink" href="https://www.mcc.org.au/news/2025/june/the-controversial-tale-of-fatso" target="_blank" rel="noopener" data-i18n="fatso-src">出典：オーストラリア・スポーツ博物館（MCC）</a>
+          </div>
+          <div class="plush-price"><span class="amount">80,450</span><span class="unit" data-i18n="fatso-unit">豪ドル ／ チャリティオークション落札額</span></div>
+        </div>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-stamp-h">切手 ― 「Mammal Emblems」</h4>
+            <p class="meta" data-i18n="book-stamp-meta">オーストラリア郵便 ／ 2026年</p>
+            <p data-i18n="book-stamp-p">ミナミケバナウォンバットの4.40ドル切手が発行された。</p>
+            <a class="extlink" href="https://collectables.auspost.com.au/stamp-issues/view-all-stamp-issues/mammal-emblems-part-one" target="_blank" rel="noopener" data-i18n="stamp-src">出典：オーストラリア郵便</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-coin-h">コイン ― 絵本と銀貨</h4>
+            <p class="meta" data-i18n="book-coin-meta">造幣局 2022年 ／ パース造幣局 2021年</p>
+            <p data-i18n="book-coin-p">『Diary of a Wombat』20周年記念の20セントコイン（2022年、造幣局）と、パース造幣局の銀貨（2021年）。</p>
+            <a class="extlink" href="https://www.legislation.gov.au/F2022L00574/asmade/2022-04-08/es/original/pdf" target="_blank" rel="noopener" data-i18n="coin-src">出典：連邦法令（造幣の根拠文書）</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-manhole-h">池田市のデザインマンホール</h4>
+            <p class="meta" data-i18n="book-manhole-meta">池田市 ／ 2023年〜、市内4か所</p>
+            <p data-i18n="book-manhole-p">ワイン、フク、ユキ、コウの写真入りデザイン。QRコードで限定動画も見られる。</p>
+            <a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/wontoikeda/16437.html" target="_blank" rel="noopener" data-i18n="src-ikeda">出典：池田市</a>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-goods-h">五月山グッズとふるさと納税</h4>
+            <p class="meta" data-i18n="book-goods-meta">池田市 ／ ふるさと納税返礼品</p>
+            <p data-i18n="book-goods-p">五月山グッズは池田市のふるさと納税返礼品にもなり、等身大のユキのぬいぐるみ（約60cm）がある。</p>
+            <a class="extlink" href="https://www.city.ikeda.osaka.jp/furusatoikeda/oshirase/15985.html" target="_blank" rel="noopener" data-i18n="src-ikeda">出典：池田市</a>
+          </article>
+        </div>
+
+        <h3 data-i18n="objects-cat-signs">標識とまち</h3>
+        <div class="sign-row">
+          <div>
+            <h4 data-i18n="sign-w548-h">道路標識 W5-48「Wombats Crossing」</h4>
+            <p data-i18n="sign-w548-p">黄色い菱形に黒いシルエット。豪州の規格（AS 1742）に定められた正式な警戒標識である。</p>
+            <a class="extlink" href="https://www.mainroads.wa.gov.au/4ab3b7/globalassets/technical-commercial/technical-library/road-and-traffic-engineering/traffic-management/policy-for-special-signs/stray-animal-signs/stray-animal-signs.pdf" target="_blank" rel="noopener" data-i18n="sign-w548-src">出典：Main Roads WA 方針文書</a>
+          </div>
+        </div>
+        <div class="books">
+          <article class="book">
+            <h4 data-i18n="book-tassign-h">タスマニアの警告標識</h4>
+            <p class="meta" data-i18n="book-tassign-meta">タスマニア州</p>
+            <p data-i18n="book-tassign-p">野生動物全般の警告標識で減速を呼びかける。ウォンバット専用標識は確認できていない。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-ikeda-h">池田市 ― 「ウォンバットと暮らすまち」</h4>
+            <p class="meta" data-i18n="book-ikeda-meta">大阪府池田市</p>
+            <p data-i18n="book-ikeda-p">市内にオブジェや銅像を配置し、駅前の案内所にはアヤハの剥製も展示されている。</p>
+          </article>
+          <article class="book">
+            <h4 data-i18n="book-village-h">NSW州の村「Wombat」</h4>
+            <p class="meta" data-i18n="book-village-meta">ニューサウスウェールズ州 ／ 2002年</p>
+            <p data-i18n="book-village-p">Wombat という村があり、2002年にウォンバット像「Wombat on the Rock」が設置された。</p>
+            <a class="extlink" href="https://visithilltopsregion.com.au/our-region/villages/" target="_blank" rel="noopener" data-i18n="village-src">出典：Hilltops地域観光</a>
+          </article>
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="章の移動" data-i18n-aria="pager-aria">
+          <button type="button" class="pager-btn prev" data-go="2" data-i18n="pager3-prev">← 前の章へ<span class="to">第2章 ウォンバットと生きる人々</span></button>
+          <button type="button" class="pager-btn next" data-go="4" data-i18n="pager3-next">次の章へ →<span class="to">第4章 ウォンバットから広がる学び</span></button>
+        </nav>
+      </div>
+
+      <div class="chapter" data-ch="4">
+      <div class="chapter-head" id="ch4">
+        <p class="ch-label" data-i18n="ch4-label">第4章</p>
+        <h2 data-i18n="ch4-h2">ウォンバットから広がる学び</h2>
+        <p class="ch-intro" data-i18n="ch4-intro">分野を入口に広がる学びと、教室や現場での教育の取り組み。</p>
+      </div>
+
+      <section class="subsec" id="lens">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch4-label">第4章</span><div><h3 data-i18n="lens-h">分野の入口</h3><p data-i18n="lens-sub">1種を入口に、学問は横へ広がっていく。</p></div></div>
+
+        <p data-i18n="lens-intro">ウォンバット1種からでも、分野は横へ広がっていく。各分野の入口をカードで示す。</p>
+
+        <div class="lens-grid">
+          <article class="lens">
+            <p class="field">PHYSICS ／ MECHANICS</p>
+            <h3 data-i18n="lens-physics-h">物理学・力学</h3>
+            <p data-i18n="lens-physics-p1">四角いうんちは腸の最後の17%で、腸壁の硬さの不均一によって角が形作られる（Yang、Huら、<i>Soft Matter</i>誌2021年）。2019年にイグノーベル物理学賞を受賞した。</p>
+            <p data-i18n="lens-physics-p2">転がらない形には、糞を積んで縄張りを示す意味がある。</p>
+            <a class="extlink" href="https://pubs.rsc.org/pl/content/articlelanding/2021/sm/d0sm01230k" target="_blank" rel="noopener" data-i18n="lens-physics-src1">出典：Soft Matter 論文</a><a class="extlink" href="https://improbable.com/2019/09/12/announcing-the-2019-ig-nobel-prize-winners/" target="_blank" rel="noopener" data-i18n="lens-physics-src2">イグノーベル賞公式</a>
+          </article>
+          <article class="lens">
+            <p class="field">ECOLOGY ／ ENGINEERING</p>
+            <h3 data-i18n="lens-eco-h">生態学・土木</h3>
+            <p data-i18n="lens-eco-p1">巣穴は生態系エンジニアのインフラ。巨大火災の焼け跡の調査で、巣穴28か所に56種の脊椎動物が集まることが分かり、「火災後の生態学的避難所」と結論された（<i>Journal of Mammalogy</i>、2024年）。</p>
+            <p data-i18n="lens-eco-p2">「ウォンバットが動物を巣穴に誘導した」という当時のSNSの話は、研究では否定されている。</p>
+            <a class="extlink" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11285166/" target="_blank" rel="noopener" data-i18n="lens-eco-src">出典：Journal of Mammalogy 論文</a>
+          </article>
+          <article class="lens">
+            <p class="field">MEDICINE ／ VETERINARY</p>
+            <h3 data-i18n="lens-med-h">医学・獣医学</h3>
+            <p data-i18n="lens-med-p">疥癬の疫学、豪州唯一のウォンバット専用病院、巣穴フラップ投薬。病気ひとつに、疫学・薬学・臨床・市民参加が連なる。</p>
+          </article>
+          <article class="lens">
+            <p class="field">ARCHITECTURE ／ DESIGN</p>
+            <h3 data-i18n="lens-arch-h">建築・デザイン</h3>
+            <p data-i18n="lens-arch-p">五月山DAYZOOの新獣舎（岩瀬諒子）と生息環境展示（若生謙二）。穴を掘る動物をどう展示するかは、建築の課題である。</p>
+          </article>
+          <article class="lens">
+            <p class="field">MANAGEMENT ／ REGION</p>
+            <h3 data-i18n="lens-mgmt-h">経営・地域</h3>
+            <p data-i18n="lens-mgmt-p">池田の姉妹都市交流と、市民が支える動物園。ウォンバットが町おこしと地方創生につながる。</p>
+          </article>
+          <article class="lens">
+            <p class="field">LAW ／ INSTITUTIONS</p>
+            <h3 data-i18n="lens-law-h">法・制度</h3>
+            <p data-i18n="lens-law-p">1906年の害獣指定と懸賞金制度の時代から、保護と動物福祉の評価の時代へ。</p>
+          </article>
+          <article class="lens">
+            <p class="field">LANGUAGE ／ LITERATURE ／ ART</p>
+            <h3 data-i18n="lens-lang-h">言語・文学・芸術</h3>
+            <p data-i18n="lens-lang-p">ダラグ語 <i>wambad</i> の語源とパルワ・カニの言語再興、ロセッティの詩画、伝承集『Taraba』。</p>
+          </article>
+          <article class="lens">
+            <p class="field">CITIZEN SCIENCE ／ DATA</p>
+            <h3 data-i18n="lens-citizen-h">市民科学・データ</h3>
+            <p data-i18n="lens-citizen-p">WomSATの目撃報告が査読研究を生み、JAZAの個体群管理が園を越えた繁殖計画を支える。ファンの記録と専門家のデータが、同じ土俵に載る。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="subsec" id="education">
+        <div class="sub-head"><span class="sub-label" data-i18n="ch4-label">第4章</span><div><h3 data-i18n="edu-h">教育の現場</h3><p data-i18n="edu-sub">教室で、博物館で、動物園で。ウォンバットは「教える動物」でもある。</p></div></div>
+
+        <div class="orgs">
+          <article class="org">
+            <h3 data-i18n="edu-twbf-h">The Wombat Foundation の教師用教材</h3>
+            <p class="meta" data-i18n="edu-twbf-meta">オーストラリア ／ 8〜12歳向け</p>
+            <p data-i18n="edu-twbf-p">キタケバナ専門の財団が作る教師用教材は、<strong>8〜12歳向け</strong>で<strong>全国カリキュラム対応</strong>。毎年5月11日の <strong>Hairy-Nosed Day</strong> は、そもそも<strong>2012年に学校の活動として始まった</strong>ものだ。</p>
+          </article>
+          <article class="org">
+            <h3 data-i18n="edu-soww-h">Save Our Wonderful Wombats</h3>
+            <p class="meta" data-i18n="edu-soww-meta">南オーストラリア州 ／ 小学1〜2年</p>
+            <p data-i18n="edu-soww-p"><strong>Australian Curriculum 準拠</strong>の単元で、対象は<strong>小学1〜2年</strong>。ミナミケバナを学びながら、<strong>先住民の歴史と文化</strong>も横断テーマとして組み込まれている。</p>
+            <a class="extlink" href="https://www.saveourwonderfulwombats.org/uploads/1/3/0/9/130954584/shnw_yr_1.2_unit_of_work_020320.pdf" target="_blank" rel="noopener" data-i18n="edu-soww-src">単元資料（PDF）</a>
+          </article>
+          <article class="org">
+            <h3 data-i18n="edu-am-h">オーストラリア博物館の教材</h3>
+            <p class="meta" data-i18n="edu-am-meta">博物館教育 ／ 頭骨の比較</p>
+            <p data-i18n="edu-am-p">絶滅した巨大種<strong>ディプロトドン</strong>と現生ウォンバットの<strong>頭骨を比較</strong>して、両者の近縁を学ぶ教材。大きさの違う頭骨を並べることで、進化と絶滅がひとつの流れとして見えてくる。</p>
+          </article>
+          <article class="org">
+            <h3 data-i18n="edu-sleepy-h">Sleepy Burrows と WomSAT</h3>
+            <p class="meta" data-i18n="edu-sleepy-meta">学校・大学 ／ オンライン研修</p>
+            <p data-i18n="edu-sleepy-p"><strong>Sleepy Burrows</strong> は学校への情報セッションや大学の授業を行い、市民科学の <strong>WomSAT</strong> は WPSA（Wombat Protection Society of Australia）と共同で<strong>オンライン研修コース</strong>を作っている。保護の現場が、そのまま教材になる。</p>
+          </article>
+          <article class="org">
+            <h3 data-i18n="edu-duisburg-h">デュイスブルク動物園の園内学校</h3>
+            <p class="meta" data-i18n="edu-duisburg-meta">ドイツ ／ 小学生向け</p>
+            <p data-i18n="edu-duisburg-p">欧州のEEP調整園であるデュイスブルク動物園の園内学校には、<strong>「オーストラリアの動物世界」</strong>という小学生向けテーマがある。ウォンバットのいない大陸の子どもたちが、動物園の教室でその世界を学ぶ。</p>
+            <a class="extlink" href="https://zooschule.zoo-duisburg.de/grund-und-foerderschulen/themenangebote" target="_blank" rel="noopener" data-i18n="edu-duisburg-src">出典：Duisburg Zooschule</a>
+          </article>
+          <article class="org">
+            <h3 data-i18n="edu-ikeda-h">池田市の姉妹都市交流</h3>
+            <p class="meta" data-i18n="edu-ikeda-meta">日本 ／ 青少年派遣と教師交流</p>
+            <p data-i18n="edu-ikeda-p">池田市はローンセストンとの姉妹都市交流で、<strong>高校生の青少年派遣</strong>と<strong>教師交流</strong>を続けている。姉妹都市交流とウォンバットの受け入れが、日本では教育の両輪になっている。</p>
+          </article>
+        </div>
+      </section>
+
+        <nav class="pager" aria-label="章の移動" data-i18n-aria="pager-aria">
+          <button type="button" class="pager-btn prev" data-go="3" data-i18n="pager4-prev">← 前の章へ<span class="to">第3章 文化の中のウォンバット</span></button>
+        </nav>
+      </div>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <h3 data-i18n="foot-h">出典と土台の資料について</h3>
+        <p data-i18n="foot-p1">出典は各団体の公式サイト・IUCN・州政府・園公式を優先した。確認できなかった点（例：ジョゼフィーヌ本人がウォンバットを可愛がったかどうかは未確定）は、土台の資料本体にその旨を明記してある。</p>
+        <p data-i18n="foot-p2">土台の資料：<code>world-wombats-and-fans.md</code>（世界のウォンバットとウォンバットファン）、<code>wombats-outside-australia.md</code>（オーストラリアを除く世界のウォンバット飼育）、<code>famous-wombats-overseas.md</code>（海外の有名なウォンバット個体）</p>
+        <p style="margin:0" data-i18n="foot-credit">ウォンバット・ユニヴァース ― ポケットから世界へ</p>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ch-tab'));
+        var tabBar = document.querySelector('.ch-tabs');
+        var tocLinks = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+        var tocCh = {}, tocSub = {};
+        tocLinks.forEach(function(a){
+          var id = a.getAttribute('href').slice(1);
+          if(a.classList.contains('toc-ch')) tocCh[id] = a; else tocSub[id] = a;
+        });
+
+        function chapterNumOf(el){
+          var c = el;
+          while(c && !(c.classList && c.classList.contains('chapter'))) c = c.parentElement;
+          return c ? parseInt(c.getAttribute('data-ch'), 10) : null;
+        }
+        function scrollToEl(el){
+          var barH = tabBar ? tabBar.offsetHeight : 0;
+          var y = el.getBoundingClientRect().top + window.pageYOffset - barH - 8;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+        }
+        function setHash(id){
+          try { history.replaceState(null, '', '#' + id); } catch(e) {}
+        }
+        function showChapter(n, target, scroll){
+          chapters.forEach(function(c){
+            if(parseInt(c.getAttribute('data-ch'), 10) === n) c.removeAttribute('hidden');
+            else c.setAttribute('hidden', '');
+          });
+          tabs.forEach(function(t, i){
+            var on = i === n - 1;
+            t.classList.toggle('active', on);
+            if(on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+          });
+          tocLinks.forEach(function(a){ if(a.classList.contains('toc-ch')) a.classList.remove('active'); });
+          var chLink = tocCh['ch' + n]; if(chLink) chLink.classList.add('active');
+          if(scroll){
+            var dest = target || chapters[n - 1].querySelector('.chapter-head');
+            if(dest) scrollToEl(dest);
+          }
+        }
+        function goTo(el){
+          var n = chapterNumOf(el);
+          if(n === null) return false;
+          showChapter(n, el.classList.contains('chapter-head') ? null : el, true);
+          setHash(el.id);
+          return true;
+        }
+
+        tabs.forEach(function(t){
+          t.addEventListener('click', function(){
+            var n = parseInt(t.getAttribute('data-go'), 10);
+            showChapter(n, null, true);
+            setHash('ch' + n);
+          });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.pager-btn'), function(b){
+          b.addEventListener('click', function(){
+            var n = parseInt(b.getAttribute('data-go'), 10);
+            showChapter(n, null, true);
+            setHash('ch' + n);
+          });
+        });
+        document.addEventListener('click', function(e){
+          var a = e.target;
+          while(a && !(a.tagName === 'A' && a.getAttribute('href') && a.getAttribute('href').charAt(0) === '#')) a = a.parentElement;
+          if(!a) return;
+          var id = a.getAttribute('href').slice(1);
+          if(!id) return;
+          var el = document.getElementById(id);
+          if(el && goTo(el)) e.preventDefault();
+        });
+        window.addEventListener('hashchange', function(){
+          var id = location.hash.slice(1);
+          if(!id) return;
+          var el = document.getElementById(id);
+          if(el) goTo(el);
+        });
+
+        /* scrollspy for subsection links in the TOC */
+        if('IntersectionObserver' in window){
+          var subLinks = Object.keys(tocSub).map(function(k){ return tocSub[k]; });
+          var obs = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if(e.isIntersecting){
+                subLinks.forEach(function(a){ a.classList.remove('active'); });
+                var a = tocSub[e.target.id]; if(a) a.classList.add('active');
+              }
+            });
+          }, { rootMargin: '-30% 0px -60% 0px' });
+          document.querySelectorAll('main section[id]').forEach(function(s){ obs.observe(s); });
+        }
+
+        /* initial chapter: follow the URL hash when it points inside a chapter */
+        var startId = location.hash.slice(1);
+        var startEl = startId ? document.getElementById(startId) : null;
+        var startN = startEl ? chapterNumOf(startEl) : null;
+        if(startEl && startN !== null){
+          showChapter(startN, null, false);
+          var dest = startEl.classList.contains('chapter-head')
+            ? chapters[startN - 1].querySelector('.chapter-head') : startEl;
+          if(dest) setTimeout(function(){ scrollToEl(dest); }, 30);
+        } else {
+          showChapter(1, null, false);
+        }
+      })();
+    </script>
+    <script>
+      (function(){
+        var LANG = "ja";
+        var JA_TITLE = document.title;
+        var EN_TITLE = "Wombat Universe \u2014 From the Pocket to the World";
+        var EN_HTML = {
+"h1": "Wombat Universe",
+"fan-note": "This is an unofficial fan site run by an individual who loves wombats. It has not been endorsed by any zoo or related organization.",
+"tagline": "From the Pocket to the World",
+"lead": "The companion volume to “Wombat Chronicle — Japan”: a portal bringing together the three species in their Australian homeland today, the wombats that journeyed out into the world, the people who protect them, and a fan culture that has lasted 200 years.",
+"tabs-aria": "Chapters",
+"toc-aria": "Contents",
+"pager-aria": "Chapter navigation",
+"ch1-label": "Chapter 1",
+"ch2-label": "Chapter 2",
+"ch3-label": "Chapter 3",
+"ch4-label": "Chapter 4",
+"tab1-title": "Wombats as Animals",
+"tab2-title": "People Who Live with Wombats",
+"tab3-title": "Wombats in Culture",
+"tab4-title": "Learning from Wombats",
+"toc-ch1": "Chapter 1: Wombats as Animals",
+"toc-australia": "The Three Species at Home & the Northern Hairy-nosed Recovery",
+"toc-evolution": "Evolution & Relatives",
+"toc-world": "A World Map of Wombats in Captivity",
+"toc-wild-death": "Causes of Death in the Wild",
+"toc-ch2": "Chapter 2: People Who Live with Wombats",
+"toc-famous": "Famous Wombats",
+"toc-protectors": "The Protectors",
+"toc-causes": "Causes of Death in Captivity",
+"toc-ch3": "Chapter 3: Wombats in Culture",
+"toc-tradition": "Lore & Stories",
+"toc-fan-culture": "Fans & Human Culture",
+"toc-works": "Wombats in Creative Works",
+"toc-objects": "Wombats in Objects & Towns",
+"toc-ch4": "Chapter 4: Learning from Wombats",
+"toc-lens": "Gateways to Fields of Study",
+"toc-education": "Education in Practice",
+"ch1-h2": "Wombats as Animals",
+"ch1-intro": "The three species in their homeland today, and a map of the wombats that crossed the world. We begin with the animal itself.",
+"ch2-h2": "People Who Live with Wombats",
+"ch3-h2": "Wombats in Culture",
+"ch4-h2": "Learning from Wombats",
+"ch2-intro": "Individuals known by name, and the people who protect them. A look at the lives of wombats and humans, lived side by side.",
+"aus-h": "The Three Species at Home & the Northern Hairy-nosed Recovery",
+"aus-sub": "There are only three species of wombat — and their fortunes have now diverged sharply.",
+"sp1-h": "Common Wombat",
+"sp1-latin": "Common Wombat / <i>Vombatus ursinus</i>",
+"sp1-badge": "IUCN: Least Concern",
+"sp1-p": "The 2024 assessment estimates mature individuals at <strong>1–2 million</strong>, with a stable population. Only the Bass Strait subspecies, however, is listed as <strong>Vulnerable</strong>.",
+"sp1-src": "Source: IUCN Red List",
+"sp2-h": "Southern Hairy-nosed Wombat",
+"sp2-latin": "Southern Hairy-nosed Wombat / <i>Lasiorhinus latifrons</i>",
+"sp2-badge": "IUCN: Least Concern (reclassified in 2024)",
+"sp2-p": "In the 2024 reassessment, it was moved from <strong>Near Threatened to Least Concern</strong>. Mature individuals number <strong>250,000–500,000</strong> and are increasing.",
+"sp2-src": "Source: IUCN Red List",
+"sp3-h": "Northern Hairy-nosed Wombat",
+"sp3-latin": "Northern Hairy-nosed Wombat / <i>Lasiorhinus krefftii</i>",
+"sp3-badge": "Critically Endangered under both IUCN and Australian law",
+"sp3-p": "The only one of the three species on the brink of extinction. The recovery of a population that once fell to just 35 animals is still under way (below).",
+"story-h": "The Northern Hairy-nosed Recovery — A Return from 35",
+"rec1-big": "35",
+"rec1-lbl": "Early 1980s<br />Fallen to the brink of extinction",
+"rec2-big": "About 415",
+"rec2-lbl": "2024<br />Queensland Government",
+"story-p": "Three sites support the recovery. The third was designated in 2025 as <strong>Dhuny Yumba (“Wombat's Home”) National Park</strong>. And at the centre of this recovery stands <strong>Dr Alan Horsup</strong>, who served as its dedicated conservation officer for 30 years.",
+"base1": "<b>Epping Forest</b>About 400 animals (2022 census). The stronghold, where nearly the whole population lives.",
+"base2": "<b>Richard Underwood Nature Refuge</b>About 18 animals. The population was split to establish this second site.",
+"base3": "<b>Dhuny Yumba National Park</b>The third site, designated in 2025. Translocations began in 2024 with 22 animals, reaching 37 by August 2025. Its name means “Wombat's Home”.",
+"story-note": "The per-site figures are rough counts from different points in time, and do not simply add up to the official total. The overall total used here is the Queensland Government's figure of about 415 (2024).",
+"story-src": "Source: Queensland Government (Creating new populations)",
+"aus-callout": "<b>The threats are close to home.</b> Shared by all three species are <strong>sarcoptic mange</strong>, caused by mites, and <strong>roadkill</strong> — deaths on the road. The citizen-science project <a class=\"inl\" href=\"https://WomSat.org.au/\" target=\"_blank\" rel=\"noopener\"><strong>WomSAT</strong></a> (begun in 2015) turns sightings reported by the public into research data, with more than <strong>25,000 reports</strong> to date. A single sighting by the roadside becomes conservation data, just as it is.",
+"evo-h": "Evolution & Relatives",
+"evo-sub": "Its closest living relative is the koala. But trace the lineage back, and giant extinct animals line up along it.",
+"evo-p1": "The wombat's closest living relative is the <strong>koala</strong>. The wombat family and the koala family are sister groups, and together they form the <strong>suborder Vombatiformes</strong>. Kangaroos and possums are fellow members of the order Diprotodontia, but they branch off elsewhere within it. Molecular estimates for when wombats and koalas diverged range around <strong>35–40 million years ago</strong>.",
+"evo-extinct-h": "Extinct Relatives — Seven of the Nine Families",
+"evo-extinct-p": "Vombatiformes comprises nine families in total. <strong>Seven of them are already extinct</strong>; only the wombat family and the koala family survive. Among the extinct relatives are some astonishing faces.",
+"dip-h": "Diprotodon",
+"dip-meta": "Diprotodontidae / The largest marsupial ever",
+"dip-p": "Weighing up to about <strong>2,800 kg</strong>, it is regarded as the largest marsupial ever — a giant relative in the same suborder as the wombat.",
+"dip-src": "Source: Australian Museum",
+"thy-h": "Thylacoleo",
+"thy-meta": "Thylacoleonidae / The odd one that turned to meat",
+"thy-p": "A singular creature that <strong>turned carnivorous</strong> from herbivorous ancestors. It is also called the “marsupial lion”, but it was no lion — it was a member of Vombatiformes.",
+"pal-h": "Palorchestids",
+"pal-meta": "Palorchestidae / The “marsupial tapirs”",
+"pal-p": "A group nicknamed the <strong>“marsupial tapirs”</strong> for the shape of their snouts — relatives thought to have lived much as tapirs do.",
+"muk-h": "Mukupirna",
+"muk-meta": "Mukupirnidae / Described in 2020",
+"muk-p": "Found in strata about <strong>25 million years old</strong> and only <strong>described in 2020</strong>, this fossil relative shows an early form of the wombat lineage.",
+"teeth-h": "What the Teeth Tell Us — Rootless Teeth Were Acquired Later",
+"teeth-p": "All three living wombat species have <strong>rootless teeth that keep growing throughout life</strong>. This is a trait <strong>unique among marsupials</strong>. Yet <strong>Rhizophascolonus</strong>, among the oldest of the wombat family, had — as its name says — <strong>“rooted teeth”</strong>. Rootless teeth, in other words, were not present at the family's starting point; they were acquired in the course of evolution.",
+"giant-h": "Giant Extinct Wombats",
+"pha-h": "Phascolonus",
+"pha-meta": "Extinct giant wombat / Died out about 40,000 years ago",
+"pha-p": "Its weight is estimated at about <strong>150–250 kg</strong> (the estimates vary). A wombat several times the size of the living species was alive until about <strong>40,000 years ago</strong>.",
+"ram-h": "Ramsayia",
+"ram-meta": "Extinct large wombat / About 100 kg",
+"ram-p": "A large species in the <strong>100 kg</strong> class. Yet, despite its size, it is thought <strong>not to have lived in burrows</strong>. A big wombat was not necessarily a master digger.",
+"evo-callout": "<b>The backward pouch is shared with the koala.</b> The wombat's pouch opens backwards, thought to be an adaptation that keeps <strong>soil from falling on the young</strong> while digging. This backward pouch is <strong>also shared with the koala</strong>, which lives up in the trees — the body plan itself tells us the two families are sister groups.",
+"evo-note": "<b>Names given by appearance — and a warning about mix-ups.</b> European settlers called the wombat a <strong>“badger”</strong>, and the encyclopaedia <strong>Britannica</strong> introduced it by analogy with the <strong>woodchuck</strong>. Both are guesses from outward appearance, not actual kinship. And the “tree-climbing wombat relative” sometimes talked about is <strong>Nimbadon</strong>, not a member of the wombat family. Beware of confusing similarly named stories.",
+"world-h": "A World Map of Wombats in Captivity",
+"world-sub": "Only two species are kept outside Australia — the common and the southern hairy-nosed. The northern hairy-nosed is found nowhere outside Australia.",
+"world-intro": "There is no official world total, but wombats kept outside Australia amount to <strong>a few dozen animals in all</strong>. Unlike the numbers counted within Japan in the Chronicle, around the world small populations scattered as “points” are linked by a network of planned breeding.",
+"eu-h": "Europe",
+"eu-p": "The region with the deepest bench of zoos. Wombats here are managed under the <strong>EEP</strong> (European Endangered Species Programme, begun in 2004; the coordinating zoo is Duisburg). Germany has four zoos (Duisburg, Hanover, Wilhelma, Halle), and there are also Budapest, Prague, Copenhagen, Beauval, BestZoo, La Torbiera, Hamerton and more. Europe's only southern hairy-nosed wombat is a single animal: <strong>Ellie</strong> at Longleat.",
+"eu-src1": "Source: Duisburg Zoo (EEP coordinator)",
+"eu-src2": "Source: Longleat",
+"na-h": "North America",
+"na-p": "About <strong>10 southern hairy-nosed wombats</strong> are managed with Brookfield Zoo Chicago at the centre, spread across Toronto, Zoo Miami, Los Angeles, Columbus and others. <strong>In 2026 there were births in Toronto and Miami.</strong>",
+"na-src1": "Source: Toronto Zoo",
+"na-src2": "Source: Zoo Miami",
+"asia-h": "Asia",
+"asia-p": "Besides Japan's six wombats at two zoos, there is <strong>Aisa</strong> at Khao Kheow in Thailand, and Taman Safari Prigen in Indonesia. In Asia, a wombat easily becomes “close to the only one in its country” at each zoo that keeps one.",
+"asia-src1": "Source: The Pattaya News (Khao Kheow)",
+"asia-src2": "Source: Taman Safari Prigen",
+"sa-h": "South America",
+"sa-p": "The only place keeping wombats is the <strong>São Paulo Aquarium</strong>. Even within the same southern hemisphere, it shows how rare a crossing between continents is.",
+"sa-src": "Source: Attractions Management",
+"world-note": "<b>No population has ever established itself in the wild anywhere.</b> In the 19th-century age of “acclimatisation”, many animals were released into the wild around the world, but the wombat was not among them. Every wombat outside Australia still lives under human care today.",
+"wd-h": "Causes of Death in the Wild",
+"wd-sub": "What takes a wild wombat's life? The numbers remain, cause by cause and region by region.",
+"wd-intro": "There are no statistics that tally wild wombat deaths by cause. The figures exist separately, by cause and by region, and there is no integrated dataset that compares them on equal footing — that is the present state of things. Here, the numbers found in research and official sources are set out cause by cause.",
+"wd-road-h": "Road Traffic Deaths (Roadkill)",
+"wd-road-p": "A study in New South Wales estimated that, in optimal habitat within protected areas, annual roadkill could reach <strong>up to 13.6%</strong> of the state's total population. Reports from the public are most frequent in winter, and most of the animals were healthy individuals not suffering from mange. In that healthy animals lose their lives outright, it is a cause of death different in character from disease.",
+"wd-road-src": "Source: Roger et al. 2012 (UTS repository)",
+"wd-mange-h": "Sarcoptic Mange (Mites)",
+"wd-mange-p": "The prevalence of sarcoptic mange in local surveys ranges from <strong>7.0% to 40.7%</strong>. It usually ticks along at low levels but flares up locally: at Narawntapu National Park in Tasmania, the population fell by <strong>94%</strong> between 2010 and 2016. Among weakened animals taken into care, <strong>62%</strong> had severe mange, while in a healthy population the figure was only <strong>4%</strong>. Barely visible in an ordinary population, it is the dominant cause of death among debilitated animals.",
+"wd-mange-src1": "Source: Stannard et al. 2021 (Australian Mammalogy)",
+"wd-mange-src2": "Source: Tasmanian Government (Mange FAQ)",
+"wd-drought-h": "Drought",
+"wd-drought-p": "Southern hairy-nosed wombats are vulnerable to drought: at the Yookamurra sanctuary in South Australia, the estimated population fell from <strong>2,100 (in 2020) to 630 (in 2025)</strong>. In drought years, breeding stops as well. It is not only death itself — the young who should have been born, but are not, also thin out the population.",
+"wd-other-h": "Other Records",
+"wd-other-p": "Also on record are fatal cases of <strong>toxoplasmosis</strong>, a major outbreak of liver disease caused by poisonous plants, <strong>predation by dingoes</strong> (recorded as a devastating blow to the northern hairy-nosed), and <strong>permitted culling</strong> by humans (in Victoria, permits are issued on the scale of several thousand animals a year).",
+"wd-other-src": "Source: Donahoe et al. 2015 (Toxoplasmosis, Parasitology International)",
+"pager1-next": "Next chapter →<span class=\"to\">Chapter 2: People Who Live with Wombats</span>",
+"fam-h": "Famous Wombats",
+"fam-sub": "Individuals known by name. A lineage of long lives, and the faces the world came to know on video.",
+"patrick-who": "<h3>Patrick</h3><span class=\"where\">Ballarat, Australia</span>",
+"patrick-p": "“The world's most famous wombat.” In 2017 he died at <span class=\"age\">at least 30 years and 200 days old</span>, the longest life ever recorded for a marsupial in captivity. That “longest-lived” title is now inherited by <strong>Wine</strong> of Satsukiyama. A world record and a Japanese zoo are connected through the life of a single animal.",
+"patrick-src": "Source: Guinness World Records",
+"carver-who": "<h3>Carver</h3><span class=\"where\">Brookfield, Chicago</span>",
+"carver-p": "A southern hairy-nosed wombat who lived to <span class=\"age\">34 years and 7 months</span>. One of the earliest individuals born outside Australia, he became a foundation of the North American population.",
+"carver-src": "Source: Wikipedia (originally the Chicago Zoological Society's obituary)",
+"hamlet-who": "<h3>Hamlet</h3><span class=\"where\">Toronto</span>",
+"hamlet-p": "A southern hairy-nosed wombat who lived to <span class=\"age\">34 years</span>. His line continues: Matilda, the mother of Clover, born in 2026, is Hamlet's great-granddaughter.",
+"hamlet-src": "Source: Wikipedia (citing Toronto Star reporting)",
+"george-who": "<h3>George</h3><span class=\"where\">Australia</span>",
+"george-p": "A rescued wombat joey. His videos were played <strong>40 million times</strong>, carrying the wombat's face to the whole world.",
+"george-src": "Source: Straits Times (AFP)",
+"aisa-who": "<h3>Aisa</h3><span class=\"where\">Khao Kheow, Thailand</span>",
+"aisa-p": "The only wombat on display in Thailand, aged <span class=\"age\">22</span>. Affectionately known as “Auntie Aisa”, her flower-crown videos and antics are popular on Thai social media.",
+"aisa-src": "Source: LINE TODAY (the zoo's official introduction)",
+"clover-who": "<h3>Clover</h3><span class=\"where\">Toronto</span>",
+"clover-p": "Born in 2026, the first youngster raised at the zoo in <strong>over 30 years</strong>; her name was decided by a public vote of <strong>over 16,000 ballots</strong>. A youngster who receives her name by vote grows up together with her fans.",
+"clover-src": "Source: Toronto Zoo",
+"otto-who": "<h3>Otto</h3><span class=\"where\">Albuquerque, USA</span>",
+"otto-p": "The last of North America's Tasmanian-subspecies common wombats. In July 2025 he was euthanised at the age of <span class=\"age\">16</span>. With his death, the Tasmanian subspecies disappeared from North America.",
+"otto-src": "Source: City of Albuquerque, official announcement",
+"pro-h": "The Protectors",
+"pro-sub": "The organisations across Australia that rescue, treat and return wombats to the wild. Many of them began with an encounter with a single wombat.",
+"org1-meta": "South Australia / Southern hairy-nosed specialists",
+"org1-p": "Founder <strong>Brigitte Stevens</strong> took in an orphaned wombat, <strong>Barney</strong> — and that led her to sell everything she owned, move, and found the organisation. It now has <span class=\"stat\">157 wombats</span> in care, and <span class=\"stat\">about 590,000</span> Facebook followers.",
+"org2-meta": "Around Canberra / Common wombat specialists",
+"org2-p": "The work of its head, <strong>Yolandi Vermaak</strong>, began with driving country roads before dawn to check the pouches of mothers killed in road accidents. The group now carries out burrow-flap mange treatment on a whole-community scale.",
+"org3-meta": "New South Wales / Founded in 2004",
+"org3-p": "Founded by <strong>Donna Stepan</strong> in 2004, it has supported a cumulative total of <span class=\"stat\">over 1,700 wombats</span>. Donna has received the OAM (Medal of the Order of Australia). It is also the only organisation here that accepts educational visits by prior arrangement.",
+"org4-meta": "New South Wales / A dedicated hospital",
+"org4-p": "Founded by veterinary nurse <strong>Roz Holme</strong>. In 2020 she opened <strong>Australia's only hospital dedicated to wombats</strong>. This is the one place that specialises in treating wild patients.",
+"org5-meta": "National organisation / Membership system",
+"org5-p": "Its president, <strong>Amanda Cox</strong>, is the inventor of the burrow-flap method of delivering medicine at a burrow entrance. The first flaps were, believe it or not, <strong>ice-cream tub lids</strong>. Ingenuity with an everyday material changed the treatment of wombats in the wild.",
+"org6-meta": "Northern hairy-nosed specialists / Hosts of Hairy-Nosed Day",
+"org6-p": "A foundation dedicated to the northern hairy-nosed wombat, the species closest to extinction. It hosts <a class=\"inl\" href=\"https://www.wombatfoundation.com.au/hairy-nosed-day/\" target=\"_blank\" rel=\"noopener\"><strong>Hairy-Nosed Day</strong></a> every <strong>11 May</strong>, creating a day that tells the world this species exists.",
+"org-link": "Official website",
+"pro-morelinks": "Related links: <a href=\"https://mangemanagement.org.au/\" target=\"_blank\" rel=\"noopener\">Mange Management</a> (mange treatment) / <a href=\"https://wombatrescuetas.org.au/who-we-are/\" target=\"_blank\" rel=\"noopener\">Wombat Rescue Tasmania</a>",
+"cod-h": "Causes of Death in Captivity",
+"cod-sub": "The final records of captive wombats, traced through published obituaries and case reports.",
+"cod-intro": "There are not many cases worldwide in which zoos have published even the cause of death. Checking official announcements and academic reports, <strong>17 cases</strong> could be confirmed, and there is no published source that tallies causes of death across an entire studbook. Please note that what is listed here is the tendency among published cases, not statistics for captivity as a whole.",
+"cod-kidney-h": "Kidney Disease Stands Out in Recent Obituaries",
+"cod-kidney-p": "Among recent obituaries that name a condition, kidney disease stands out. Albuquerque's <strong>Womona</strong> had chronic renal failure, the same zoo's <strong>Otto</strong> had age-related chronic kidney disease, and Townsville's <strong>Tonka</strong> had kidney damage; in each case the animal was euthanised because there was no prospect of recovery. Overseas, it is not uncommon for euthanasia to be included in the public announcement.",
+"cod-womona-src": "Source: City of Albuquerque (Womona)",
+"cod-otto-src": "Source: City of Albuquerque (Otto)",
+"cod-acute-h": "Acute Deaths of the Young Appear as Infectious-Disease Case Reports",
+"cod-acute-p": "The acute deaths of young individuals remain on record as case reports of infectious disease: <strong>toxoplasmosis</strong> (a captive individual in Victoria), <strong>coccidiosis</strong> (two young animals), <strong>fulminant hepatitis caused by a herpesvirus</strong> (a two-year-old at Budapest Zoo), <strong>chronic copper poisoning</strong>, and <strong>fungal lung disease</strong>, among others. Because rarer causes of death are more likely to become published papers, this line-up, too, needs to be read separately from the underlying reality.",
+"cod-toxo-src": "Source: Case report of toxoplasmosis (PubMed)",
+"cod-wha-src": "Source: Wildlife Health Australia fact sheet",
+"cod-elderly-p": "On the other hand, many zoos announce the deaths of elderly individuals without naming a condition, saying only that the animal “passed away peacefully” (<strong>Patrick</strong> of Ballarat, <strong>Winnie</strong> of Canberra, and others). Whether a cause of death can be known depends also on the individual's age and the zoo's policy on disclosure.",
+"cod-callout": "<b>How Japan differs.</b> In Japan, the eight individuals whose causes of death were published centred on old age and organ failure, and there were no announcements of euthanasia. Compared with overseas announcements, which state kidney disease and euthanasia in the obituary itself, the very way of making the news public is different.",
+"cod-morelinks": "An overview of the health problems known in captivity (parasites, infections, foot trouble and more) is also compiled in the husbandry manual: <a href=\"https://chloelikeswombats.weebly.com/uploads/2/4/2/1/24213535/wombat_husbandry_manual.pdf\" target=\"_blank\" rel=\"noopener\">Wombat Husbandry Manual (Treby 2005)</a>",
+"pager2-prev": "← Previous chapter<span class=\"to\">Chapter 1: Wombats as Animals</span>",
+"pager2-next": "Next chapter →<span class=\"to\">Chapter 3: Wombats in Culture</span>",
+"pager3-prev": "← Previous chapter<span class=\"to\">Chapter 2: People Who Live with Wombats</span>",
+"pager3-next": "Next chapter →<span class=\"to\">Chapter 4: Learning from Wombats</span>",
+"pager4-prev": "← Previous chapter<span class=\"to\">Chapter 3: Wombats in Culture</span>",
+"ch3-intro": "From lore and the life of fans to books, film, music and things — tracing the wombat as it lives on within human culture.",
+"ch4-intro": "Learning that spreads outward from gateways into many fields, and education at work in classrooms and in the field.",
+"trad-h": "Lore & Stories",
+"trad-sub": "The wombat's connection with Aboriginal peoples survives in its very English name.",
+"trad-name-h": "Etymology — wambad",
+"trad-name-p": "The English word <strong>wombat</strong> derives from <strong>wambad</strong>, in the Dharug language of the Aboriginal people of the Sydney region. It appears in English records from <strong>1798</strong>. In Dharawal it was called <strong>Gulung</strong>. It is a case of an animal's name travelling the world in the language of its own country.",
+"trad-tas-h": "Tasmanian Lore — <i>Taraba</i>",
+"trad-tas-p": "The world of <strong><i>Taraba</i></strong>, a collection of lore recorded in the 1830s, is filled with the creator spirit <strong>Moihernee</strong>, his younger brother <strong>Dromerdeene</strong>, the star spirit, and the agents of punishment <strong>Rageowrapper</strong> and <strong>Lar</strong>. Its fifth story, <strong>“Publedina”</strong>, is the oldest wombat tale to survive in writing: faced with <strong>Drogeddy</strong>, a wombat tormented by hunters, Moihernee ordered the hunters to apologise, and Drogeddy was granted a new name, <strong>Publedina</strong>.",
+"trad-main-h": "A Mainland Tale — Worreen & Mirram",
+"trad-main-p": "A cautionary tale recorded in Victoria in <strong>1878</strong>. It tells of <strong>Worreen</strong> the wombat and <strong>Mirram</strong> the kangaroo: as punishment for selfishness, the wombat's forehead became flat and it was doomed to live in a hole, while the spear lodged in the kangaroo became its tail. It is a story that explains the forms of animals as the outcome of their deeds.",
+"trad-rock-h": "Rock Art, and the History after Settlement",
+"trad-rock-p": "Wombats in rock art are exceptional; there is a white-outlined wombat at <strong>Eagle's Reach</strong> in Wollemi National Park. Aboriginal people used wombats as food and made string from their fur. After settlement, though, the wombat was treated as vermin: Victoria <strong>declared it vermin in 1906</strong>, and a <strong>bounty scheme ran from 1925 to 1966</strong>. It is the history of an animal that had been lived alongside being remade as “vermin” within a short span of time.",
+"trad-callout": "<b>The words live on today.</b> In palawa kani, the revived language, the wombat is called <strong>prupilathina</strong>. In 2025 a children's ward at a Tasmanian hospital was renamed the <strong>“Wombat Ward / prupilathina”</strong>. The words of the lore have become the name of a place in everyday modern life.",
+"trad-note": "<b>Collaboration today.</b> At the northern hairy-nosed wombat's third site, the <strong>Gunggari</strong> Traditional Owners work on conservation together with the state government and The Wombat Foundation. The site was named <strong>“Dhuny Yumba (Wombat's Home)”</strong> (see Chapter 1, “The Three Species at Home & the Northern Hairy-nosed Recovery”). Aboriginal words and knowledge are returning to the foundations of conservation today.",
+"fan-h": "Fans & Human Culture",
+"fan-sub": "The lineage of the “wombatter” begins in the studio of a Victorian painter.",
+"rossetti-h": "The Painter Enchanted by Wombats — Rossetti",
+"rossetti-p": "The Pre-Raphaelite painter Rossetti deserves to be called the original wombatter. In 1869 he actually kept a wombat named <strong>Top</strong>, and wombats appear in the doodles he shared with his friends and in his sister Christina's poems. Liking becomes pictures, becomes poems, becomes a way of life — the prototype of it all is here.",
+"rossetti-src": "Source: Public Domain Review essay",
+"fans-h": "Notable Wombatters",
+"fan-jos-h": "Empress Joséphine — The Menagerie at Malmaison",
+"fan-jos-p": "An age when a wombat had been delivered to the private menagerie of Joséphine, Napoleon's wife. The Empress's love of animals invited an animal from a distant continent to France.",
+"fan-home-h": "Everard Home — The First Recorder",
+"fan-home-p": "The first person to leave a written record of a “pet wombat”. His observations handed down the figure of the wombat in captivity to later ages.",
+"fan-park-h": "Ruth Park — <i>The Muddle-Headed Wombat</i>",
+"fan-yr-20c": "20th c.",
+"fan-park-p": "The Australian radio drama ran to <strong>more than 3,100 episodes</strong>. The “muddle-headed wombat” became a memory shared by Australian children.",
+"fan-band-h": "The Band The Wombats — “The Fourth Member”",
+"fan-yr-now": "Today",
+"fan-band-p": "The Liverpool band took a wombat plush toy around with them as a “fourth member” — not just a name, but a companion.",
+"fan-yoda-h": "Yuki Yoda (Nogizaka46) — Ikeda City Wombat Support Ambassador",
+"fan-yoda-p": "A prominent Japanese wombatter, appointed in 2024. The age has come when an idol becomes a “support ambassador”.",
+"src-ikeda": "Source: Ikeda City",
+"wombatday-h": "Wombat Day — 22 October",
+"wombatday-p": "An unofficial anniversary that began in 2005. It crossed to Japan, where Satsukiyama (since 2022) and Chausuyama hold it every year. An anniversary is a device that lets fans think of the same animal on the same day.",
+"wombatday-src": "Wombania: Wombat Day",
+"fansites-h": "A Network of Fan Sites across Borders",
+"fansites-p": "The English-speaking world's <strong>Wombania</strong> (since 1999) cites Mr Makino's Japanese site “Wombats in Japan” among its references, and uses photographs from the Japanese fan site <strong>Womland</strong>. For more than 25 years, a network has been in place in which fans' records complement one another across borders.",
+"words-h": "Words about Wombats",
+"word-rossetti": "“The wombat is a joy, a triumph, a delight, a madness!”<span class=\"src\">— Dante Gabriel Rossetti</span>",
+"words-p1": "The original words of a fan. The epitaph-like poem he wrote at Top's death also survives: “I never reared a young wombat / To glad me with his pin-hole eye, / But when he most was sweet and fat / And tail-less, he was sure to die” (in gist).",
+"word-paterson": "“He does the only thing he can do, and he does it thoroughly.”<span class=\"src\">— Banjo Paterson, <i>Weary Will the Wombat</i></span>",
+"word-nash": "“…but I would not engage the wombat in any form of mortal combat.”<span class=\"src\">— Ogden Nash</span>",
+"words-p2": "The wordplay <strong>“eats, roots and leaves”</strong> is a joke widely known in Australia — a laugh unique to English, where a single punctuation mark changes the meaning.",
+"words-note": "No set phrase about wombats could be confirmed as an established proverb. Only words with traceable sources are gathered here.",
+"fantv-callout": "<b>Japanese wombatters in action.</b> Several hundred people gather for Wine's birthday party (every 11 February). Satsukiyama's 24-hour stream “Wombat TV” has been running since 2009 — the only place in the world where you can watch wombats going about their daily lives, live, 24 hours a day. Gathering, and keeping on watching — Japanese fan culture is made of these two things.",
+"fantv-src": "Source: Official YouTube channel “Wombat TV”",
+"works-h": "Wombats in Creative Works",
+"works-sub": "From the foundations of research to a national picture book. Books, film and music — tracing the lineage of works that made the wombat their subject.",
+"works-cat-sci": "Science & Reference",
+"book-wombats-h": "<i>Wombats</i>",
+"book-wombats-meta": "Edited by R. T. Wells & P. A. Pridmore / 1998",
+"book-wombats-p": "The proceedings of the 1994 wombat conference. A foundational volume for research.",
+"book-triggs-h": "<i>The Wombat: Common Wombats in Australia</i>",
+"book-triggs-meta": "Barbara Triggs / First edition 1988",
+"book-triggs-p": "The standard introduction, regarded as the first book devoted solely to wombats.",
+"book-secretlife-h": "<i>The Secret Life of Wombats</i>",
+"book-secretlife-meta": "James Woodford / 2001",
+"book-secretlife-p": "A popular science book that began with burrow-watching in the author's boyhood. Winner of a Whitley Award.",
+"book-secretworld-h": "<i>The Secret World of Wombats</i>",
+"book-secretworld-meta": "Jackie French / 2005",
+"book-secretworld-p": "The non-fiction companion volume to <i>Diary of a Wombat</i>.",
+"works-cat-culture": "Culture & History",
+"book-rossetti-h": "<i>Rossetti's Wombat</i>",
+"book-rossetti-meta": "John Simons / 2008",
+"book-rossetti-p": "A cultural history of Rossetti and the Victorian boom in Australian animals.",
+"book-death-h": "<i>The Death of a Wombat</i>",
+"book-death-meta": "Text: Ivan Smith; illustrations: Clifton Pugh / 1972",
+"book-death-p": "The original radio work won the Prix Italia in 1959. It can also be enjoyed as an art book.",
+"works-cat-picture": "Picture Books & Children's Books",
+"book-diary-h": "<i>Diary of a Wombat</i>",
+"book-diary-meta": "Jackie French / 2002",
+"book-diary-p": "A worldwide bestseller in diary form. Eight books in the series in all.",
+"book-muddle-h": "<i>The Muddle-Headed Wombat</i>",
+"book-muddle-meta": "Ruth Park / 1962",
+"book-muddle-p": "A children's-literature classic that began on radio.",
+"book-stew-h": "<i>Wombat Stew</i>",
+"book-stew-meta": "Marcia K. Vaughan / 1984",
+"book-stew-p": "A national picture book, complete with singing. The set book for the 2005 National Simultaneous Storytime.",
+"book-hairy-h": "<i>Hairy Nose, Itchy Butt</i>",
+"book-hairy-meta": "Elizabeth Frankel / 2011",
+"book-hairy-p": "The picture book at the core of a conservation-education project.",
+"book-weird-h": "<i>Wombats Are Pretty Weird</i>",
+"book-weird-meta": "Abi Cushman / 2023",
+"book-weird-p": "A new non-fiction picture book of the 2020s.",
+"book-taraba-h": "<i>Taraba</i>",
+"book-taraba-meta": "1997",
+"book-taraba-p": "A collection of Tasmanian Aboriginal lore, including “Publedina” (see “Lore & Stories”).",
+"works-cat-jp": "Books in Japanese",
+"book-poop-h": "<i>Why Is Wombat Poo Square?</i> (in Japanese)",
+"book-poop-meta": "Kotaro Takano / 2022, Shobunsha",
+"book-poop-p": "A full-scale wombat book by a Japanese researcher.",
+"book-nikki-h": "<i>Wombat no Nikki</i> (in Japanese)",
+"book-nikki-meta": "Translated by Aoi Kashima / 2005, Hyoronsha",
+"book-nikki-p": "The Japanese translation of <i>Diary of a Wombat</i>.",
+"book-parkjp-h": "The Ruth Park Series in Japanese",
+"book-parkjp-meta": "Translated by Aoi Kajima / Sakuhokusha, 8 volumes, 1999–2003",
+"book-parkjp-p": "The Japanese translations of Ruth Park's children's books, beginning with <i>The Muddle-Headed Wombat</i>.",
+"book-oshiri-h": "<i>Oshiri Pocket — A Baby Wombat</i> (in Japanese)",
+"book-oshiri-meta": "Text: Etsuko Yuki; photographs: Yukihiro Fukuda / 2016, Soensha",
+"book-oshiri-p": "A Japanese photo picture book.",
+"book-satsuki-h": "<i>Satsukiyama Wombat Story</i> (in Japanese)",
+"book-satsuki-meta": "Atsuko Kawada / 2007, Ikeda City Public Facilities Management Corporation",
+"book-satsuki-p": "A picture book set at Satsukiyama Zoo.",
+"works-cat-film": "Film & Screen",
+"book-workit-h": "<i>Work It Out Wombats!</i>",
+"book-workit-meta": "PBS KIDS / 2023–",
+"book-workit-p": "An animated series for young children starring three wombat siblings. A second season was also made.",
+"film-workit-src": "Source: SCETV",
+"book-combat-h": "<i>Combat Wombat</i>",
+"book-combat-meta": "Australia / 2020",
+"book-combat-p": "An animated film in which an ordinary housewife wombat becomes a hero. A sequel was also released.",
+"book-bulldozers-h": "<i>Wombats: Bulldozers of the Bush</i>",
+"book-bulldozers-meta": "1992",
+"book-bulldozers-p": "Often introduced as a BBC work, but actually a documentary of the ABC (Australian Broadcasting Corporation).",
+"film-bulldozers-src": "Source: ACMI",
+"works-fatso-note": "<b>On Fatso.</b> Fatso of the television drama, and the unofficial mascot of the Sydney Olympics, overlap with <a href=\"#famous\">Chapter 2, “Famous Wombats”</a>, so here they are left as a cross-reference only.",
+"works-cat-music": "Music",
+"book-keeper-h": "“Wombat no Uta” (Song of the Wombat)",
+"book-keeper-meta": "Keeper Girls / 2015, debut song",
+"book-keeper-p": "The debut song (2015) of Keeper Girls, the dedicated PR unit of Satsukiyama Zoo.",
+"music-keeper-src": "Source: Sankei Shimbun",
+"book-phish-h": "“Wombat”",
+"book-phish-meta": "Phish (USA) / 2013",
+"book-phish-p": "A song by the American band Phish. At a Halloween show, an actor appeared in a wombat costume.",
+"music-phish-src": "Source: Phish.net",
+"book-combatband-h": "Combat Wombat",
+"book-combatband-meta": "Melbourne / Hip-hop collective",
+"book-combatband-p": "The name came from a camouflage van that looked like a giant wombat.",
+"book-songs-h": "Picture Books & Songs for Children",
+"book-songs-meta": "<i>Wombat Stew</i> / The Wiggles",
+"book-songs-p": "The picture book <i>Wombat Stew</i> carries the sheet music of its song at the back, and The Wiggles have an 11-second ditty, “Bert the Wombat”.",
+"objects-h": "Wombats in Objects & Towns",
+"objects-sub": "Spinning the fur, preserving the specimens, setting them in the town. Wombats live on in human handiwork and in the landscapes of daily life.",
+"objects-intro": "On screen, in daily life, by the roadside. Wombats have found their way into everyday scenes.",
+"objects-cat-craft": "Craft",
+"book-belt-h": "A Belt of String Spun from Fur",
+"book-belt-meta": "South Australian Museum / Registration no. A14331",
+"book-belt-p": "The museum holds a belt of string spun from wombat fur. A documentary film of 1926 shows string being made from the fur, and records of a hat knitted from the fur also remain.",
+"belt-src": "Source: South Australian Museum exhibition catalogue",
+"book-suzuki-h": "Yuta Suzuki's Wombat Paintings",
+"book-suzuki-meta": "Ikeda City / Furusato Nozei “craftwork” category",
+"book-suzuki-p": "Wombat paintings by local artist Yuta Suzuki appear in the “craftwork” category of Ikeda City's furusato nozei (hometown tax donation) scheme.",
+"objects-cat-museum": "Museums",
+"book-top-h": "Top's Mounted Specimen — Whereabouts Unknown",
+"book-top-meta": "The individual Rossetti loved",
+"book-top-p": "The mounted specimen of Top, whom Rossetti loved, is missing; there is no record of it entering a museum collection.",
+"book-specimen-h": "A Mounted Northern Hairy-nosed Wombat Specimen",
+"book-specimen-meta": "Melbourne Museum / C 6230",
+"book-specimen-p": "A mounted specimen of a northern hairy-nosed wombat (C 6230) is registered.",
+"specimen-src": "Source: Museums Victoria collection",
+"book-diproto-h": "A Life-size Diprotodon",
+"book-diproto-meta": "Australian Museum (Sydney) / New permanent exhibition “Surviving Australia”, from December 2025",
+"book-diproto-p": "The new permanent exhibition “Surviving Australia” has a life-size Diprotodon standing in it.",
+"diproto-src": "Source: Australian Museum",
+"book-patrickmount-h": "Patrick's Mounted Display",
+"book-patrickmount-meta": "Ballarat",
+"book-patrickmount-p": "A mounted display of Patrick at Ballarat could not be confirmed officially.",
+"objects-cat-goods": "Goods",
+"fatso-h": "Fatso's Official Plush — The Mascot That “Became a Legend Because It Couldn't Be Bought”",
+"fatso-p": "Resisting commercialisation, only two official plush toys were ever made. One of them was bought at a charity auction.",
+"fatso-src": "Source: Australian Sports Museum (MCC)",
+"fatso-unit": "AUD / Charity auction winning bid",
+"book-stamp-h": "Stamps — “Mammal Emblems”",
+"book-stamp-meta": "Australia Post / 2026",
+"book-stamp-p": "A $4.40 stamp of the southern hairy-nosed wombat was issued.",
+"stamp-src": "Source: Australia Post",
+"book-coin-h": "Coins — A Picture Book & Silver",
+"book-coin-meta": "Royal Australian Mint 2022 / Perth Mint 2021",
+"book-coin-p": "A 20-cent coin for the 20th anniversary of <i>Diary of a Wombat</i> (2022, Royal Australian Mint), and a silver coin from the Perth Mint (2021).",
+"coin-src": "Source: Federal legislation (the instrument for the coinage)",
+"book-manhole-h": "Ikeda City's Designer Manholes",
+"book-manhole-meta": "Ikeda City / From 2023, four locations in the city",
+"book-manhole-p": "Designs with photographs of Wine, Fuku, Yuki and Kou. A QR code gives access to an exclusive video.",
+"book-goods-h": "Satsukiyama Goods & Furusato Nozei",
+"book-goods-meta": "Ikeda City / Furusato nozei return gifts",
+"book-goods-p": "Satsukiyama goods have also become return gifts in Ikeda City's furusato nozei scheme, and there is a life-size plush of Yuki (about 60 cm).",
+"objects-cat-signs": "Signs & Towns",
+"sign-w548-h": "Road Sign W5-48 “Wombats Crossing”",
+"sign-w548-p": "A black silhouette on a yellow diamond. An official warning sign prescribed by the Australian standard (AS 1742).",
+"sign-w548-src": "Source: Main Roads WA policy document",
+"book-tassign-h": "Tasmanian Warning Signs",
+"book-tassign-meta": "Tasmania",
+"book-tassign-p": "Warning signs for wildlife in general call on drivers to slow down. No wombat-specific sign has been confirmed.",
+"book-ikeda-h": "Ikeda City — “A Town Living with Wombats”",
+"book-ikeda-meta": "Ikeda City, Osaka Prefecture",
+"book-ikeda-p": "Objects and bronze statues are placed around the city, and a mounted specimen of Ayaha is displayed at the information office in front of the station.",
+"book-village-h": "The Village of Wombat, NSW",
+"book-village-meta": "New South Wales / 2002",
+"book-village-p": "There is a village called Wombat, where a wombat statue, “Wombat on the Rock”, was installed in 2002.",
+"village-src": "Source: Hilltops region tourism",
+"lens-h": "Gateways to Fields of Study",
+"lens-sub": "From a single species as a gateway, scholarship spreads sideways.",
+"lens-intro": "Even from the single species of the wombat, the fields spread sideways. The cards show the gateway into each field.",
+"lens-physics-h": "Physics & Mechanics",
+"lens-physics-p1": "The square droppings are formed in the last 17% of the intestine, their corners shaped by the uneven stiffness of the intestinal wall (Yang, Hu and others, <i>Soft Matter</i>, 2021). It won the Ig Nobel Prize in Physics in 2019.",
+"lens-physics-p2": "A shape that does not roll away serves to pile the droppings up as a mark of territory.",
+"lens-physics-src1": "Source: <i>Soft Matter</i> paper",
+"lens-physics-src2": "Ig Nobel Prize, official",
+"lens-eco-h": "Ecology & Engineering",
+"lens-eco-p1": "Burrows are the infrastructure of an ecosystem engineer. A survey of ground burnt by a megafire found 56 vertebrate species gathering at 28 burrows, concluding that they are “ecological refuges after fire” (<i>Journal of Mammalogy</i>, 2024).",
+"lens-eco-p2": "The story circulating on social media at the time — that wombats guided animals into their burrows — has been refuted by research.",
+"lens-eco-src": "Source: <i>Journal of Mammalogy</i> paper",
+"lens-med-h": "Medicine & Veterinary Medicine",
+"lens-med-p": "The epidemiology of mange, Australia's only wombat-dedicated hospital, burrow-flap medication. A single disease links epidemiology, pharmacology, clinical practice and citizen participation.",
+"lens-arch-h": "Architecture & Design",
+"lens-arch-p": "The new animal house at Satsukiyama DAYZOO (Ryoko Iwase) and the habitat exhibits (Kenji Wakao). How to exhibit an animal that digs holes is a question for architecture.",
+"lens-mgmt-h": "Management & Region",
+"lens-mgmt-p": "Ikeda's sister-city exchanges, and a zoo supported by its citizens. Wombats lead on to town-building and regional revitalisation.",
+"lens-law-h": "Law & Institutions",
+"lens-law-p": "From the age of the 1906 vermin declaration and the bounty scheme, to an age of protection and the assessment of animal welfare.",
+"lens-lang-h": "Language, Literature & Art",
+"lens-lang-p": "The etymology of the Dharug word <i>wambad</i> and the revival of palawa kani, Rossetti's poems and pictures, the lore collection <i>Taraba</i>.",
+"lens-citizen-h": "Citizen Science & Data",
+"lens-citizen-p": "WomSAT sighting reports give birth to peer-reviewed research, and JAZA's population management supports breeding plans across zoos. Fans' records and specialists' data stand on the same ground.",
+"edu-h": "Education in Practice",
+"edu-sub": "In classrooms, in museums, in zoos. The wombat is also an “animal that teaches”.",
+"edu-twbf-h": "The Wombat Foundation's Teaching Resources",
+"edu-twbf-meta": "Australia / For ages 8–12",
+"edu-twbf-p": "The teaching resources made by the northern hairy-nosed specialist foundation are for <strong>ages 8–12</strong> and <strong>aligned with the national curriculum</strong>. <strong>Hairy-Nosed Day</strong>, held every 11 May, itself <strong>began in 2012 as a school activity</strong>.",
+"edu-soww-h": "Save Our Wonderful Wombats",
+"edu-soww-meta": "South Australia / Years 1–2",
+"edu-soww-p": "A unit aligned with the <strong>Australian Curriculum</strong>, for <strong>Years 1–2</strong>. While learning about the southern hairy-nosed wombat, <strong>Aboriginal history and culture</strong> are built in as a cross-curricular theme.",
+"edu-soww-src": "Unit of work (PDF)",
+"edu-am-h": "Australian Museum Resources",
+"edu-am-meta": "Museum education / Comparing skulls",
+"edu-am-p": "Resources that teach the close kinship of the two by <strong>comparing the skulls</strong> of the extinct giant <strong>Diprotodon</strong> and the living wombat. Lining up skulls of different sizes makes evolution and extinction visible as a single flow.",
+"edu-sleepy-h": "Sleepy Burrows & WomSAT",
+"edu-sleepy-meta": "Schools & universities / Online training",
+"edu-sleepy-p": "<strong>Sleepy Burrows</strong> runs information sessions for schools and classes at universities, and citizen-science <strong>WomSAT</strong> has made an <strong>online training course</strong> together with the WPSA (Wombat Protection Society of Australia). The front line of protection becomes the teaching material itself.",
+"edu-duisburg-h": "Duisburg Zoo's Zoo School",
+"edu-duisburg-meta": "Germany / For primary-school pupils",
+"edu-duisburg-p": "The zoo school of Duisburg Zoo, Europe's EEP coordinating zoo, has a theme for primary-school pupils, <strong>“The Animal World of Australia”</strong>. Children on a continent without wombats learn about that world in a classroom at the zoo.",
+"edu-duisburg-src": "Source: Duisburg Zooschule",
+"edu-ikeda-h": "Ikeda City's Sister-City Exchange",
+"edu-ikeda-meta": "Japan / Youth dispatch & teacher exchange",
+"edu-ikeda-p": "Through its sister-city exchange with Launceston, Ikeda City continues <strong>youth dispatches of high-school students</strong> and <strong>teacher exchanges</strong>. Sister-city exchange and the receiving of wombats are the two wheels of education in Japan.",
+"foot-h": "About the Sources & Underlying Materials",
+"foot-p1": "Sources prioritised the official sites of each organisation, the IUCN, state governments and zoo officials. Points that could not be confirmed (for example, whether Joséphine herself doted on a wombat is undetermined) are stated as such in the underlying materials themselves.",
+"foot-p2": "Underlying materials: <code>world-wombats-and-fans.md</code> (The World's Wombats and Wombat Fans), <code>wombats-outside-australia.md</code> (Wombats Kept in the World outside Australia), <code>famous-wombats-overseas.md</code> (Famous Wombat Individuals Overseas)",
+"foot-credit": "Wombat Universe — From the Pocket to the World"
+};
+        var JA_HTML = {};
+        function swapAttr(el, attr, key){
+          if(!(key in JA_HTML)) JA_HTML[key] = el.getAttribute(attr);
+          el.setAttribute(attr, LANG === "en" ? (EN_HTML[key] != null ? EN_HTML[key] : JA_HTML[key]) : JA_HTML[key]);
+        }
+        function applyLang(){
+          document.documentElement.lang = LANG === "en" ? "en" : "ja";
+          document.title = LANG === "en" ? EN_TITLE : JA_TITLE;
+          var jb = document.getElementById("lang-btn-ja"), eb = document.getElementById("lang-btn-en");
+          if(jb) jb.setAttribute("aria-pressed", LANG === "ja" ? "true" : "false");
+          if(eb) eb.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+          document.querySelectorAll("[data-i18n]").forEach(function(el){
+            var k = el.getAttribute("data-i18n");
+            if(!(k in JA_HTML)) JA_HTML[k] = el.innerHTML;
+            el.innerHTML = LANG === "en" ? (EN_HTML[k] != null ? EN_HTML[k] : JA_HTML[k]) : JA_HTML[k];
+          });
+          document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ swapAttr(el, "aria-label", el.getAttribute("data-i18n-aria")); });
+        }
+        function setLang(l){ if(LANG === l) return; LANG = l; applyLang(); }
+        document.getElementById("lang-btn-ja").addEventListener("click", function(){ setLang("ja"); });
+        document.getElementById("lang-btn-en").addEventListener("click", function(){ setLang("en"); });
+      })();
+    </script>
+  </body>
+</html>
