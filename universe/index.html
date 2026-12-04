@@ -273,7 +273,15 @@
         section{padding-top:40px}
       }
     </style>
-  </head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f3350">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ウォンバット・ユニヴァース">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</head>
   <body>
     <header class="hero">
       <div class="wrap hero-body">
