@@ -271,15 +271,12 @@
       /* 家系図は個体識別のセクション内に含める小見出しブロック（独立セクションではない） */
       .family-block { margin-top: 26px; scroll-margin-top: calc(var(--toc-h) + 12px); }
       footer { scroll-margin-top: calc(var(--toc-h) + 12px); }
+      /* 大見出しは「彼らは何処から来たのか」「出典と数え方」と同じ、帯なし・明朝・下線の表記に統一 */
       h2 {
-        display: inline-block;
-        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-        font-size: 1.12rem; font-weight: 900; margin: 0 0 6px;
-        padding: 9px 24px; border-radius: 999px;
-        background: var(--wine); color: var(--cream);
-      }
-      @media (prefers-color-scheme: dark) {
-        h2 { color: #2b1f0e; }
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+        font-size: 1.12rem; font-weight: 800; margin: 0 0 6px;
+        padding-bottom: 6px; border-bottom: 2px solid var(--line-strong);
+        color: var(--ink);
       }
       .sec-note { color: var(--ink-soft); font-size: 0.87rem; margin: 5px 0 10px; max-width: 46em; }
 
@@ -658,7 +655,6 @@
       footer { margin-top: 28px; border-top: 3px solid var(--wine); box-shadow: 0 -3px 0 var(--lime); padding-top: 14px; }
       .wombat-tv.sister { margin: 18px 0 4px; }
       footer .sister p { font-size: 0.92rem; max-width: 46em; }
-      footer h2 { font-size: 1.05rem; background: none; padding: 0; color: var(--wine-deep); }
       footer p { font-size: 0.83rem; color: var(--ink-soft); margin: 0 0 8px; max-width: 62em; }
       /* ---------- poster (one-image timeline) ---------- */
       .poster-fig { margin: 0; text-align: center; }
@@ -851,7 +847,7 @@
       }
       .sources-acc-head::-webkit-details-marker { display: none; }
       .sources-acc-head h2 { flex: 0 1 auto; }
-      .sources-acc-head:hover h2 { background: var(--wine-bright); }
+      .sources-acc-head:hover h2 { color: var(--wine-deep); }
       .sources-acc-body { padding-top: 6px; }
       .sources-acc-body p[data-i18n^="foot-f"] { font-size: 0.9rem; }
       .sources-subhead {
