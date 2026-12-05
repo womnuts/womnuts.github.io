@@ -1331,6 +1331,37 @@
       #startOverlay .big-btn { padding: 16px 54px; min-height: 64px; font-size: 1.35rem; }
       #startOverlay .help-btn { padding: 11px 36px; min-height: 52px; font-size: 1.1rem; }
       .start-best .score-heart { font-size: 1.2rem; }
+      /* Share links on the start screen: a small label and
+         three plain text pills (X / LINE / Facebook), sitting
+         under the はじめる / あそびかた stack. They are
+         ordinary <a> links to each service's share endpoint,
+         always pointing at the website version
+         (https://womnuts.github.io/connect/) — never at the
+         Muse shared link — and the X link's text parameter is
+         rebuilt in the current language by applyLang (see
+         shareX there). The pills reuse the panel palette so
+         they sit quietly on the start overlay's dim in both
+         colour schemes; the label is bare text on that dim,
+         so it is white with a soft shadow to stay readable. */
+      .share-row {
+        display: flex; align-items: center; justify-content: center;
+        flex-wrap: wrap; gap: 6px 8px;
+      }
+      .share-label {
+        color: #fff; font-size: .82rem; font-weight: 900; line-height: 1;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, .55);
+        margin-right: 2px;
+      }
+      .share-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--panel); color: var(--ink);
+        border: 1.5px solid var(--card-line);
+        border-radius: 999px; padding: 6px 14px; min-height: 36px;
+        font-size: .82rem; font-weight: 900; line-height: 1;
+        text-decoration: none; box-shadow: var(--shadow);
+      }
+      .share-btn:active { transform: scale(.96); }
+      .share-btn:focus-visible { outline: 3px solid var(--card-sel); outline-offset: 2px; border-radius: 999px; }
       .met-row {
         display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
         gap: 6px 8px; max-width: min(400px, 74vw); width: 100%;
@@ -1979,6 +2010,19 @@
           <button class="big-btn" id="startBtn" type="button" data-i18n="start">はじめる</button>
           <button class="help-btn" id="helpBtn" type="button" data-i18n="howto">あそびかた</button>
         </div>
+        <!-- Share links: plain <a> pills under the start
+             buttons, sharing the website version's URL
+             (https://womnuts.github.io/connect/), not the
+             Muse shared link. The X link's static href
+             carries the Japanese title; applyLang rebuilds
+             it with the current language's title on every
+             language switch and on first load. -->
+        <div class="share-row">
+          <span class="share-label" data-i18n="share">シェア</span>
+          <a class="share-btn" id="shareX" href="https://twitter.com/intent/tweet?text=%E3%82%A4%E3%82%AD%E3%83%A2%E3%83%8E%E3%83%BB%E3%82%B3%E3%83%8D%E3%82%AF%E3%83%88&url=https://womnuts.github.io/connect/" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" href="https://social-plugins.line.me/lineit/share?url=https://womnuts.github.io/connect/" target="_blank" rel="noopener">LINE</a>
+          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https://womnuts.github.io/connect/" target="_blank" rel="noopener">Facebook</a>
+        </div>
       </div>
 
       <div class="hand" id="hand" role="group" aria-label="手札のカード"></div>
@@ -2192,7 +2236,8 @@
       watchBtn: { ja: "そっと見守る", en: "Watch Quietly" },
       secUnit: { ja: "秒", en: "sec" },
       hpBannerText: { ja: "ホームページ版ができました。アプリとして入れられるほか、これから新機能も増えていく予定です", en: "Now available as a website, with app install — and more features are on the way." },
-      hpBannerLink: { ja: "ホームページ版を開く", en: "Open the website version" }
+      hpBannerLink: { ja: "ホームページ版を開く", en: "Open the website version" },
+      share: { ja: "シェア", en: "Share" }
     };
     function T(key) { return I18N[key][lang]; }
     /* Pick one of two ready-made strings by language — for
@@ -2220,6 +2265,13 @@
       var ogd = document.querySelector('meta[property="og:description"]');
       if (ogd) ogd.setAttribute("content", PAGE_TEXT[lang].desc);
       $("bandLogo").src = LOGO_SRC[lang];
+      /* The X share link's text parameter carries the game's
+         title in the current language (イキモノ・コネクト /
+         Critter Connect — the same PAGE_TEXT title used for
+         the tab and og:title above), so rebuild its href on
+         every applyLang: first load and each language switch
+         alike. The shared URL stays the website version. */
+      $("shareX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(PAGE_TEXT[lang].title) + "&url=https://womnuts.github.io/connect/";
       var statics = document.querySelectorAll("[data-i18n]");
       for (var i = 0; i < statics.length; i++) {
         var key = statics[i].getAttribute("data-i18n");

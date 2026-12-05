@@ -283,6 +283,10 @@
       footer h3{color:#ffffff;font-size:16px;margin:0 0 8px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900}
       footer p{margin:0 0 10px}
       footer code{background:rgba(255,255,255,.14);padding:1px 7px;border-radius:5px;font-size:12.5px;color:#e6ddc4}
+      .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px}
+      .share-label{font-size:12.5px;font-weight:900;letter-spacing:.12em;color:var(--gold-bright)}
+      .share-btn{display:inline-flex;align-items:center;min-height:2rem;padding:3px 16px;border:1.5px solid rgba(246,239,220,.45);border-radius:999px;color:var(--hero-ink);text-decoration:none;font-size:13px;font-weight:700;line-height:1.5}
+      .share-btn:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
 
       /* ---------- Desktop (wide screens only) ---------- */
       @media (min-width:1024px){
@@ -1217,6 +1221,12 @@
         <p data-i18n="foot-p1">出典は各団体の公式サイト・IUCN・州政府・園公式を優先した。確認できなかった点（例：ジョゼフィーヌ本人がウォンバットを可愛がったかどうかは未確定）は、土台の資料本体にその旨を明記してある。</p>
         <p data-i18n="foot-p2">土台の資料：<code>world-wombats-and-fans.md</code>（世界のウォンバットとウォンバットファン）、<code>wombats-outside-australia.md</code>（オーストラリアを除く世界のウォンバット飼育）、<code>famous-wombats-overseas.md</code>（海外の有名なウォンバット個体）</p>
         <p style="margin:0" data-i18n="foot-credit">ウォンバット・ユニヴァース ― ポケットから世界へ</p>
+        <div class="share-row">
+          <span class="share-label" data-i18n="share-label">シェア</span>
+          <a class="share-btn" id="share-x" href="https://twitter.com/intent/tweet?text=%E3%82%A6%E3%82%A9%E3%83%B3%E3%83%90%E3%83%83%E3%83%88%E3%83%BB%E3%83%A6%E3%83%8B%E3%83%B4%E3%82%A1%E3%83%BC%E3%82%B9%20%E2%80%95%20%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%81%8B%E3%82%89%E4%B8%96%E7%95%8C%E3%81%B8&amp;url=https://womnuts.github.io/universe/" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" href="https://social-plugins.line.me/lineit/share?url=https://womnuts.github.io/universe/" target="_blank" rel="noopener">LINE</a>
+          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https://womnuts.github.io/universe/" target="_blank" rel="noopener">Facebook</a>
+        </div>
       </div>
     </footer>
 
@@ -1814,15 +1824,23 @@
 "foot-h": "About the Sources & Underlying Materials",
 "foot-p1": "Sources prioritised the official sites of each organisation, the IUCN, state governments and zoo officials. Points that could not be confirmed (for example, whether Joséphine herself doted on a wombat is undetermined) are stated as such in the underlying materials themselves.",
 "foot-p2": "Underlying materials: <code>world-wombats-and-fans.md</code> (The World's Wombats and Wombat Fans), <code>wombats-outside-australia.md</code> (Wombats Kept in the World outside Australia), <code>famous-wombats-overseas.md</code> (Famous Wombat Individuals Overseas)",
-"foot-credit": "Wombat Universe — From the Pocket to the World"
+"foot-credit": "Wombat Universe — From the Pocket to the World",
+"share-label": "Share"
 };
         var JA_HTML = {};
         function swapAttr(el, attr, key){
           if(!(key in JA_HTML)) JA_HTML[key] = el.getAttribute(attr);
           el.setAttribute(attr, LANG === "en" ? (EN_HTML[key] != null ? EN_HTML[key] : JA_HTML[key]) : JA_HTML[key]);
         }
+        function updateShare(){
+          var x = document.getElementById("share-x");
+          if(!x) return;
+          var t = LANG === "en" ? "Wombat Universe" : "ウォンバット・ユニヴァース ― ポケットから世界へ";
+          x.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=https://womnuts.github.io/universe/";
+        }
         function applyLang(){
           document.documentElement.lang = LANG === "en" ? "en" : "ja";
+          updateShare();
           document.title = LANG === "en" ? EN_TITLE : JA_TITLE;
           var jb = document.getElementById("lang-btn-ja"), eb = document.getElementById("lang-btn-en");
           if(jb) jb.setAttribute("aria-pressed", LANG === "ja" ? "true" : "false");
@@ -1837,6 +1855,7 @@
         function setLang(l){ if(LANG === l) return; LANG = l; applyLang(); }
         document.getElementById("lang-btn-ja").addEventListener("click", function(){ setLang("ja"); });
         document.getElementById("lang-btn-en").addEventListener("click", function(){ setLang("en"); });
+        updateShare();
       })();
     </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dfcf54ef75ff4685abf78c174f75b0d1"}'></script><!-- End Cloudflare Web Analytics -->
