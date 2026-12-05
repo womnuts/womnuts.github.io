@@ -1,4 +1,4 @@
-const CACHE = 'ikimono-connect-ie746eb14';
+const CACHE = 'ikimono-connect-i48af3ab5';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
