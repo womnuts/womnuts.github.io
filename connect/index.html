@@ -1621,6 +1621,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="イキモノ・コネクト">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+
+<style id="rk-style">
+#rkBox{margin:14px auto 4px;max-width:340px;background:#fffdf4;border:2px solid #8a7154;border-radius:14px;padding:12px 14px;color:#42301c;font-family:inherit;text-align:center}
+#rkBox .rk-title{font-weight:bold;font-size:15px;margin-bottom:6px}
+#rkBox .rk-note{font-size:11px;opacity:.75;margin-bottom:8px}
+#rkBox .rk-row{display:flex;gap:6px;justify-content:center}
+#rkBox input{flex:1;min-width:0;padding:7px 9px;border:1.5px solid #c8ab7c;border-radius:9px;font-size:14px;background:#fff;color:#42301c}
+#rkBox button{background:#5d8a3c;color:#fff;border:none;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:bold;cursor:pointer}
+#rkBox button:disabled{opacity:.55;cursor:default}
+#rkBox .rk-view{margin-top:7px;font-size:12px;color:#5d8a3c;text-decoration:underline;cursor:pointer;background:none;border:none;padding:0;font-weight:normal}
+#rkBox .rk-rank{margin-top:9px;font-size:14px;font-weight:bold}
+#rkBox ol{margin:8px 0 2px;padding:0;list-style:none;text-align:left;font-size:13px}
+#rkBox ol li{display:flex;justify-content:space-between;gap:8px;padding:2.5px 4px;border-radius:6px}
+#rkBox ol li.me{background:#f1e6c8;font-weight:bold}
+#rkBox ol li .rk-no{width:2em;flex:none;opacity:.7}
+#rkBox ol li .rk-nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rkBox .rk-err{margin-top:7px;font-size:12px;color:#b03a2e}
+</style>
 </head>
   <body>
     <!-- Desktop-only side panel (left margin): the personal
@@ -4930,5 +4948,121 @@
     newVisitor(true);
     </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dfcf54ef75ff4685abf78c174f75b0d1"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script id="rk-script">
+(function(){
+  var API = "https://wombat-counter.nut27.workers.dev";
+  var overlay = document.getElementById('endOverlay');
+  var finalNum = document.getElementById('finalNum');
+  if (!overlay || !finalNum) return;
+  var box = document.createElement('div');
+  box.id = 'rkBox';
+  box.style.display = 'none';
+  box.innerHTML =
+    '<div class="rk-title"></div>' +
+    '<div class="rk-note"></div>' +
+    '<div class="rk-row"><input id="rkName" maxlength="12"><button id="rkSend" type="button"></button></div>' +
+    '<button class="rk-view" id="rkView" type="button"></button>' +
+    '<div class="rk-rank" id="rkRank"></div>' +
+    '<ol id="rkList"></ol>' +
+    '<div class="rk-err" id="rkErr"></div>';
+  var anchor = document.getElementById('finalScore');
+  if (anchor && anchor.parentNode === overlay) overlay.insertBefore(box, anchor.nextSibling);
+  else overlay.appendChild(box);
+
+  var T = {
+    ja: { title: 'みんなのランキング', note: 'スコアを登録すると、みんなの順位表に載ります（ホームページ版だけの機能です）',
+          ph: '名前（12文字まで）', send: '登録する', sent: '登録済み', view: '登録せずにランキングを見る',
+          rank: function(r, t){ return r ? ('あなたは ' + r + ' 位 ／ 全 ' + t + ' 人') : ('圏外でした（上位500件まで掲載）'); },
+          err: 'うまく送れませんでした。電波のいいところでもう一度どうぞ' },
+    en: { title: 'Ranking', note: 'Submit your score to join the ranking (website version only).',
+          ph: 'Name (max 12)', send: 'Submit', sent: 'Submitted', view: 'View ranking without submitting',
+          rank: function(r, t){ return r ? ('You ranked #' + r + ' of ' + t) : ('Outside the top 500'); },
+          err: 'Could not submit. Please try again.' }
+  };
+  var lang = 'ja', registeredFor = null;
+
+  function detectLang(){
+    var label = document.getElementById('finalScore');
+    var t = label ? label.textContent : '';
+    lang = (t.indexOf('スコア') >= 0 || t.indexOf('てんすう') >= 0) ? 'ja' : (t ? 'en' : (navigator.language || 'ja').slice(0,2) === 'en' ? 'en' : 'ja');
+  }
+  function renderTexts(){
+    var d = T[lang];
+    box.querySelector('.rk-title').textContent = d.title;
+    box.querySelector('.rk-note').textContent = d.note;
+    var inp = document.getElementById('rkName');
+    inp.placeholder = d.ph;
+    if (!inp.value) inp.value = localStorage.getItem('connect-rank-name') || '';
+    var btn = document.getElementById('rkSend');
+    btn.textContent = (registeredFor === currentScore()) ? d.sent : d.send;
+    btn.disabled = (registeredFor === currentScore());
+    document.getElementById('rkView').textContent = d.view;
+  }
+  function currentScore(){
+    var n = parseInt((finalNum.textContent || '').replace(/[^0-9]/g, ''), 10);
+    return isNaN(n) ? null : n;
+  }
+  function showList(top, myId){
+    var ol = document.getElementById('rkList');
+    ol.innerHTML = '';
+    top.slice(0, 10).forEach(function(e, i){
+      var li = document.createElement('li');
+      if (myId && e.name === myId.name && e.score === myId.score) li.className = 'me';
+      li.innerHTML = '<span class="rk-no">' + (i + 1) + '.</span><span class="rk-nm"></span><span>' + e.score + '</span>';
+      li.querySelector('.rk-nm').textContent = e.name;
+      ol.appendChild(li);
+    });
+  }
+  function loadList(my){
+    fetch(API + '/ranking').then(function(r){ return r.json(); }).then(function(d){
+      showList(d.top || [], my || null);
+    }).catch(function(){});
+  }
+  document.getElementById('rkSend').addEventListener('click', function(){
+    var score = currentScore();
+    if (score === null || score < 1) return;
+    var d = T[lang];
+    var name = (document.getElementById('rkName').value || '').trim() || (lang === 'ja' ? '名無しさん' : 'No name');
+    localStorage.setItem('connect-rank-name', name);
+    var btn = document.getElementById('rkSend');
+    btn.disabled = true;
+    document.getElementById('rkErr').textContent = '';
+    fetch(API + '/score', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, score: score }) })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (!res.ok) throw new Error('ng');
+        registeredFor = score;
+        btn.textContent = d.sent;
+        document.getElementById('rkRank').textContent = d.rank(res.rank, res.total);
+        loadList({ name: name, score: score });
+      })
+      .catch(function(){
+        btn.disabled = false;
+        document.getElementById('rkErr').textContent = d.err;
+      });
+  });
+  document.getElementById('rkView').addEventListener('click', function(){ loadList(null); });
+
+  var shown = false;
+  setInterval(function(){
+    var visible = !overlay.classList.contains('hidden') && getComputedStyle(overlay).display !== 'none';
+    if (visible && !shown) {
+      shown = true;
+      detectLang();
+      box.style.display = 'block';
+      document.getElementById('rkRank').textContent = '';
+      document.getElementById('rkList').innerHTML = '';
+      document.getElementById('rkErr').textContent = '';
+      renderTexts();
+    } else if (!visible && shown) {
+      shown = false;
+      box.style.display = 'none';
+    }
+  }, 400);
+})();
+</script>
+
 </body>
 </html>
