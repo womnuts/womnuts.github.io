@@ -956,6 +956,45 @@
         .tl-scroll { max-height: 68vh; }
       }
 
+      /* ---------- desktop optimization (min-width: 1024px のみ) ---------- */
+      /* スマホ表示（1024px未満）は一切変更しない。広い画面では主カラムを
+         1080px まで活かし、ポスターを幅いっぱいに、名前グリッドを多列にする。
+         見出し（明朝）・余白・パレットは既存デザインのまま保つ。 */
+      @media (min-width: 1024px) {
+        .wrap { max-width: 1080px; padding: 0 24px 48px; }
+        .toc-bar { margin: 0 -24px; padding: 6px 24px; }
+
+        section { margin-top: 28px; }
+        h2 { font-size: 1.25rem; }
+
+        /* 年表ポスター：カラム幅いっぱい（1080px）に表示。拡大表示（ライトボックス）は既存のまま */
+        /* 外側のセクション／figure 側にも幅指定を揃え、figure・サムネイル・img の
+           すべてがカラム内容幅（1080px）に達するようにする */
+        #sec-poster { width: 100%; max-width: 1080px; }
+        .poster-fig {
+          display: block; width: 100%; max-width: 1080px; margin: 0 auto; text-align: center;
+        }
+        .poster-thumb {
+          display: block; width: 100%; max-width: 1080px; margin: 0 auto;
+        }
+        .poster-thumb img { display: block; width: 100%; max-width: 1080px; height: auto; }
+
+        /* 個体識別：園タブを多列に */
+        .zoo-tabs { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
+        /* 個体識別：名前グリッドを多列に（目安6列、幅に応じて auto-fill で調整） */
+        .chips {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 6px;
+        }
+        .chip { width: 100%; justify-content: flex-start; }
+
+        /* 広がったカラムでも詳細・統計の読みやすさを保つ */
+        .detail { padding: 24px 28px; }
+        .stats-grid { gap: 12px; }
+      }
+
         .visitor-counter { text-align: center; font-size: 0.8rem; color: var(--ink-faint); margin: 20px 0 6px; }
     .dyn-section { max-width: 640px; margin: 28px auto 0; padding: 18px 20px; border: 1px solid var(--line, #ddd); border-radius: 12px; }
     .dyn-section h3 { margin: 0 0 10px; font-size: 1rem; text-align: center; }
