@@ -96,6 +96,34 @@
         justify-content: flex-start;
       }
 
+      /* ---------- homepage banner ----------
+         A thin bar above the title-logo band, pointing
+         visitors who arrived via the Muse shared link to
+         the website version (which can be installed as an
+         app). It starts hidden (inline display:none in the
+         markup) and the script at the end of the body only
+         reveals it when location.hostname is not
+         womnuts.github.io, so it never appears on the
+         website itself. No network calls are involved —
+         just the hostname check and a plain link. */
+      .hp-banner {
+        display: flex; align-items: center; justify-content: center;
+        gap: 4px 10px; flex-wrap: wrap;
+        flex: none;
+        margin: 0 0 6px;
+        padding: 7px 12px;
+        background: var(--leaf-soft);
+        color: var(--ink);
+        border-radius: 10px;
+        font-size: .82rem; font-weight: 700; line-height: 1.45;
+        text-align: center;
+      }
+      .hp-banner a {
+        color: var(--accent); font-weight: 900; white-space: nowrap;
+        text-underline-offset: 3px;
+      }
+      .hp-banner a:focus-visible { outline: 3px solid var(--card-sel); outline-offset: 2px; border-radius: 4px; }
+
       /* ---------- runner band ---------- */
       /* A plain, unadorned strip across the top: its
          background is the page background itself
@@ -1603,6 +1631,10 @@
       <div class="side-best-num" id="sideBestNum">—</div>
     </aside>
     <div class="wrap">
+      <div class="hp-banner" id="hpBanner" style="display:none" role="note">
+        <span data-i18n="hpBannerText">ホームページ版ができました。アプリとして入れられるほか、これから新機能も増えていく予定です</span>
+        <a href="https://womnuts.github.io/connect/" data-i18n="hpBannerLink">ホームページ版を開く</a>
+      </div>
       <div class="runner-band" id="runnerBand" aria-hidden="true">
         <img class="band-logo" id="bandLogo" src="assets/title-logo.png" alt="">
         <div class="runner"><img src="assets/chars/runner.webp" alt=""></div>
@@ -2140,7 +2172,9 @@
       sideHowtoText: { ja: "いきものたちが、ふきだしで「これがほしい！」を教えてくれる60秒のパズル。手札から合うカードをタップして渡して、ハートをたくさん集めよう。", en: "A 60-second puzzle: critters show what they want in a speech bubble. Tap the matching card in your hand to hand it over and collect lots of hearts!" },
       sideHowtoBtn: { ja: "あそびかたを開く", en: "Open How to Play" },
       watchBtn: { ja: "そっと見守る", en: "Watch Quietly" },
-      secUnit: { ja: "秒", en: "sec" }
+      secUnit: { ja: "秒", en: "sec" },
+      hpBannerText: { ja: "ホームページ版ができました。アプリとして入れられるほか、これから新機能も増えていく予定です", en: "Now available as a website, with app install — and more features are on the way." },
+      hpBannerLink: { ja: "ホームページ版を開く", en: "Open the website version" }
     };
     function T(key) { return I18N[key][lang]; }
     /* Pick one of two ready-made strings by language — for
@@ -4878,6 +4912,17 @@
        default chosen where lang is declared) over every
        label before the first visitor arrives. */
     applyLang();
+    /* Homepage banner: reveal it only when this page is
+       NOT being served from the website host — on
+       womnuts.github.io itself it stays display:none
+       forever. Plain hostname check and a plain link;
+       no fetch or other network calls. */
+    try {
+      if (location.hostname !== "womnuts.github.io") {
+        var hpBannerEl = $("hpBanner");
+        if (hpBannerEl) hpBannerEl.style.display = "flex";
+      }
+    } catch (e) { /* no location: keep the banner hidden */ }
     renderScore();
     renderTimer();
     renderStartBest();

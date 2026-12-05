@@ -51,6 +51,12 @@
       a{color:var(--ochre)}
       .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
+      /* ---------- Homepage notice banner (Muse link only) ---------- */
+      .hp-banner{background:var(--ochre-soft);border-bottom:2px solid var(--gold);font-size:13.5px;line-height:1.6}
+      .hp-banner-inner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding-top:7px;padding-bottom:7px}
+      .hp-banner a{font-weight:900;color:var(--ochre);text-decoration:none;border-bottom:1.5px solid var(--ochre);padding-bottom:1px;white-space:nowrap}
+      .hp-banner a::after{content:"↗";font-size:11px;margin-left:3px}
+
       /* ---------- Hero ---------- */
       .hero{background-color:var(--forest-deep);background-image:linear-gradient(rgba(227,184,98,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(227,184,98,.06) 1px,transparent 1px);background-size:44px 44px,44px 44px;background-position:0 0,0 0;background-repeat:repeat,repeat;color:var(--hero-ink);padding:0 0 56px;border-bottom:6px double var(--gold)}
       .hero-body{padding-top:52px}
@@ -309,6 +315,20 @@
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </head>
   <body>
+    <div class="hp-banner" id="hp-banner" style="display:none">
+      <div class="wrap hp-banner-inner">
+        <span data-i18n="hp-banner-text">ホームページ版ができました。アプリとして入れられるほか、これから新機能も増えていく予定です</span>
+        <a href="https://womnuts.github.io/universe/" data-i18n="hp-banner-link">ホームページ版を開く</a>
+      </div>
+    </div>
+    <script>
+      (function(){
+        if(location.hostname !== "womnuts.github.io"){
+          var b = document.getElementById("hp-banner");
+          if(b) b.style.display = "block";
+        }
+      })();
+    </script>
     <header class="hero">
       <div class="wrap hero-body">
         <div class="lang-toggle" role="group" aria-label="言語 / Language">
@@ -1314,6 +1334,8 @@
         var JA_TITLE = document.title;
         var EN_TITLE = "Wombat Universe \u2014 From the Pocket to the World";
         var EN_HTML = {
+"hp-banner-text": "Now available as a website, with app install — and more features are on the way.",
+"hp-banner-link": "Open the website version",
 "h1": "Wombat Universe",
 "fan-note": "This is an unofficial fan site run by an individual who loves wombats. It has not been endorsed by any zoo or related organization.",
 "tagline": "From the Pocket to the World",
