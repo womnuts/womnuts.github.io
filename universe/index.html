@@ -283,10 +283,23 @@
       footer h3{color:#ffffff;font-size:16px;margin:0 0 8px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900}
       footer p{margin:0 0 10px}
       footer code{background:rgba(255,255,255,.14);padding:1px 7px;border-radius:5px;font-size:12.5px;color:#e6ddc4}
-      .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px}
-      .share-label{font-size:12.5px;font-weight:900;letter-spacing:.12em;color:var(--gold-bright)}
-      .share-btn{display:inline-flex;align-items:center;min-height:2rem;padding:3px 16px;border:1.5px solid rgba(246,239,220,.45);border-radius:999px;color:var(--hero-ink);text-decoration:none;font-size:13px;font-weight:700;line-height:1.5}
-      .share-btn:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+      .share-row{margin:12px 0 18px}
+      .share-tiles{display:flex;flex-wrap:wrap;gap:11px}
+      .share-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:none;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff;text-decoration:none;line-height:1}
+      .share-btn:hover{filter:brightness(1.12)}
+      .share-btn-x{background:#000}
+      .share-btn-line{background:#06C755}
+      .share-btn-fb{background:#1877F2}
+      .share-btn-wa{background:#25D366}
+      .share-btn-copy{background:var(--gold)}
+      .share-ico{flex:none;display:block;width:24px;height:24px}
+      .share-ico-line{width:22px;height:22px}
+      .share-ico-link,.share-ico-check{width:26px;height:26px}
+      .share-ico-x,.share-ico-line,.share-ico-fb,.share-ico-wa{fill:#fff}
+      .share-ico-check{display:none}
+      .share-btn.copied .share-ico-link{display:none}
+      .share-btn.copied .share-ico-check{display:block}
+      button.share-btn{font-family:inherit;cursor:pointer}
 
       /* ---------- Desktop (wide screens only) ---------- */
       @media (min-width:1024px){
@@ -342,6 +355,15 @@
         <p class="series">WOMBAT UNIVERSE</p>
         <h1 data-i18n="h1">ウォンバット・ユニヴァース</h1>
         <p class="fan-note" data-i18n="fan-note">このページは、ウォンバットを愛する個人が運営する非公式のファンサイトです。関係団体の承認は得ておりません。</p>
+        <div class="share-row">
+          <div class="share-tiles">
+            <a class="share-btn share-btn-x" id="share-x" href="https://twitter.com/intent/tweet?text=%E3%82%A6%E3%82%A9%E3%83%B3%E3%83%90%E3%83%83%E3%83%88%E3%83%BB%E3%83%A6%E3%83%8B%E3%83%B4%E3%82%A1%E3%83%BC%E3%82%B9%20%E2%80%95%20%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%81%8B%E3%82%89%E4%B8%96%E7%95%8C%E3%81%B8&amp;url=https://womnuts.github.io/universe/" target="_blank" rel="noopener" aria-label="Xでシェア" title="Xでシェア" data-i18n-aria="share-x" data-i18n-title="share-x"><svg class="share-ico share-ico-x" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+            <a class="share-btn share-btn-line" href="https://social-plugins.line.me/lineit/share?url=https://womnuts.github.io/universe/" target="_blank" rel="noopener" aria-label="LINEで送る" title="LINEで送る" data-i18n-aria="share-line" data-i18n-title="share-line"><svg class="share-ico share-ico-line" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a>
+            <a class="share-btn share-btn-fb" href="https://www.facebook.com/sharer/sharer.php?u=https://womnuts.github.io/universe/" target="_blank" rel="noopener" aria-label="Facebookでシェア" title="Facebookでシェア" data-i18n-aria="share-fb" data-i18n-title="share-fb"><svg class="share-ico share-ico-fb" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+            <a class="share-btn share-btn-wa" id="share-wa" href="https://wa.me/?text=%E3%82%A6%E3%82%A9%E3%83%B3%E3%83%90%E3%83%83%E3%83%88%E3%83%BB%E3%83%A6%E3%83%8B%E3%83%B4%E3%82%A1%E3%83%BC%E3%82%B9%20%E2%80%95%20%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%81%8B%E3%82%89%E4%B8%96%E7%95%8C%E3%81%B8%20https%3A%2F%2Fwomnuts.github.io%2Funiverse%2F" target="_blank" rel="noopener" aria-label="WhatsAppで送る" title="WhatsAppで送る" data-i18n-aria="share-wa" data-i18n-title="share-wa"><svg class="share-ico share-ico-wa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+            <button type="button" class="share-btn share-btn-copy" id="share-copy" aria-label="リンクをコピー" title="リンクをコピー" data-i18n-aria="share-copy" data-i18n-title="share-copy"><svg class="share-ico share-ico-link" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><svg class="share-ico share-ico-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
+          </div>
+        </div>
         <p class="tagline" data-i18n="tagline">ポケットから世界へ</p>
         <p class="lead" data-i18n="lead">本国オーストラリアの3種の今、世界へ渡ったウォンバットたち、彼らを守る人たち、そして200年続くファンの文化をまとめた総合ポータル。</p>
       </div>
@@ -1221,12 +1243,6 @@
         <p data-i18n="foot-p1">出典は各団体の公式サイト・IUCN・州政府・園公式を優先した。確認できなかった点（例：ジョゼフィーヌ本人がウォンバットを可愛がったかどうかは未確定）は、土台の資料本体にその旨を明記してある。</p>
         <p data-i18n="foot-p2">土台の資料：<code>world-wombats-and-fans.md</code>（世界のウォンバットとウォンバットファン）、<code>wombats-outside-australia.md</code>（オーストラリアを除く世界のウォンバット飼育）、<code>famous-wombats-overseas.md</code>（海外の有名なウォンバット個体）</p>
         <p style="margin:0" data-i18n="foot-credit">ウォンバット・ユニヴァース ― ポケットから世界へ</p>
-        <div class="share-row">
-          <span class="share-label" data-i18n="share-label">シェア</span>
-          <a class="share-btn" id="share-x" href="https://twitter.com/intent/tweet?text=%E3%82%A6%E3%82%A9%E3%83%B3%E3%83%90%E3%83%83%E3%83%88%E3%83%BB%E3%83%A6%E3%83%8B%E3%83%B4%E3%82%A1%E3%83%BC%E3%82%B9%20%E2%80%95%20%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%81%8B%E3%82%89%E4%B8%96%E7%95%8C%E3%81%B8&amp;url=https://womnuts.github.io/universe/" target="_blank" rel="noopener">X</a>
-          <a class="share-btn" href="https://social-plugins.line.me/lineit/share?url=https://womnuts.github.io/universe/" target="_blank" rel="noopener">LINE</a>
-          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https://womnuts.github.io/universe/" target="_blank" rel="noopener">Facebook</a>
-        </div>
       </div>
     </footer>
 
@@ -1825,7 +1841,12 @@
 "foot-p1": "Sources prioritised the official sites of each organisation, the IUCN, state governments and zoo officials. Points that could not be confirmed (for example, whether Joséphine herself doted on a wombat is undetermined) are stated as such in the underlying materials themselves.",
 "foot-p2": "Underlying materials: <code>world-wombats-and-fans.md</code> (The World's Wombats and Wombat Fans), <code>wombats-outside-australia.md</code> (Wombats Kept in the World outside Australia), <code>famous-wombats-overseas.md</code> (Famous Wombat Individuals Overseas)",
 "foot-credit": "Wombat Universe — From the Pocket to the World",
-"share-label": "Share"
+"share-x": "Share on X",
+"share-line": "Share on LINE",
+"share-fb": "Share on Facebook",
+"share-wa": "Share on WhatsApp",
+"share-copy": "Copy link",
+"share-copied": "Copied!"
 };
         var JA_HTML = {};
         function swapAttr(el, attr, key){
@@ -1833,10 +1854,11 @@
           el.setAttribute(attr, LANG === "en" ? (EN_HTML[key] != null ? EN_HTML[key] : JA_HTML[key]) : JA_HTML[key]);
         }
         function updateShare(){
-          var x = document.getElementById("share-x");
-          if(!x) return;
           var t = LANG === "en" ? "Wombat Universe" : "ウォンバット・ユニヴァース ― ポケットから世界へ";
-          x.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=https://womnuts.github.io/universe/";
+          var x = document.getElementById("share-x");
+          if(x) x.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=https://womnuts.github.io/universe/";
+          var wa = document.getElementById("share-wa");
+          if(wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(t + " " + "https://womnuts.github.io/universe/");
         }
         function applyLang(){
           document.documentElement.lang = LANG === "en" ? "en" : "ja";
@@ -1851,11 +1873,42 @@
             el.innerHTML = LANG === "en" ? (EN_HTML[k] != null ? EN_HTML[k] : JA_HTML[k]) : JA_HTML[k];
           });
           document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ swapAttr(el, "aria-label", el.getAttribute("data-i18n-aria")); });
+          document.querySelectorAll("[data-i18n-title]").forEach(function(el){ swapAttr(el, "title", el.getAttribute("data-i18n-title")); });
         }
         function setLang(l){ if(LANG === l) return; LANG = l; applyLang(); }
         document.getElementById("lang-btn-ja").addEventListener("click", function(){ setLang("ja"); });
         document.getElementById("lang-btn-en").addEventListener("click", function(){ setLang("en"); });
         updateShare();
+        var copyBtn = document.getElementById("share-copy");
+        if(copyBtn){
+          var copyTimer = null;
+          function showCopied(){
+            copyBtn.classList.add("copied");
+            if(copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function(){ copyBtn.classList.remove("copied"); }, 2000);
+          }
+          function fallbackCopy(text){
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+            document.body.removeChild(ta);
+            if(ok) showCopied();
+          }
+          copyBtn.addEventListener("click", function(){
+            var url = "https://womnuts.github.io/universe/";
+            if(navigator.clipboard && navigator.clipboard.writeText){
+              navigator.clipboard.writeText(url).then(showCopied, function(){ fallbackCopy(url); });
+            } else {
+              fallbackCopy(url);
+            }
+          });
+        }
       })();
     </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dfcf54ef75ff4685abf78c174f75b0d1"}'></script><!-- End Cloudflare Web Analytics -->
