@@ -278,6 +278,14 @@
       footer p{margin:0 0 10px}
       footer code{background:rgba(255,255,255,.14);padding:1px 7px;border-radius:5px;font-size:12.5px;color:#e6ddc4}
 
+      /* ---------- Desktop (wide screens only) ---------- */
+      @media (min-width:1024px){
+        .wrap{max-width:1080px}
+        .ch-tabs .tabs-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+        .ch-tab{flex:none}
+        .eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      }
+
       @media (max-width:760px){
         .sign-row,.plush-story{grid-template-columns:1fr}
         .plush-price{text-align:left}

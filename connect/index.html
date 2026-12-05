@@ -1508,6 +1508,60 @@
       #startOverlay .lang-toggle { position: absolute; top: 14px; right: 14px; }
       .end-panel .lang-toggle { align-self: flex-end; }
 
+      /* ---------- desktop side panels (min-width: 1024px only) ----------
+         On wide screens the play column keeps exactly its
+         usual size and sits in the centre; the space around
+         it is filled with a deep green close to the title
+         logo's background (#002c18), and the two margins
+         carry side panels: the personal best on the left
+         (kept in step with the start screen's chip by
+         renderStartBest) and a short How to Play summary
+         with a button that opens the usual help panel on
+         the right. Below 1024px the panels are never shown
+         and nothing about the layout changes: every rule
+         for them lives inside the media query below, and
+         the base rule only hides the asides. */
+      .side-panel { display: none; }
+      @media (min-width: 1024px) {
+        body {
+          background: #002c18;
+          display: flex; align-items: stretch; justify-content: center;
+          gap: 20px; padding: 0 20px;
+        }
+        .wrap {
+          margin: 0; flex: none; width: 720px;
+          background: var(--bg);
+          box-shadow: 0 0 48px rgba(0, 0, 0, .45);
+        }
+        .side-panel {
+          display: block;
+          flex: 1 1 0; min-width: 0; max-width: 250px;
+          align-self: center;
+          background: var(--panel); color: var(--ink);
+          border-radius: 18px; box-shadow: var(--shadow);
+          padding: 20px 18px;
+        }
+        .side-best-label {
+          display: flex; align-items: center; gap: 8px;
+          font-weight: 900; color: var(--ink-soft); font-size: 1rem;
+        }
+        .side-best-label .side-heart { color: var(--heart); font-size: 1.15rem; line-height: 1; }
+        .side-best-num {
+          font-size: 2.6rem; font-weight: 900; line-height: 1.15;
+          font-variant-numeric: tabular-nums; margin-top: 6px;
+        }
+        .side-howto-title { margin: 0 0 8px; font-size: 1.15rem; font-weight: 900; }
+        .side-howto-text { margin: 0 0 14px; font-size: .92rem; line-height: 1.7; }
+        .side-howto-btn {
+          display: block; width: 100%;
+          background: var(--accent); color: var(--accent-ink); border: 0;
+          border-radius: 999px; padding: 11px 18px; min-height: 44px;
+          font-size: .95rem; font-weight: 900; box-shadow: var(--shadow);
+        }
+        .side-howto-btn:active { transform: scale(.97); }
+        .side-howto-btn:focus-visible { outline: 3px solid var(--card-sel); outline-offset: 2px; }
+      }
+
       @media (max-width: 420px) {
         .wrap { padding: 6px 10px 10px; }
         .hand { gap: 6px; }
@@ -1532,7 +1586,7 @@
       }
     </style>
   <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2e1a0b">
+<meta name="theme-color" content="#002c18">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1541,6 +1595,13 @@
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </head>
   <body>
+    <!-- Desktop-only side panel (left margin): the personal
+         best, mirroring the start screen's chip. Shown only
+         at min-width: 1024px — see .side-panel in the CSS. -->
+    <aside class="side-panel side-best" id="sideBestPanel">
+      <div class="side-best-label"><span class="side-heart" aria-hidden="true">♥</span><span data-i18n="sideBest">ベストスコア</span></div>
+      <div class="side-best-num" id="sideBestNum">—</div>
+    </aside>
     <div class="wrap">
       <div class="runner-band" id="runnerBand" aria-hidden="true">
         <img class="band-logo" id="bandLogo" src="assets/title-logo.png" alt="">
@@ -1885,6 +1946,17 @@
       </div>
     </div>
 
+    <!-- Desktop-only side panel (right margin): a short
+         How to Play summary plus a button that opens the
+         usual help panel (the same openHelp the start
+         screen's あそびかた button uses). Shown only at
+         min-width: 1024px — see .side-panel in the CSS. -->
+    <aside class="side-panel side-howto" id="sideHowtoPanel">
+      <h2 class="side-howto-title" data-i18n="howto">あそびかた</h2>
+      <p class="side-howto-text" data-i18n="sideHowtoText">いきものたちが、ふきだしで「これがほしい！」を教えてくれる60秒のパズル。手札から合うカードをタップして渡して、ハートをたくさん集めよう。</p>
+      <button class="side-howto-btn" id="sideHelpBtn" type="button" data-i18n="sideHowtoBtn">あそびかたを開く</button>
+    </aside>
+
     <script>
     "use strict";
     /* ================= cards ================= */
@@ -2064,6 +2136,9 @@
       again: { ja: "もういちど", en: "Play Again" },
       best: { ja: "ベスト", en: "Best" },
       bestNew: { ja: "ベスト更新！", en: "New Best!" },
+      sideBest: { ja: "ベストスコア", en: "Best Score" },
+      sideHowtoText: { ja: "いきものたちが、ふきだしで「これがほしい！」を教えてくれる60秒のパズル。手札から合うカードをタップして渡して、ハートをたくさん集めよう。", en: "A 60-second puzzle: critters show what they want in a speech bubble. Tap the matching card in your hand to hand it over and collect lots of hearts!" },
+      sideHowtoBtn: { ja: "あそびかたを開く", en: "Open How to Play" },
       watchBtn: { ja: "そっと見守る", en: "Watch Quietly" },
       secUnit: { ja: "秒", en: "sec" }
     };
@@ -2305,6 +2380,13 @@
       try { window.localStorage.setItem(BEST_KEY, String(bestScore)); } catch (e) { /* optional */ }
     }
     function renderStartBest() {
+      /* The desktop side panel's best number rides along
+         with the start chip, so the two always agree (the
+         panel itself is only visible at min-width: 1024px).
+         Before any finished round it shows a dash, where
+         the start chip simply stays hidden. */
+      var sideNum = $("sideBestNum");
+      if (sideNum) sideNum.textContent = bestScore === null ? "—" : String(bestScore);
       var el = $("startBest");
       if (bestScore === null) { el.hidden = true; return; }
       el.hidden = false;
@@ -4719,6 +4801,9 @@
       $("helpOverlay").classList.add("hidden");
     }
     $("helpBtn").addEventListener("click", openHelp);
+    /* The desktop side panel's button opens the same help
+       panel through the same function. */
+    $("sideHelpBtn").addEventListener("click", openHelp);
     $("helpCloseBtn").addEventListener("click", closeHelp);
     $("helpCloseBtn2").addEventListener("click", closeHelp);
     $("helpCloseBtnEn").addEventListener("click", closeHelp);
