@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ウォンバット育成ゲーム（試作）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4ecdc;
+        --panel:#fffaf0;
+        --panel2:#efe3cb;
+        --ink:#3d3226;
+        --ink-soft:#7a6a54;
+        --line:#d9c9a8;
+        --accent:#5d7d43;
+        --accent-ink:#ffffff;
+        --warn:#b06a3b;
+        --bar-bg:#e7dcc4;
+        --shadow:0 4px 14px rgba(84,62,32,.16);
+        --radius:16px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#211b13;
+          --panel:#2e2619;
+          --panel2:#3a2f1e;
+          --ink:#f0e6d2;
+          --ink-soft:#bfae8f;
+          --line:#57482f;
+          --accent:#7fa35c;
+          --bar-bg:#453823;
+          --shadow:0 4px 14px rgba(0,0,0,.45);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+        background:var(--bg);
+        color:var(--ink);
+        -webkit-tap-highlight-color:transparent;
+      }
+      button, input, [role="button"]{ min-height:2.75rem; font-family:inherit; }
+      .wrap{ max-width:560px; margin:0 auto; padding:12px 12px 40px; }
+
+      /* ---------- start screen ---------- */
+      #startScreen{ padding-top:6vh; }
+      .start-card{
+        background:var(--panel); border:2px solid var(--line); border-radius:24px;
+        padding:24px 20px 28px; box-shadow:var(--shadow); text-align:center;
+      }
+      .start-card h1{ font-size:1.45rem; margin:.2em 0 .3em; font-weight:800; }
+      .start-card p.lead{ color:var(--ink-soft); font-size:.92rem; line-height:1.7; margin:.4em 0 1em; }
+      .start-sprite{ display:flex; justify-content:center; margin:6px 0 2px; }
+      .start-sprite canvas{ width:150px; image-rendering:pixelated; }
+      .field-label{ font-weight:700; font-size:.9rem; margin:18px 0 8px; text-align:left; }
+      #nameInput{
+        width:100%; font-size:1.1rem; padding:10px 14px; border-radius:12px;
+        border:2px solid var(--line); background:var(--bg); color:var(--ink);
+      }
+      .coat-row{ display:flex; gap:10px; }
+      .coat-btn{
+        flex:1; border:2px solid var(--line); background:var(--bg); border-radius:14px;
+        padding:10px 6px 8px; cursor:pointer; color:var(--ink);
+        display:flex; flex-direction:column; align-items:center; gap:4px; font-weight:700; font-size:.9rem;
+      }
+      .coat-btn canvas{ width:64px; image-rendering:pixelated; }
+      .coat-btn.selected{ border-color:var(--accent); background:var(--panel2); box-shadow:0 0 0 2px var(--accent) inset; }
+      .big-btn{
+        width:100%; margin-top:22px; border:none; border-radius:999px; cursor:pointer;
+        background:var(--accent); color:var(--accent-ink); font-size:1.1rem; font-weight:800; padding:12px;
+        box-shadow:var(--shadow);
+      }
+      .big-btn:active{ transform:scale(.98); }
+
+      /* ---------- game layout ---------- */
+      #gameScreen{ display:none; }
+      .topbar{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:2px 2px 8px; }
+      .topbar .who{ font-weight:800; font-size:1.12rem; }
+      .topbar .who small{ font-weight:500; color:var(--ink-soft); font-size:.78rem; margin-left:6px; }
+      .topbar .day{ color:var(--ink-soft); font-size:.82rem; font-weight:700; white-space:nowrap; }
+
+      /* scene */
+      .scene{
+        position:relative; border-radius:22px; overflow:hidden; border:2px solid var(--line);
+        box-shadow:var(--shadow); aspect-ratio: 4 / 3.1; background:#a8c6e0;
+        transition:background 1s;
+      }
+      @media (max-width:480px){ .scene{ aspect-ratio: 4 / 3.6; } }
+      .scene .sky, .scene .wall{ position:absolute; inset:0; transition:background 1s; }
+      .scene .floor{
+        position:absolute; left:0; right:0; bottom:0; height:47%;
+        transition:background 1s;
+      }
+      .scene .hill{ position:absolute; border-radius:50%; transition:background 1s; }
+      .scene .hill.h1{ width:70%; height:38%; left:-18%; bottom:34%; }
+      .scene .hill.h2{ width:64%; height:32%; right:-14%; bottom:36%; }
+      .scene .sun{
+        position:absolute; width:44px; height:44px; border-radius:50%;
+        top:8%; right:9%; transition:all 1s;
+      }
+      .scene .cloud{ position:absolute; background:rgba(255,255,255,.85); border-radius:999px; transition:opacity 1s; }
+      .scene .cloud.c1{ width:74px; height:20px; top:12%; left:8%; }
+      .scene .cloud.c2{ width:52px; height:15px; top:20%; left:22%; }
+      .scene .hole{
+        position:absolute; width:34%; height:30%; left:4%; bottom:38%;
+        border-radius:50% 50% 46% 46%; display:none;
+      }
+      /* time-of-day palettes: outdoor */
+      .scene.out.t-morning .sky{ background:linear-gradient(#bcd7ea 0%, #dcead9 70%, #e9eec9 100%); }
+      .scene.out.t-morning .floor{ background:linear-gradient(#8fae62, #75934e); }
+      .scene.out.t-morning .hill{ background:#9cbb72; }
+      .scene.out.t-morning .sun{ background:#ffd98a; box-shadow:0 0 26px #ffdf9e; }
+      .scene.out.t-day .sky{ background:linear-gradient(#8fc3e8 0%, #c4e2f2 65%, #e6f2e2 100%); }
+      .scene.out.t-day .floor{ background:linear-gradient(#93b464, #7ba354); }
+      .scene.out.t-day .hill{ background:#a5c478; }
+      .scene.out.t-day .sun{ background:#ffe9a3; box-shadow:0 0 30px #ffedb5; top:6%; }
+      .scene.out.t-evening .sky{ background:linear-gradient(#e8a06a 0%, #f2c184 55%, #f7dfae 100%); }
+      .scene.out.t-evening .floor{ background:linear-gradient(#7d9153, #66793f); }
+      .scene.out.t-evening .hill{ background:#8ba161; }
+      .scene.out.t-evening .sun{ background:#ff9d5c; box-shadow:0 0 26px #ffb37e; top:26%; }
+      .scene.out.t-evening .cloud{ opacity:.45; }
+      .scene.out.t-night .sky{ background:linear-gradient(#1d2a4a 0%, #33436b 70%, #46587e 100%); }
+      .scene.out.t-night .floor{ background:linear-gradient(#42563a, #35482f); }
+      .scene.out.t-night .hill{ background:#4a6040; }
+      .scene.out.t-night .sun{ background:#e9edf5; box-shadow:0 0 18px #cfd9ec; width:34px; height:34px; }
+      .scene.out.t-night .cloud{ opacity:.12; }
+      /* room (burrow) */
+      .scene.room .sky{ display:none; }
+      .scene.room .hill,.scene.room .cloud{ display:none; }
+      .scene.room .hole{ display:block; }
+      .scene.room.t-morning .wall{ background:radial-gradient(ellipse 60% 55% at 20% 30%, #a3805c 0%, #8a6a48 55%, #75572f 100%); }
+      .scene.room.t-morning .floor{ background:linear-gradient(#96754e, #7d5f3a); }
+      .scene.room.t-morning .hole{ background:radial-gradient(ellipse at 50% 40%, #ffe9b0 0%, #d9b878 45%, rgba(217,184,120,0) 78%); }
+      .scene.room.t-morning .sun{ background:#ffedb5; box-shadow:0 0 22px #ffedb5; opacity:.85; }
+      .scene.room.t-day .wall{ background:radial-gradient(ellipse 60% 55% at 20% 30%, #b08c60 0%, #94714a 55%, #7d5c33 100%); }
+      .scene.room.t-day .floor{ background:linear-gradient(#a37c50, #86663d); }
+      .scene.room.t-day .hole{ background:radial-gradient(ellipse at 50% 40%, #fff3c4 0%, #e6c886 45%, rgba(230,200,134,0) 78%); }
+      .scene.room.t-day .sun{ background:#fff0b8; box-shadow:0 0 24px #fff0b8; }
+      .scene.room.t-evening .wall{ background:radial-gradient(ellipse 60% 55% at 20% 30%, #96754e 0%, #7d5c38 55%, #654626 100%); }
+      .scene.room.t-evening .floor{ background:linear-gradient(#86663d, #6d4f2c); }
+      .scene.room.t-evening .hole{ background:radial-gradient(ellipse at 50% 40%, #ffc98a 0%, #c99a58 45%, rgba(201,154,88,0) 78%); }
+      .scene.room.t-evening .sun{ background:#ffb877; box-shadow:0 0 20px #ffb877; opacity:.8; }
+      .scene.room.t-night .wall{ background:radial-gradient(ellipse 60% 55% at 20% 30%, #54402a 0%, #42301d 55%, #332415 100%); }
+      .scene.room.t-night .floor{ background:linear-gradient(#4e3a22, #3d2d1a); }
+      .scene.room.t-night .hole{ background:radial-gradient(ellipse at 50% 40%, #5d6f9e 0%, #3c4c74 45%, rgba(60,76,116,0) 78%); }
+      .scene.room.t-night .sun{ background:#dfe6f2; box-shadow:0 0 14px #bfcbe4; width:30px; height:30px; opacity:.9; }
+
+      /* layout grid */
+      .grid{
+        position:absolute; left:3%; right:3%; bottom:2.5%; height:44%;
+        display:none; grid-template-columns:repeat(6,1fr); grid-template-rows:1fr 1fr; gap:5px; z-index:6;
+      }
+      .scene.editing .grid{ display:grid; }
+      .cell{
+        border:2px dashed rgba(255,255,255,.55); border-radius:10px; cursor:pointer;
+        background:rgba(255,255,255,.08); min-height:44px; position:relative;
+      }
+      .cell:active{ background:rgba(255,255,255,.25); }
+      .placed{ position:absolute; z-index:3; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; }
+      .placed canvas{ image-rendering:pixelated; width:100%; }
+      .placed.front{ z-index:5; }
+
+      /* wombat */
+      .wombat-zone{
+        position:absolute; left:50%; bottom:19%; transform:translateX(-50%);
+        z-index:4; display:flex; align-items:flex-end; gap:2px;
+      }
+      .wombat-zone canvas{ image-rendering:pixelated; display:block; }
+      .bob{ animation:bob 2.6s ease-in-out infinite; }
+      @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-4px);} }
+      .jump{ animation:jump .55s ease-in-out 3; }
+      @keyframes jump{ 0%,100%{ transform:translateY(0);} 40%{ transform:translateY(-26px);} }
+      .munch{ animation:munch .3s ease-in-out 6; }
+      @keyframes munch{ 0%,100%{ transform:translateY(0) scale(1);} 50%{ transform:translateY(3px) scale(1.02,.97);} }
+      .zzz{
+        position:absolute; top:-14px; right:-8px; font-weight:800; color:#cfe0ff;
+        text-shadow:0 1px 3px rgba(20,30,60,.5); font-size:1rem; display:none; z-index:7;
+        animation:zfloat 2.2s ease-in-out infinite;
+      }
+      @keyframes zfloat{ 0%,100%{ transform:translateY(0); opacity:.85;} 50%{ transform:translateY(-6px); opacity:1;} }
+      .sleeping .zzz{ display:block; }
+      .bubble{
+        position:absolute; z-index:8; max-width:64%; background:#fffdf6; color:#4a3d2a;
+        border-radius:14px; padding:7px 11px; font-size:.82rem; font-weight:500; line-height:1.45;
+        box-shadow:0 3px 8px rgba(60,40,10,.25); left:50%; transform:translateX(-50%); top:5%;
+        text-align:center; transition:opacity .4s;
+      }
+      .bubble::after{
+        content:""; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%);
+        border:8px solid transparent; border-top-color:#fffdf6; border-bottom:0;
+      }
+      .particle{ position:absolute; z-index:9; pointer-events:none; animation:floatUp 1.15s ease-out forwards; }
+      @keyframes floatUp{ 0%{ transform:translateY(0) scale(.7); opacity:0;} 20%{ opacity:1;} 100%{ transform:translateY(-52px) scale(1.1); opacity:0;} }
+
+      /* scene switch */
+      .scene-tabs{ display:flex; gap:8px; margin:10px 0 0; }
+      .scene-tabs button{
+        flex:1; border:2px solid var(--line); background:var(--panel); color:var(--ink);
+        border-radius:999px; font-weight:700; font-size:.95rem; cursor:pointer; padding:6px;
+      }
+      .scene-tabs button.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
+      /* stats */
+      .stats{
+        background:var(--panel); border:2px solid var(--line); border-radius:var(--radius);
+        padding:12px 14px 10px; margin-top:10px; box-shadow:var(--shadow);
+      }
+      .stat-row{ display:flex; align-items:center; gap:10px; margin:7px 0; }
+      .stat-row .lbl{ width:4.9em; font-weight:700; font-size:.88rem; white-space:nowrap; }
+      .bar{ flex:1; height:14px; background:var(--bar-bg); border-radius:999px; overflow:hidden; }
+      .bar i{ display:block; height:100%; border-radius:999px; transition:width .6s ease; }
+      .bar.food i{ background:#7ba354; }
+      .bar.mood i{ background:#e2a13d; }
+      .bar.clean i{ background:#5f9db8; }
+      .stat-row .val{ width:2.4em; text-align:right; font-size:.82rem; color:var(--ink-soft); font-weight:700; }
+      .mood-line{ margin-top:8px; font-size:.9rem; font-weight:700; }
+      .mood-line span{ color:var(--ink-soft); font-weight:500; font-size:.82rem; }
+      .growth-row{ display:flex; align-items:center; gap:10px; margin-top:9px; padding-top:9px; border-top:1px dashed var(--line); }
+      .growth-row .lbl{ width:4.9em; font-weight:700; font-size:.88rem; white-space:nowrap; }
+      .bar.growth i{ background:#b3814d; }
+
+      /* care buttons */
+      .care{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:10px; }
+      .care button{
+        border:2px solid var(--line); background:var(--panel); color:var(--ink); border-radius:16px;
+        padding:10px 8px; cursor:pointer; font-weight:800; font-size:1rem; box-shadow:var(--shadow);
+        display:flex; align-items:center; justify-content:center; gap:8px;
+      }
+      .care button:active{ transform:scale(.97); }
+      .care button:disabled{ opacity:.5; }
+      .care .dot{ width:14px; height:14px; border-radius:50%; flex:none; }
+      .care .d-food{ background:#7ba354; } .care .d-clean{ background:#5f9db8; }
+      .care .d-play{ background:#e2a13d; } .care .d-sleep{ background:#7d84b8; }
+
+      .sub-actions{ display:flex; gap:8px; margin-top:10px; }
+      .sub-actions button{
+        flex:1; border:2px solid var(--line); background:var(--panel2); color:var(--ink);
+        border-radius:999px; font-weight:700; font-size:.88rem; cursor:pointer; padding:4px;
+      }
+
+      /* layout tray */
+      #tray{
+        display:none; background:var(--panel); border:2px solid var(--line); border-radius:var(--radius);
+        padding:10px; margin-top:10px; box-shadow:var(--shadow);
+      }
+      #tray.open{ display:block; }
+      #tray p.hint{ margin:2px 2px 8px; font-size:.8rem; color:var(--ink-soft); line-height:1.5; }
+      .tray-items{ display:flex; flex-wrap:wrap; gap:8px; }
+      .tray-item{
+        border:2px solid var(--line); background:var(--bg); border-radius:12px; cursor:pointer;
+        padding:6px 8px 4px; display:flex; flex-direction:column; align-items:center; gap:2px;
+        color:var(--ink); font-size:.74rem; font-weight:700; min-width:70px;
+      }
+      .tray-item canvas{ width:52px; image-rendering:pixelated; }
+      .tray-item.selected{ border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset; }
+      .tray-item.empty{ opacity:.38; }
+      .tray-foot{ display:flex; gap:8px; margin-top:10px; }
+      .tray-foot button{
+        flex:1; border-radius:999px; border:2px solid var(--line); background:var(--panel2);
+        color:var(--ink); font-weight:700; font-size:.86rem; cursor:pointer;
+      }
+      .tray-foot button.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
+      /* sheets & overlays */
+      .sheet-back{
+        position:fixed; inset:0; background:rgba(30,22,10,.5); z-index:40; display:none;
+        align-items:flex-end; justify-content:center;
+      }
+      .sheet-back.open{ display:flex; }
+      .sheet{
+        background:var(--panel); color:var(--ink); width:100%; max-width:560px;
+        border-radius:22px 22px 0 0; padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+        max-height:82vh; overflow:auto;
+      }
+      .sheet h2{ margin:.1em 0 .6em; font-size:1.05rem; }
+      .food-list{ display:flex; flex-direction:column; gap:8px; }
+      .food-btn{
+        display:flex; align-items:center; gap:12px; text-align:left; width:100%;
+        border:2px solid var(--line); background:var(--bg); color:var(--ink); border-radius:14px;
+        padding:9px 12px; cursor:pointer;
+      }
+      .food-btn canvas{ width:46px; image-rendering:pixelated; flex:none; }
+      .food-btn .fname{ font-weight:800; font-size:1rem; }
+      .food-btn .fdesc{ font-size:.78rem; color:var(--ink-soft); }
+      .sheet .close-btn{
+        width:100%; margin-top:12px; border:2px solid var(--line); background:var(--panel2);
+        color:var(--ink); border-radius:999px; font-weight:700; cursor:pointer;
+      }
+      .overlay{
+        position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center;
+        background:rgba(28,20,10,.55); padding:18px;
+      }
+      .overlay.open{ display:flex; }
+      .event-card{
+        background:var(--panel); color:var(--ink); border-radius:24px; padding:26px 22px;
+        max-width:440px; width:100%; text-align:center; box-shadow:var(--shadow);
+      }
+      .event-card canvas{ image-rendering:pixelated; }
+      .event-card h2{ font-size:1.25rem; margin:.5em 0 .4em; }
+      .event-card p{ line-height:1.8; font-size:.94rem; color:var(--ink); margin:.4em 0 1em; }
+      .event-card .big-btn{ margin-top:6px; }
+      .farewell-mother{ transition:transform 3.2s ease-in, opacity 3.2s ease-in; }
+      .farewell-mother.go{ transform:translateX(120px); opacity:0; }
+
+      .foot-note{ text-align:center; color:var(--ink-soft); font-size:.76rem; margin-top:16px; line-height:1.6; }
+      .reset-link{
+        display:block; margin:10px auto 0; background:none; border:none; color:var(--ink-soft);
+        font-size:.78rem; text-decoration:underline; cursor:pointer; min-height:2rem;
+      }
+      @media (prefers-reduced-motion: reduce){
+        .bob,.jump,.munch,.zzz{ animation:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ===== start screen ===== -->
+      <section id="startScreen">
+        <div class="start-card">
+          <div class="start-sprite"><canvas id="startSprite" width="108" height="90"></canvas></div>
+          <h1>ウォンバットの赤ちゃんを育てよう</h1>
+          <p class="lead">お母さんの袋の中から始まる、小さな育成ゲームです。<br />
+          ごはんをあげて、遊んで、巣穴をきれいにしてあげると、少しずつ大きくなります。</p>
+          <div class="field-label">赤ちゃんの名前</div>
+          <input id="nameInput" type="text" maxlength="8" placeholder="例：もも" autocomplete="off" />
+          <div class="field-label">毛色をえらんでね</div>
+          <div class="coat-row">
+            <button type="button" class="coat-btn selected" data-coat="brown">
+              <canvas width="72" height="60" data-coat-preview="brown"></canvas>ブラウン寄り
+            </button>
+            <button type="button" class="coat-btn" data-coat="gray">
+              <canvas width="72" height="60" data-coat-preview="gray"></canvas>グレー寄り
+            </button>
+          </div>
+          <button type="button" class="big-btn" id="startBtn">育てはじめる</button>
+        </div>
+      </section>
+
+      <!-- ===== game screen ===== -->
+      <section id="gameScreen">
+        <div class="topbar">
+          <div class="who"><span id="petName">もも</span><small id="stageLabel">袋の中の赤ちゃん</small></div>
+          <div class="day" id="dayLabel">いっしょに 1日目</div>
+        </div>
+
+        <div class="scene out t-day" id="scene">
+          <div class="sky"></div><div class="wall"></div>
+          <div class="hill h1"></div><div class="hill h2"></div>
+          <div class="hole"></div>
+          <div class="sun"></div>
+          <div class="cloud c1"></div><div class="cloud c2"></div>
+          <div class="floor"></div>
+          <div id="placedBack"></div>
+          <div class="wombat-zone" id="wombatZone">
+            <div class="zzz">Z z z</div>
+          </div>
+          <div id="placedFront"></div>
+          <div class="bubble" id="bubble">……</div>
+          <div class="grid" id="grid"></div>
+        </div>
+
+        <div class="scene-tabs">
+          <button type="button" id="tabRoom">巣穴（部屋）</button>
+          <button type="button" id="tabOut" class="active">放飼場（外）</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat-row"><div class="lbl">おなか</div><div class="bar food"><i id="barFood"></i></div><div class="val" id="valFood"></div></div>
+          <div class="stat-row"><div class="lbl">きげん</div><div class="bar mood"><i id="barMood"></i></div><div class="val" id="valMood"></div></div>
+          <div class="stat-row"><div class="lbl">きれいさ</div><div class="bar clean"><i id="barClean"></i></div><div class="val" id="valClean"></div></div>
+          <div class="mood-line" id="moodLine">ごきげんです <span id="moodSub"></span></div>
+          <div class="growth-row"><div class="lbl">せいちょう</div><div class="bar growth"><i id="barGrowth"></i></div><div class="val" id="valGrowth"></div></div>
+        </div>
+
+        <div class="care">
+          <button type="button" id="btnFood"><span class="dot d-food"></span><span id="lblFood">ごはん</span></button>
+          <button type="button" id="btnClean"><span class="dot d-clean"></span><span id="lblClean">おそうじ</span></button>
+          <button type="button" id="btnPlay"><span class="dot d-play"></span><span id="lblPlay">あそび</span></button>
+          <button type="button" id="btnSleep"><span class="dot d-sleep"></span><span id="lblSleep">ねかしつけ</span></button>
+        </div>
+
+        <div class="sub-actions">
+          <button type="button" id="btnLayout">レイアウトを変える</button>
+        </div>
+
+        <div id="tray">
+          <p class="hint">アイテムを選んでから、マスをタップすると置けます。置いてあるマスをタップすると、アイテムをしまいます。今いる場所（巣穴／放飼場）ごとにレイアウトできます。</p>
+          <div class="tray-items" id="trayItems"></div>
+          <div class="tray-foot">
+            <button type="button" id="btnClearLayout">ぜんぶしまう</button>
+            <button type="button" class="primary" id="btnDoneLayout">できた</button>
+          </div>
+        </div>
+
+        <p class="foot-note">様子はこの端末に保存されます。しばらく会えなくても、病気になったりはしません。<br />また開いたときに、のんびり続きから育てられます。</p>
+        <button type="button" class="reset-link" id="btnReset">さいしょから育て直す</button>
+      </section>
+    </div>
+
+    <!-- food sheet -->
+    <div class="sheet-back" id="foodSheet">
+      <div class="sheet">
+        <h2 id="foodSheetTitle">どれをあげる？</h2>
+        <div class="food-list" id="foodList"></div>
+        <button type="button" class="close-btn" id="foodClose">やめておく</button>
+      </div>
+    </div>
+
+    <!-- event overlay -->
+    <div class="overlay" id="eventOverlay">
+      <div class="event-card">
+        <div id="eventSprite"></div>
+        <h2 id="eventTitle"></h2>
+        <p id="eventText"></p>
+        <button type="button" class="big-btn" id="eventBtn">つづける</button>
+      </div>
+    </div>
+
+    <!-- reset confirm -->
+    <div class="overlay" id="resetOverlay">
+      <div class="event-card">
+        <h2>さいしょから育て直しますか？</h2>
+        <p>今の子の記録とレイアウトは消えて、新しい赤ちゃんとの暮らしが始まります。</p>
+        <button type="button" class="big-btn" id="resetYes">はい、育て直す</button>
+        <button type="button" class="close-btn" id="resetNo" style="width:100%;margin-top:10px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;font-weight:700;cursor:pointer;">やめておく</button>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ================= pixel sprites =================
+       Rules honored: no tail / no rump bump; five toes per foot.
+       Chars: X=coat  D=shade  L=light(belly/inner ear)  E=eye
+              N=nose  C=claw  B=baby coat(player color)          */
+    var CHILD = [
+      "...XX..........XX...",
+      "..XLX..........XLX..",
+      "..XLX..........XLX..",
+      "..XXXXXXXXXXXXXXXX..",
+      ".XXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXX.",
+      "..XXEEXXXXXXXXEEXX..",
+      ".XXXXXXXXXXXXXXXXXX.",
+      "..XXXXXNNNNNNXXXXX..",
+      "..XXXXXNNNNNNXXXXX..",
+      ".XXXXXXXXXXXXXXXXXX.",
+      "..DDLLLLLLLLLLLLDD..",
+      "..DCLLLLLLLLLLLLCD..",
+      "X.X.X.X.X..X.X.X.X.X",
+      "C.C.C.C.X..X.C.C.C.C"
+    ];
+    var YOUNG = [
+      "..XXX..........XXX..",
+      ".XXLX..........XLXX.",
+      ".XXLX..........XLXX.",
+      "..XXXXXXXXXXXXXXXX..",
+      ".XXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXX.",
+      ".XXXEEXXXXXXXXEEXXX.",
+      ".XXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXNNNNXXXXXXX.",
+      ".XXXXXXNNNNNNXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXX.",
+      ".DDLLLLLLLLLLLLLLDD.",
+      ".DDLLLLLLLLLLLLLLDD.",
+      ".DCLLLLLLLLLLLLLLCD.",
+      "X.X.X.X.X..X.X.X.X.X",
+      "C.C.C.C.X..X.C.C.C.C"
+    ];
+    var MOTHER = [
+      "..XXX..............XXX..",
+      ".XXLX..............XLXX.",
+      ".XXLX..............XLXX.",
+      "..XXXXXXXXXXXXXXXXXXXX..",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".XXXXEEXXXXXXXXXXEEXXXX.",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXNNNNXXXXXXXXX.",
+      ".XXXXXXXXNNNNNNXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".DDLLLLLLLLLLLLLLLLLLDD.",
+      ".DDLLLLLLLLLLLLLLLLLLDD.",
+      ".DDLLLLLLLLLLLLLLLLLLDD.",
+      ".DCLLLLLLLLLLLLLLLLLLCD.",
+      "..X.X.X.X.X..X.X.X.X.X..",
+      "..C.C.C.C.X..X.C.C.C.C.."
+    ];
+    var MOTHER_POUCH = [
+      "..XXX..............XXX..",
+      ".XXLX..............XLXX.",
+      ".XXLX..............XLXX.",
+      "..XXXXXXXXXXXXXXXXXXXX..",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".XXXXEEXXXXXXXXXXEEXXXX.",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXNNNNXXXXXXXXX.",
+      ".XXXXXXXXNNNNNNXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".XXXXXXXXXXXXXXXXXXXXXX.",
+      ".DDLLLLLLBBBBBBLLLLLLDD.",
+      ".DDLLLLLBBEBBEBBLLLLLDD.",
+      ".DDLLLLLBBBNNBBBLLLLLDD.",
+      ".DDLLLLLDDDDDDDDLLLLLDD.",
+      ".DCLLLLLLLLLLLLLLLLLLCD.",
+      "..X.X.X.X.X..X.X.X.X.X..",
+      "..C.C.C.C.X..X.C.C.C.C.."
+    ];
+    var SLEEP = [
+      "......................",
+      "....XXXX..............",
+      "...XXXXXX.............",
+      "..XXXXXXXXXXXXXXXX....",
+      ".XXXXXXXXXXXXXXXXXX...",
+      ".XDDEEXNNNXXXXXXXXXX..",
+      ".XDDDXXNNNXXXXXXXXXXX.",
+      "..XXXXXXXXXXXXXXXXXX..",
+      "...XXXX..XXXX..XXXX...",
+      "....CC....CC.........."
+    ];
+
+    var COATS = {
+      brown: { X:"#8f6b4a", D:"#6e5136", L:"#c2a37e", E:"#2b211b", N:"#77655a", C:"#ece1cd" },
+      gray:  { X:"#8e8e96", D:"#6b6b73", L:"#bfbfc6", E:"#232327", N:"#77655a", C:"#ece1cd" }
+    };
+    var MOTHER_PAL = { X:"#7d6a58", D:"#5d4e3f", L:"#ab987e", E:"#2b211b", N:"#6e5c50", C:"#ece1cd" };
+
+    function palFor(coat){ return COATS[coat] || COATS.brown; }
+    function motherPal(coat){
+      var p = {}; var base = MOTHER_PAL; for (var k in base) p[k] = base[k];
+      p.B = palFor(coat).X; return p; // baby in pouch wears the player's coat color
+    }
+    function drawSprite(canvas, map, pal, px){
+      var rows = map.length, cols = 0, r, c;
+      for (r = 0; r < rows; r++) cols = Math.max(cols, map[r].length);
+      canvas.width = cols * px; canvas.height = rows * px;
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (r = 0; r < rows; r++){
+        for (c = 0; c < map[r].length; c++){
+          var ch = map[r][c];
+          if (ch === "." || ch === " ") continue;
+          var col = pal[ch]; if (!col) continue;
+          ctx.fillStyle = col;
+          ctx.fillRect(c * px, r * px, px, px);
+        }
+      }
+    }
+
+    /* ================= items & foods ================= */
+    var ITEMS = [
+      { id:"log", name:"丸太", max:2, map:[
+        "............",
+        ".DDDDDDDDDD.",
+        "DBBBBBBBBBBD",
+        "DBWWBBBBWWBD",
+        "DBBBBBBBBBBD",
+        ".DDDDDDDDDD."],
+        pal:{ D:"#5d4630", B:"#8a6844", W:"#c9a87e" } },
+      { id:"rock", name:"岩", max:2, map:[
+        "............",
+        "....GGGG....",
+        "..GGGGGGGG..",
+        ".GGLGGGGGGG.",
+        ".GGGGGGGGGG.",
+        "..GGGGGGGG.."],
+        pal:{ G:"#9a9a94", L:"#c4c4bc" } },
+      { id:"grass", name:"草むら", max:3, map:[
+        "............",
+        ".G..G..G..G.",
+        ".G.GG.GG.G..",
+        ".GGGGGGGGG..",
+        ".gGGgGGgGG..",
+        "..gggggggg.."],
+        pal:{ G:"#6f9c4a", g:"#557f36" } },
+      { id:"water", name:"水飲み場", max:1, map:[
+        "............",
+        "............",
+        ".DDDDDDDDDD.",
+        ".DWWWWWWWWD.",
+        "..DDDDDDDD..",
+        "...D....D..."],
+        pal:{ D:"#7a5c3e", W:"#6db3d9" } },
+      { id:"feeder", name:"フィーダー", max:1, map:[
+        ".....DD.....",
+        ".....DD.....",
+        "....DYYD....",
+        "...DYyyYD...",
+        "...DYyyYD...",
+        "....DYYD...."],
+        pal:{ D:"#6e5136", Y:"#a8bf5f", y:"#8aa848" } },
+      { id:"bed", name:"藁の寝床", max:1, map:[
+        "............",
+        "............",
+        "..YYYYYYYY..",
+        ".YyYYYYYYyY.",
+        ".YYYYyyYYYY.",
+        "..YYYYYYYY.."],
+        pal:{ Y:"#dcbc62", y:"#c2a24a" } },
+      { id:"flower", name:"花", max:2, map:[
+        ".....PP.....",
+        "....PYYP....",
+        ".....PP.....",
+        ".....G......",
+        "..G..G..G...",
+        "..GG.G.GG..."],
+        pal:{ P:"#e58bb1", Y:"#f5cf5a", G:"#5f8f3e" } }
+    ];
+    var FOODS = [
+      { id:"grass", name:"青草", desc:"主食の草。おなかがしっかりふくらむ。", food:26, mood:4, map:[
+        ".G..G..G....",
+        ".G.GG.GG....",
+        ".GGGGGGG....",
+        "..ggggg....."],
+        pal:{ G:"#6f9c4a", g:"#557f36" } },
+      { id:"pumpkin", name:"かぼちゃ", desc:"ほくほく甘い、ごちそう。", food:20, mood:10, map:[
+        ".....D......",
+        "...OOOOO....",
+        "..OOOOOOO...",
+        "..OOOOOOO..."],
+        pal:{ D:"#5f8f3e", O:"#e08a3c" } },
+      { id:"corn", name:"とうもろこし", desc:"つぶつぶを上手に食べます。", food:18, mood:8, map:[
+        "....YYYY....",
+        "...YYYYYY...",
+        "..GYYYYYYG..",
+        "...GGGGGG..."],
+        pal:{ Y:"#f2c93c", G:"#5f8f3e" } },
+      { id:"sweetpotato", name:"さつまいも", desc:"掘りたての香りがします。", food:22, mood:7, map:[
+        "............",
+        "...PPPPPP...",
+        "..PPPPPPPP..",
+        "...PPPPPP..."],
+        pal:{ P:"#9a5f86" } }
+    ];
+    function itemById(id){ for (var i=0;i<ITEMS.length;i++) if (ITEMS[i].id===id) return ITEMS[i]; return null; }
+
+    /* ================= state ================= */
+    var SAVE_KEY = "wombat-ikusei-v1";
+    var STAGE_NAMES = ["", "袋の中の赤ちゃん", "袋から出た子ども", "独り立ちした若者"];
+    var GROW_TO_2 = 40;    // stage1 -> stage2
+    var GROW_TO_3 = 110;   // stage2 -> stage3
+    var GROW_FULL = 170;   // fully grown celebration
+    var STAT_FLOOR = 30;   // never drops below: at worst "a little lonely"
+
+    var state = null;
+    var ui = { scene:"out", editing:false, trayItem:null, sleeping:false, busy:false, bubbleTimer:null };
+
+    function defaultState(name, coat){
+      return {
+        v:1, name:name, coat:coat, stage:1, growth:0,
+        stats:{ food:82, mood:85, clean:88 },
+        lastSeen:Date.now(), startDate:Date.now(),
+        layouts:{ room:{}, out:{} }, grown:false, farewellSeen:false
+      };
+    }
+    function save(){
+      if (!state) return;
+      state.lastSeen = Date.now();
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){}
+    }
+    function load(){
+      try {
+        var raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return null;
+        var s = JSON.parse(raw);
+        if (!s || !s.name || !s.stats) return null;
+        return s;
+      } catch(e){ return null; }
+    }
+    /* gentle decay while away: per-hour rates, floored */
+    function applyDecay(){
+      if (!state) return;
+      var now = Date.now();
+      var hours = Math.max(0, (now - (state.lastSeen || now)) / 3600000);
+      if (hours > 0){
+        state.stats.food  = Math.max(STAT_FLOOR, state.stats.food  - hours * 6);
+        state.stats.mood  = Math.max(STAT_FLOOR, state.stats.mood  - hours * 4);
+        state.stats.clean = Math.max(STAT_FLOOR, state.stats.clean - hours * 3);
+        state.lastSeen = now;
+      }
+    }
+    function clampStats(){
+      ["food","mood","clean"].forEach(function(k){
+        state.stats[k] = Math.max(0, Math.min(100, Math.round(state.stats[k])));
+      });
+    }
+
+    /* ================= dom helpers ================= */
+    function $(id){ return document.getElementById(id); }
+    function el(tag, cls){ var d = document.createElement(tag); if (cls) d.className = cls; return d; }
+
+    /* tiny sound: soft pop, created on user gesture */
+    var audioCtx = null;
+    function blip(freq){
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = freq || 520;
+        g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.2);
+      } catch(e){}
+    }
+
+    /* ================= time of day ================= */
+    function timeOfDay(){
+      var h = new Date().getHours();
+      if (h >= 5 && h < 10) return "morning";
+      if (h >= 10 && h < 16) return "day";
+      if (h >= 16 && h < 19) return "evening";
+      return "night";
+    }
+    var TOD_LABEL = { morning:"朝", day:"昼", evening:"夕方", night:"夜" };
+
+    /* ================= wombat rendering ================= */
+    function renderWombat(){
+      var zone = $("wombatZone");
+      // keep the zzz node
+      var zzz = zone.querySelector(".zzz");
+      zone.innerHTML = ""; zone.appendChild(zzz);
+      var tod = timeOfDay();
+      var isSleep = ui.sleeping || tod === "night";
+      zone.classList.toggle("sleeping", isSleep);
+      var pal = palFor(state.coat);
+
+      function addCanvas(map, p, cssWidth){
+        var cv = el("canvas");
+        drawSprite(cv, map, p, 6);
+        cv.style.width = cssWidth + "px";
+        cv.className = "bob";
+        zone.appendChild(cv);
+        return cv;
+      }
+      if (isSleep){
+        if (state.stage === 1){
+          var m = addCanvas(SLEEP, motherPal(state.coat), 168);
+          m.title = "お母さんと赤ちゃん、すやすや";
+        } else {
+          addCanvas(SLEEP, pal, state.stage === 2 ? 132 : 158);
+        }
+        return;
+      }
+      if (state.stage === 1){
+        addCanvas(MOTHER_POUCH, motherPal(state.coat), 188);
+      } else if (state.stage === 2){
+        addCanvas(MOTHER, MOTHER_PAL, 168);
+        addCanvas(CHILD, pal, 104);
+      } else {
+        addCanvas(YOUNG, pal, 168);
+      }
+    }
+    function animateWombat(cls){
+      var zone = $("wombatZone");
+      var cvs = zone.querySelectorAll("canvas");
+      cvs.forEach(function(cv){ cv.classList.remove("bob"); cv.classList.add(cls); });
+      setTimeout(function(){
+        cvs.forEach(function(cv){ cv.classList.remove(cls); cv.classList.add("bob"); });
+      }, cls === "jump" ? 1700 : 1900);
+    }
+    function particles(kind){
+      var scene = $("scene");
+      var zone = $("wombatZone").getBoundingClientRect();
+      var sc = scene.getBoundingClientRect();
+      var cx = zone.left - sc.left + zone.width / 2, cy = zone.top - sc.top + 6;
+      for (var i = 0; i < 5; i++){
+        var s = el("span", "particle");
+        var size = 13 + Math.random() * 8;
+        var color = kind === "sparkle" ? "#f2c93c" : (kind === "splash" ? "#6db3d9" : "#ef8fb5");
+        s.innerHTML = kind === "sparkle"
+          ? '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="'+color+'"/></svg>'
+          : '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24"><path d="M12 21 C5 15.5 2 11.6 2 8.2 C2 5 4.2 3 6.8 3 C8.9 3 10.9 4.2 12 6 C13.1 4.2 15.1 3 17.2 3 C19.8 3 22 5 22 8.2 C22 11.6 19 15.5 12 21Z" fill="'+color+'"/></svg>';
+        s.style.left = (cx - 20 + Math.random() * 40) + "px";
+        s.style.top = cy + "px";
+        s.style.animationDelay = (i * 0.09) + "s";
+        scene.appendChild(s);
+        (function(node){ setTimeout(function(){ node.remove(); }, 1600); })(s);
+      }
+    }
+
+    /* ================= speech ================= */
+    var LINES = {
+      1: {
+        happy:["袋の中は あったかくて、いい気持ち。", "お母さんの おなかの音が聞こえる。", "すくすく育っています。"],
+        low:["お母さんが 少し寂しそうです。", "お母さんが おなかをすかせているみたい。"]
+      },
+      2: {
+        happy:["お母さんの後ろを てちてち歩きます。", "外の世界は 広いね。", "お母さんと一緒だと 安心です。"],
+        low:["お母さんのそばで 少し寂しそう。", "おなかが すいてきたみたい。"]
+      },
+      3: {
+        happy:["自分の巣穴、なかなか快適です。", "今日も のんびり過ごそう。", "掘るのが 上手になりました。"],
+        low:["少し寂しそうにしています。", "おなかが すいてきたみたい。"]
+      }
+    };
+    function moodInfo(){
+      var s = state.stats, m = Math.min(s.food, s.mood, s.clean);
+      if (m >= 70) return { text:"ごきげんです", low:false };
+      if (m >= 50) return { text:"ごきげんです", low:false };
+      return { text:"少し寂しそうにしています", low:true };
+    }
+    function say(text){
+      var b = $("bubble");
+      b.textContent = text;
+      b.style.opacity = "1";
+      clearTimeout(ui.bubbleTimer);
+      ui.bubbleTimer = setTimeout(function(){ b.style.opacity = ".0"; }, 6000);
+    }
+    function autoSay(){
+      var tod = timeOfDay();
+      if (ui.sleeping || tod === "night"){ say("すやすや眠っています…"); return; }
+      var info = moodInfo();
+      var pool = LINES[state.stage][info.low ? "low" : "happy"];
+      say(pool[Math.floor(Math.random() * pool.length)]);
+    }
+
+    /* ================= stats ui ================= */
+    function renderStats(){
+      clampStats();
+      var s = state.stats;
+      $("barFood").style.width = s.food + "%";
+      $("barMood").style.width = s.mood + "%";
+      $("barClean").style.width = s.clean + "%";
+      $("valFood").textContent = s.food;
+      $("valMood").textContent = s.mood;
+      $("valClean").textContent = s.clean;
+      var info = moodInfo();
+      $("moodLine").firstChild.textContent = info.text + " ";
+      $("moodSub").textContent = "（" + TOD_LABEL[timeOfDay()] + "の様子）";
+      var g = state.growth, pct, label;
+      if (state.stage === 1){ pct = Math.min(100, g / GROW_TO_2 * 100); label = g + " / " + GROW_TO_2; }
+      else if (state.stage === 2){ pct = Math.min(100, (g - GROW_TO_2) / (GROW_TO_3 - GROW_TO_2) * 100); label = (g - GROW_TO_2) + " / " + (GROW_TO_3 - GROW_TO_2); }
+      else { pct = Math.min(100, (g - GROW_TO_3) / (GROW_FULL - GROW_TO_3) * 100); label = state.grown ? "一人前" : (g - GROW_TO_3) + " / " + (GROW_FULL - GROW_TO_3); }
+      $("barGrowth").style.width = pct + "%";
+      $("valGrowth").textContent = label;
+      $("petName").textContent = state.name;
+      $("stageLabel").textContent = STAGE_NAMES[state.stage];
+      var days = Math.floor((Date.now() - state.startDate) / 86400000) + 1;
+      $("dayLabel").textContent = "いっしょに " + days + "日目";
+      // care labels change in the pouch stage (care goes through mother)
+      if (state.stage === 1){
+        $("lblFood").textContent = "お母さんに ごはん";
+        $("lblPlay").textContent = "お母さんと あそび";
+        $("lblSleep").textContent = "みんなで おやすみ";
+        $("lblClean").textContent = "巣穴の おそうじ";
+      } else {
+        $("lblFood").textContent = "ごはん";
+        $("lblPlay").textContent = "あそび";
+        $("lblSleep").textContent = "ねかしつけ";
+        $("lblClean").textContent = "おそうじ";
+      }
+    }
+
+    /* ================= scene & layout ================= */
+    var COLS = 6, ROWS = 2;
+    function cellKey(r, c){ return r + "," + c; }
+    function placedCount(itemId){
+      var n = 0, lay = state.layouts;
+      ["room","out"].forEach(function(sc){
+        for (var k in lay[sc]) if (lay[sc][k] === itemId) n++;
+      });
+      return n;
+    }
+    function renderPlaced(){
+      var back = $("placedBack"), front = $("placedFront");
+      back.innerHTML = ""; front.innerHTML = "";
+      var scene = $("scene");
+      var sw = scene.clientWidth, sh = scene.clientHeight;
+      var gridTop = sh * 0.535, gridH = sh * 0.44, gridLeft = sw * 0.03, gridW = sw * 0.94;
+      var cellW = gridW / COLS, cellH = gridH / ROWS;
+      var lay = state.layouts[ui.scene];
+      for (var key in lay){
+        var parts = key.split(","), r = +parts[0], c = +parts[1];
+        var item = itemById(lay[key]); if (!item) continue;
+        var d = el("div", "placed" + (r === 1 ? " front" : ""));
+        var w = Math.min(cellW * 0.94, 92);
+        d.style.width = w + "px";
+        d.style.left = (gridLeft + c * cellW + (cellW - w) / 2) + "px";
+        d.style.top = (gridTop + r * cellH + cellH - w * 0.55) + "px";
+        var cv = el("canvas");
+        drawSprite(cv, item.map, item.pal, 8);
+        d.appendChild(cv);
+        (r === 1 ? front : back).appendChild(d);
+      }
+    }
+    function buildGrid(){
+      var grid = $("grid");
+      grid.innerHTML = "";
+      for (var r = 0; r < ROWS; r++){
+        for (var c = 0; c < COLS; c++){
+          var cell = el("div", "cell");
+          cell.setAttribute("data-r", r); cell.setAttribute("data-c", c);
+          cell.setAttribute("role", "button");
+          cell.setAttribute("aria-label", "レイアウトのマス");
+          (function(cellEl, rr, cc){
+            cellEl.addEventListener("click", function(){ onCellTap(rr, cc); });
+          })(cell, r, c);
+          grid.appendChild(cell);
+        }
+      }
+    }
+    function onCellTap(r, c){
+      if (!ui.editing) return;
+      var lay = state.layouts[ui.scene];
+      var key = cellKey(r, c);
+      if (lay[key]){ delete lay[key]; blip(320); }
+      else if (ui.trayItem){
+        var item = itemById(ui.trayItem);
+        if (item && placedCount(item.id) < item.max){ lay[key] = item.id; blip(560); }
+        else { say("そのアイテムは もう全部置いてあります。"); return; }
+      } else { say("先に下のトレイから アイテムを選んでね。"); return; }
+      save(); renderPlaced(); renderTray();
+    }
+    function renderTray(){
+      var tray = $("trayItems");
+      tray.innerHTML = "";
+      ITEMS.forEach(function(item){
+        var left = item.max - placedCount(item.id);
+        var b = el("button", "tray-item" + (ui.trayItem === item.id ? " selected" : "") + (left <= 0 ? " empty" : ""));
+        b.type = "button";
+        var cv = el("canvas"); drawSprite(cv, item.map, item.pal, 8);
+        b.appendChild(cv);
+        var nm = el("span"); nm.textContent = item.name + "（あと" + left + "）";
+        b.appendChild(nm);
+        b.addEventListener("click", function(){
+          ui.trayItem = (ui.trayItem === item.id) ? null : item.id;
+          renderTray();
+          if (ui.trayItem) $("scene").scrollIntoView({ behavior:"smooth", block:"center" });
+        });
+        tray.appendChild(b);
+      });
+    }
+    function setScene(sc){
+      ui.scene = sc;
+      var sceneEl = $("scene");
+      sceneEl.classList.toggle("out", sc === "out");
+      sceneEl.classList.toggle("room", sc === "room");
+      $("tabOut").classList.toggle("active", sc === "out");
+      $("tabRoom").classList.toggle("active", sc === "room");
+      renderPlaced();
+    }
+    function refreshTimeClass(){
+      var sceneEl = $("scene");
+      ["t-morning","t-day","t-evening","t-night"].forEach(function(cl){ sceneEl.classList.remove(cl); });
+      sceneEl.classList.add("t-" + timeOfDay());
+    }
+
+    /* ================= care actions ================= */
+    function addGrowth(n){
+      var before = state.stage;
+      state.growth += n;
+      if (before === 1 && state.growth >= GROW_TO_2){
+        state.stage = 2;
+        save(); renderAll();
+        showEvent(
+          "袋から出てきました！",
+          state.name + "が、お母さんの袋から出てきました。これからはお母さんと並んで、巣穴と放飼場で一緒に暮らします。",
+          "やったね"
+        );
+        return true;
+      }
+      if (before === 2 && state.growth >= GROW_TO_3){
+        state.stage = 3;
+        save(); renderAll();
+        showFarewell();
+        return true;
+      }
+      if (state.stage === 3 && !state.grown && state.growth >= GROW_FULL){
+        state.grown = true;
+        save(); renderAll();
+        showEvent(
+          "一人前になりました",
+          state.name + "は、立派な若者に育ちました。掘るのも、食べるのも、眠るのも一人前。これからも、のんびり一緒に暮らしていきましょう。",
+          "おめでとう"
+        );
+        return true;
+      }
+      return false;
+    }
+    function afterCare(growth){
+      clampStats();
+      var leveled = addGrowth(growth);
+      save(); renderStats();
+      if (!leveled) renderWombat();
+    }
+    function doClean(){
+      if (ui.busy) return;
+      blip(440);
+      state.stats.clean = Math.min(100, state.stats.clean + 30);
+      state.stats.mood = Math.min(100, state.stats.mood + 5);
+      particles("splash");
+      say(state.stage === 1 ? "巣穴がきれいになって、お母さんも嬉しそうです。" : "きれいになって、気持ちいいね。");
+      afterCare(3);
+    }
+    function doPlay(){
+      if (ui.busy) return;
+      blip(660);
+      state.stats.mood = Math.min(100, state.stats.mood + 26);
+      state.stats.food = Math.max(STAT_FLOOR, state.stats.food - 4);
+      particles("heart");
+      animateWombat("jump");
+      say(state.stage === 1 ? "お母さんが嬉しそう。袋の中でもぞもぞ動きました。" :
+          state.stage === 2 ? "お母さんの周りを ぴょんぴょん走り回りました！" : "ぴょんぴょん跳ねて、大はしゃぎ！");
+      afterCare(5);
+    }
+    function doSleep(){
+      if (ui.busy) return;
+      blip(300);
+      ui.busy = true; ui.sleeping = true;
+      renderWombat();
+      say(state.stage === 1 ? "お母さんも赤ちゃんも、すやすや眠りました。" : "すやすや眠っています…");
+      setTimeout(function(){
+        ui.sleeping = false; ui.busy = false;
+        state.stats.mood = Math.min(100, state.stats.mood + 14);
+        state.stats.food = Math.max(STAT_FLOOR, state.stats.food - 3);
+        afterCare(4);
+        say("よく眠って、すっきりしたみたい。");
+      }, 4200);
+    }
+    function openFoodSheet(){
+      if (ui.busy) return;
+      $("foodSheetTitle").textContent = state.stage === 1 ? "お母さんに、どれをあげる？" : "どれをあげる？";
+      var list = $("foodList");
+      list.innerHTML = "";
+      FOODS.forEach(function(f){
+        var b = el("button", "food-btn"); b.type = "button";
+        var cv = el("canvas"); drawSprite(cv, f.map, f.pal, 8);
+        b.appendChild(cv);
+        var txt = el("span");
+        var nm = el("span", "fname"); nm.textContent = f.name;
+        var ds = el("span", "fdesc"); ds.textContent = f.desc;
+        txt.appendChild(nm); txt.appendChild(document.createElement("br")); txt.appendChild(ds);
+        b.appendChild(txt);
+        b.addEventListener("click", function(){
+          closeFoodSheet();
+          blip(580);
+          state.stats.food = Math.min(100, state.stats.food + f.food);
+          state.stats.mood = Math.min(100, state.stats.mood + f.mood);
+          particles("heart");
+          animateWombat("munch");
+          say(state.stage === 1
+            ? "お母さんが「" + f.name + "」をおいしそうに食べました。赤ちゃんにも栄養たっぷり。"
+            : "「" + f.name + "」をもぐもぐ食べました。");
+          afterCare(4);
+        });
+        list.appendChild(b);
+      });
+      $("foodSheet").classList.add("open");
+    }
+    function closeFoodSheet(){ $("foodSheet").classList.remove("open"); }
+
+    /* ================= events ================= */
+    var eventCb = null;
+    function showEvent(title, text, btnLabel, spriteHtml){
+      $("eventTitle").textContent = title;
+      $("eventText").textContent = text;
+      $("eventBtn").textContent = btnLabel || "つづける";
+      var holder = $("eventSprite");
+      holder.innerHTML = spriteHtml || "";
+      if (!spriteHtml){
+        var cv = el("canvas");
+        if (state.stage === 2) drawSprite(cv, CHILD, palFor(state.coat), 6);
+        else drawSprite(cv, YOUNG, palFor(state.coat), 6);
+        cv.style.width = "130px";
+        holder.appendChild(cv);
+      }
+      $("eventOverlay").classList.add("open");
+    }
+    function showFarewell(){
+      var holder = $("eventSprite");
+      holder.innerHTML = "";
+      var wrap = el("div");
+      wrap.style.display = "flex"; wrap.style.justifyContent = "center"; wrap.style.alignItems = "flex-end"; wrap.style.gap = "4px";
+      var mc = el("canvas"); drawSprite(mc, MOTHER, MOTHER_PAL, 6); mc.style.width = "150px"; mc.className = "farewell-mother";
+      var cc = el("canvas"); drawSprite(cc, YOUNG, palFor(state.coat), 6); cc.style.width = "120px";
+      wrap.appendChild(mc); wrap.appendChild(cc);
+      holder.appendChild(wrap);
+      $("eventTitle").textContent = "お母さんが巣立っていきました";
+      $("eventText").textContent = state.name + "は独り立ちのときを迎えました。お母さんは新しい自分の巣穴へ、穏やかに出ていきました。「元気でね」——これからは" + state.name + "が、この巣穴の主です。";
+      $("eventBtn").textContent = "見送る";
+      $("eventOverlay").classList.add("open");
+      requestAnimationFrame(function(){
+        setTimeout(function(){ mc.classList.add("go"); }, 500);
+      });
+    }
+
+    /* ================= render all ================= */
+    function renderAll(){
+      refreshTimeClass();
+      renderWombat();
+      renderStats();
+      renderPlaced();
+      if (ui.editing) renderTray();
+    }
+
+    /* ================= start / boot ================= */
+    var chosenCoat = "brown";
+    function initStartScreen(){
+      drawSprite($("startSprite"), MOTHER_POUCH, motherPal("brown"), 6);
+      document.querySelectorAll("[data-coat-preview]").forEach(function(cv){
+        drawSprite(cv, CHILD, palFor(cv.getAttribute("data-coat-preview")), 4);
+      });
+      document.querySelectorAll(".coat-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          chosenCoat = btn.getAttribute("data-coat");
+          document.querySelectorAll(".coat-btn").forEach(function(b){ b.classList.toggle("selected", b === btn); });
+          drawSprite($("startSprite"), MOTHER_POUCH, motherPal(chosenCoat), 6);
+          blip(520);
+        });
+      });
+      $("startBtn").addEventListener("click", function(){
+        var name = $("nameInput").value.trim() || "もも";
+        state = defaultState(name, chosenCoat);
+        save();
+        enterGame();
+        showEvent(
+          "はじめまして、" + name,
+          name + "は、まだお母さんの袋の中。あたたかい袋の中で、すくすく育っています。お母さんのお世話をしてあげると、やがて袋から顔を出します。",
+          "よろしくね"
+        );
+      });
+    }
+    function enterGame(){
+      $("startScreen").style.display = "none";
+      $("gameScreen").style.display = "block";
+      buildGrid();
+      setScene("out");
+      renderAll();
+      autoSay();
+    }
+
+    /* wire controls */
+    $("tabRoom").addEventListener("click", function(){ setScene("room"); blip(480); });
+    $("tabOut").addEventListener("click", function(){ setScene("out"); blip(480); });
+    $("btnFood").addEventListener("click", openFoodSheet);
+    $("foodClose").addEventListener("click", closeFoodSheet);
+    $("foodSheet").addEventListener("click", function(e){ if (e.target === this) closeFoodSheet(); });
+    $("btnClean").addEventListener("click", doClean);
+    $("btnPlay").addEventListener("click", doPlay);
+    $("btnSleep").addEventListener("click", doSleep);
+    $("btnLayout").addEventListener("click", function(){
+      ui.editing = !ui.editing;
+      $("scene").classList.toggle("editing", ui.editing);
+      $("tray").classList.toggle("open", ui.editing);
+      $("btnLayout").textContent = ui.editing ? "レイアウト中…" : "レイアウトを変える";
+      if (ui.editing) renderTray();
+    });
+    $("btnDoneLayout").addEventListener("click", function(){
+      ui.editing = false;
+      $("scene").classList.remove("editing");
+      $("tray").classList.remove("open");
+      $("btnLayout").textContent = "レイアウトを変える";
+      save();
+    });
+    $("btnClearLayout").addEventListener("click", function(){
+      state.layouts[ui.scene] = {};
+      save(); renderPlaced(); renderTray(); blip(320);
+    });
+    $("eventBtn").addEventListener("click", function(){
+      $("eventOverlay").classList.remove("open");
+      blip(520);
+      autoSay();
+    });
+    $("btnReset").addEventListener("click", function(){ $("resetOverlay").classList.add("open"); });
+    $("resetNo").addEventListener("click", function(){ $("resetOverlay").classList.remove("open"); });
+    $("resetYes").addEventListener("click", function(){
+      try { localStorage.removeItem(SAVE_KEY); } catch(e){}
+      location.reload();
+    });
+    window.addEventListener("resize", function(){ if (state) renderPlaced(); });
+    document.addEventListener("visibilitychange", function(){
+      if (document.visibilityState === "visible" && state){
+        applyDecay(); refreshTimeClass(); renderWombat(); renderStats(); save();
+      }
+    });
+
+    /* boot */
+    var existing = load();
+    if (existing){
+      state = existing;
+      applyDecay();
+      save();
+      enterGame();
+    } else {
+      initStartScreen();
+    }
+
+    /* gentle ticking: slow decay + time-of-day refresh + idle lines */
+    setInterval(function(){
+      if (!state) return;
+      applyDecay();
+      refreshTimeClass();
+      renderStats();
+      save();
+    }, 60000);
+    setInterval(function(){
+      if (!state || ui.busy) return;
+      renderWombat();
+    }, 120000);
+    setInterval(function(){
+      if (state && !ui.busy && Math.random() < 0.5) autoSay();
+    }, 45000);
+    </script>
+  </body>
+</html>
