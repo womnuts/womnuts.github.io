@@ -2265,7 +2265,7 @@
           targetMd = later.length ? later[0].md : events[0].md;
           list = events.filter(function (e) { return e.md === targetMd; });
         }
-        if (labelEl) labelEl.textContent = isToday ? L("今日の記念日", "Today's anniversaries") : L("次の記念日", "Next anniversary");
+        if (labelEl) labelEl.textContent = L("今日の記念日", "Today's anniversaries");
         list.forEach(function (ev, i) {
           var p = document.createElement("p");
           p.className = "anniv-line anniv-" + ev.key;
