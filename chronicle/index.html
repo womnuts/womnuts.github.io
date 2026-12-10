@@ -1007,7 +1007,7 @@
         .poster-thumb img { display: block; width: 100%; max-width: 1080px; height: auto; }
 
         /* 個体識別：園タブを多列に */
-        .zoo-tabs { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .zoo-tabs { grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
         /* 個体識別：名前グリッドを多列に（目安6列、幅に応じて auto-fill で調整） */
         .chips {
@@ -1972,7 +1972,7 @@
           var pa = parseDate(ea, false), pd = parseDate(ed, true);
           if (pa.frac !== null && pd.frac !== null) {
             var yrs = pd.frac - pa.frac;
-            if (yrs >= 1) tenure += '<span class="yrs">' + L("約", "about ") + Math.floor(yrs) + L("年", " years") + "</span>";
+            if (yrs >= 1) tenure += ' <span class="yrs">' + L("約", "about ") + Math.floor(yrs) + L("年", " years") + "</span>";
           }
           if (deathIsSupp(ind)) tenure += '<span class="supp-flag">' + L("終わりはファン情報による補填", "End supplemented from fan sources") + "</span>";
         } else {
