@@ -246,6 +246,13 @@
       .sub-head h3{font-family:"Shippori Mincho B1",serif;font-size:clamp(21px,4.2vw,28px);font-weight:800;margin:0;line-height:1.4}
       .sub-head p{margin:2px 0 0;color:var(--ink-soft);font-size:14px}
       section.subsec{padding:38px 0 8px}
+      /* Anchor offset for the sticky chapter tabs: JS keeps --ch-tabs-h at
+         the tab bar's measured height; these fallbacks only cover the
+         moment before that runs (one row / narrow / wide). */
+      :root{--ch-tabs-h:96px}
+      @media (max-width:760px){ :root{--ch-tabs-h:176px} }
+      @media (min-width:1024px){ :root{--ch-tabs-h:140px} }
+      .chapter-head,section.subsec{scroll-margin-top:calc(var(--ch-tabs-h) + 8px)}
 
       /* ---------- TOC (chapters + subsections) ---------- */
       nav.toc .wrap{display:block;padding-top:10px;padding-bottom:10px}
@@ -1275,6 +1282,11 @@
           while(c && !(c.classList && c.classList.contains('chapter'))) c = c.parentElement;
           return c ? parseInt(c.getAttribute('data-ch'), 10) : null;
         }
+        function syncTabBarH(){
+          if(tabBar) document.documentElement.style.setProperty('--ch-tabs-h', tabBar.offsetHeight + 'px');
+        }
+        syncTabBarH();
+        if(tabBar && 'ResizeObserver' in window) new ResizeObserver(syncTabBarH).observe(tabBar);
         function scrollToEl(el){
           var barH = tabBar ? tabBar.offsetHeight : 0;
           var y = el.getBoundingClientRect().top + window.pageYOffset - barH - 8;
@@ -1360,7 +1372,27 @@
           showChapter(startN, null, false);
           var dest = startEl.classList.contains('chapter-head')
             ? chapters[startN - 1].querySelector('.chapter-head') : startEl;
-          if(dest) setTimeout(function(){ scrollToEl(dest); }, 30);
+          if(dest){
+            setTimeout(function(){ scrollToEl(dest); }, 30);
+            /* Fonts and late layout can shift the target after that first
+               jump, so re-align once after load and fonts settle — unless
+               the reader has already taken over or the hash has changed. */
+            var readjustCancelled = false;
+            var cancelReadjust = function(){ readjustCancelled = true; };
+            var readjustEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+            readjustEvents.forEach(function(t){
+              window.addEventListener(t, cancelReadjust, { once: true, passive: true });
+            });
+            window.addEventListener('hashchange', cancelReadjust, { once: true });
+            var pageLoaded = document.readyState === 'complete' ? Promise.resolve()
+              : new Promise(function(resolve){ window.addEventListener('load', resolve, { once: true }); });
+            var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+            Promise.all([pageLoaded, fontsReady]).then(function(){
+              readjustEvents.forEach(function(t){ window.removeEventListener(t, cancelReadjust); });
+              window.removeEventListener('hashchange', cancelReadjust);
+              if(!readjustCancelled && location.hash.slice(1) === startId) scrollToEl(dest);
+            });
+          }
         } else {
           showChapter(1, null, false);
         }
