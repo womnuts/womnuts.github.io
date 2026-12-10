@@ -2,7 +2,7 @@
 // On sync, change only CACHE below. CACHE_PREFIX must stay version-free, and
 // activation must delete only this prefix: the other pages share this origin.
 const CACHE_PREFIX = 'ikimono-connect-';
-const CACHE = 'ikimono-connect-i163f940d';
+const CACHE = 'ikimono-connect-i8e6c7dc4';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
