@@ -1054,7 +1054,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ウォンバット・クロニクル">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
-<style>/* language-url */ .lang-toggle a{text-decoration:none;display:inline-flex;align-items:center}</style>
+<style>/* language-url */ .lang-toggle a{text-decoration:none;display:inline-flex;align-items:center}.page-top-links{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sister-link{display:inline-flex;align-items:center;min-height:2rem;padding:5px 14px;border:1px solid currentColor;border-radius:999px;color:inherit;background:transparent;font-size:.82rem;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}.sister-link:hover{text-decoration:underline;text-underline-offset:2px}</style>
 </head>
   <body>
     <div class="hp-banner" id="hp-banner" style="display:none">
@@ -1080,9 +1080,12 @@
         </nav>
       </div>
       <header>
-        <div class="lang-toggle" role="group" aria-label="言語 / Language">
+        <div class="page-top-links">
+          <a class="sister-link" href="/universe/">ユニヴァースへ</a>
+          <div class="lang-toggle" role="group" aria-label="言語 / Language">
           <a id="lang-btn-ja" href="./" hreflang="ja" lang="ja" data-lang-switch="./" aria-pressed="true" aria-current="page">日本語</a>
           <a id="lang-btn-en" href="en/" hreflang="en" lang="en" data-lang-switch="en/" aria-pressed="false">English</a>
+          </div>
         </div>
         <img class="hero-yawn" src="assets/hero-yawn-nose-ear.webp" width="1712" height="1232" data-i18n-alt="hero-alt" alt="あくびをするウォンバットのイラスト" />
         <p class="kicker">WOMBAT CHRONICLE — JAPAN</p>

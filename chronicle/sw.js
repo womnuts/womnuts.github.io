@@ -3,7 +3,7 @@
 // On sync, change only CACHE below. CACHE_PREFIX must stay version-free:
 // putting the version in it is what once stopped old caches from being deleted.
 const CACHE_PREFIX = 'wombat-chronicle-';
-const CACHE = 'wombat-chronicle-c590af6c';
+const CACHE = 'wombat-chronicle-8f37a4a2';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './assets/accordion-icon-closed.webp', './assets/accordion-icon-open.webp',
   './assets/accordion-icon-closed-feather.webp', './assets/accordion-icon-open-feather.webp',
