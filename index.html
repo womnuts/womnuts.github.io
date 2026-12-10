@@ -1,21 +1,116 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ウォンバット・クロニクル ― 日本に来たウォンバット全頭の年表</title>
-<meta name="description" content="1900年から現在まで、日本の動物園で暮らしたウォンバット全頭の年表と個体記録。出身地や来園日、誕生日と命日、家系図までまとめた非公式ファンサイトです。">
-<meta http-equiv="refresh" content="0; url=/chronicle/">
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(function (rs) {
-    rs.forEach(function (r) { if (r.scope === 'https://womnuts.github.io/') r.unregister(); });
-  }).catch(function () {});
-}
-location.replace('/chronicle/');
-</script>
+<meta charset="utf-8" />
+<meta name="google-site-verification" content="ZqviTGJ5UlbkBX1c_fTLGtZVZGEtitVm05pMYOXd_NM" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ウォンバット・クロニクルとウォンバット・ユニヴァース ― womnuts.com</title>
+<link rel="canonical" href="https://womnuts.com/">
+<meta name="description" content="日本に来たウォンバット全頭の年表「ウォンバット・クロニクル」と、オーストラリアから世界へ広がる読みもの「ウォンバット・ユニヴァース」への入口です。非公式ファンサイト。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://womnuts.com/">
+<meta property="og:title" content="ウォンバット・クロニクルとウォンバット・ユニヴァース ― womnuts.com">
+<meta property="og:description" content="日本に来たウォンバット全頭の年表「ウォンバット・クロニクル」と、オーストラリアから世界へ広がる読みもの「ウォンバット・ユニヴァース」への入口です。非公式ファンサイト。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://womnuts.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://womnuts.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4ecda; --surface:#fbf6e9; --ink:#42301c; --ink-soft:#655032;
+    --line:#ddd0b2; --line-strong:#c8ab7c;
+    --brown:#5d4930; --brown-wash:#f1e7cf;
+    --navy:#1d3a5f; --navy-wash:#e6e9ee;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#241b10; --surface:#322619; --ink:#f3ead3; --ink-soft:#d8c9a8;
+      --line:#4a3a24; --line-strong:#77603c;
+      --brown:#e4cd9e; --brown-wash:#3a2d1b;
+      --navy:#b9cbe4; --navy-wash:#1d2c42;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    line-height:1.8;
+  }
+  main{max-width:880px; margin:0 auto; padding:56px 20px 40px}
+  .emblem{display:block; width:132px; height:132px; margin:0 auto}
+  h1{
+    font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+    font-size:clamp(1.5rem,5vw,2.1rem); font-weight:800; letter-spacing:.04em;
+    text-align:center; margin:18px 0 6px; line-height:1.5; overflow-wrap:anywhere;
+  }
+  .lead{text-align:center; color:var(--ink-soft); margin:0 0 40px}
+  .doors{
+    display:grid; gap:18px;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  }
+  .door{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:26px 24px 22px; display:flex; flex-direction:column;
+  }
+  .door h2{
+    font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+    font-size:1.35rem; font-weight:800; line-height:1.5; margin:0 0 2px; overflow-wrap:anywhere;
+  }
+  .door.chronicle h2{color:var(--brown)}
+  .door.universe h2{color:var(--navy)}
+  .sub{font-size:.9rem; color:var(--ink-soft); margin:0 0 12px}
+  .door p{margin:0 0 10px}
+  .door .en{font-size:.92rem; color:var(--ink-soft)}
+  .links{margin-top:auto; padding-top:14px; display:flex; flex-wrap:wrap; gap:10px}
+  .links a{
+    display:inline-block; padding:7px 18px; border-radius:999px;
+    border:1px solid var(--line-strong); color:var(--ink);
+    text-decoration:none; font-weight:700;
+  }
+  .door.chronicle .main-link{background:var(--brown-wash)}
+  .door.universe .main-link{background:var(--navy-wash)}
+  .links a:hover,.links a:focus-visible{text-decoration:underline}
+  footer{text-align:center; color:var(--ink-soft); font-size:.88rem; margin-top:44px}
+</style>
 </head>
 <body>
-<p>「ウォンバット・クロニクル」へ移動します。自動で移動しない場合は <a href="/chronicle/">https://womnuts.com/chronicle/</a> を押してください。</p>
+<main>
+  <img class="emblem" src="assets/portal-wombat.webp" alt="" width="320" height="320">
+  <h1>ウォンバットの記録と読みもの</h1>
+  <p class="lead">二つの入口があります。 <span lang="en">Two doors, both leading to wombats.</span></p>
+  <div class="doors">
+    <section class="door chronicle">
+      <h2>ウォンバット・クロニクル</h2>
+      <p class="sub">日本に来たウォンバット全頭の年表</p>
+      <p>1900年から現在まで、日本の動物園で暮らしたウォンバット全頭の年表と個体記録。出身地や来園日、誕生日と命日、家系図までまとめています。</p>
+      <p class="en" lang="en">Wombat Chronicle — every wombat that has lived in Japan, traced one life at a time.</p>
+      <div class="links">
+        <a class="main-link" href="/chronicle/">日本語で読む</a>
+        <a href="/chronicle/en/" lang="en" hreflang="en">Read in English</a>
+      </div>
+    </section>
+    <section class="door universe">
+      <h2>ウォンバット・ユニヴァース</h2>
+      <p class="sub">ポケットから世界へ</p>
+      <p>オーストラリアのウォンバット3種と進化、世界各地の飼育、守る人たちや文化まで。ポケットから世界へ広がる読みものです。</p>
+      <p class="en" lang="en">Wombat Universe — three species, their long history, and the people who look after them around the world.</p>
+      <div class="links">
+        <a class="main-link" href="/universe/">日本語で読む</a>
+        <a href="/universe/en/" lang="en" hreflang="en">Read in English</a>
+      </div>
+    </section>
+  </div>
+  <footer>非公式ファンサイトです。 <span lang="en">An unofficial fan site.</span></footer>
+</main>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dfcf54ef75ff4685abf78c174f75b0d1"}'></script>
 </body>
 </html>
