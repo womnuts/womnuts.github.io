@@ -10,11 +10,16 @@
     <link rel="preload" as="image" href="assets/accordion-icon-open-feather.webp" />
     <title>「ウォンバット・クロニクル」 ― 日本に来たウォンバット全頭の年表</title>
 <link rel="canonical" href="https://womnuts.com/chronicle/">
+<link rel="alternate" hreflang="ja" href="https://womnuts.com/chronicle/">
+<link rel="alternate" hreflang="en" href="https://womnuts.com/chronicle/en/">
+<link rel="alternate" hreflang="x-default" href="https://womnuts.com/chronicle/">
 <meta name="description" content="1900年から現在まで、日本の動物園で暮らしたウォンバット全頭の年表と個体記録。出身地や来園日、誕生日と命日、家系図までまとめた非公式ファンサイトです。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://womnuts.com/chronicle/">
 <meta property="og:title" content="「ウォンバット・クロニクル」 ― 日本に来たウォンバット全頭の年表">
 <meta property="og:description" content="1900年から現在まで、日本の動物園で暮らしたウォンバット全頭の年表と個体記録。出身地や来園日、誕生日と命日、家系図までまとめた非公式ファンサイトです。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://womnuts.com/chronicle/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -911,20 +916,20 @@
 
       /* ---------- language toggle ---------- */
       .lang-toggle { display: flex; justify-content: flex-end; margin: 0 0 12px; }
-      .lang-toggle button {
+      .lang-toggle :is(button, a) {
         cursor: pointer; font: inherit; font-size: 0.82rem; font-weight: 700;
         padding: 5px 16px; min-height: 2rem;
         background: var(--bg-raise); color: var(--ink-soft);
         border: 1px solid var(--line-strong);
       }
-      .lang-toggle button:first-child { border-radius: 999px 0 0 999px; border-right: none; }
-      .lang-toggle button:last-child { border-radius: 0 999px 999px 0; }
-      .lang-toggle button[aria-pressed="true"] {
+      .lang-toggle :is(button, a):first-child { border-radius: 999px 0 0 999px; border-right: none; }
+      .lang-toggle :is(button, a):last-child { border-radius: 0 999px 999px 0; }
+      .lang-toggle :is(button, a)[aria-pressed="true"] {
         background: var(--wine); color: #fff; border-color: var(--wine-deep);
         box-shadow: inset 0 -3px 0 var(--lime);
       }
       @media (prefers-color-scheme: dark) {
-        .lang-toggle button[aria-pressed="true"] { color: #1d0d11; }
+        .lang-toggle :is(button, a)[aria-pressed="true"] { color: #1d0d11; }
       }
 
       /* ---------- sticky table of contents ---------- */
@@ -1049,6 +1054,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ウォンバット・クロニクル">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<style>/* language-url */ .lang-toggle a{text-decoration:none;display:inline-flex;align-items:center}</style>
 </head>
   <body>
     <div class="hp-banner" id="hp-banner" style="display:none">
@@ -1075,8 +1081,8 @@
       </div>
       <header>
         <div class="lang-toggle" role="group" aria-label="言語 / Language">
-          <button type="button" id="lang-btn-ja" aria-pressed="true">日本語</button>
-          <button type="button" id="lang-btn-en" aria-pressed="false">English</button>
+          <a id="lang-btn-ja" href="./" hreflang="ja" lang="ja" data-lang-switch="./" aria-pressed="true" aria-current="page">日本語</a>
+          <a id="lang-btn-en" href="en/" hreflang="en" lang="en" data-lang-switch="en/" aria-pressed="false">English</a>
         </div>
         <img class="hero-yawn" src="assets/hero-yawn-nose-ear.webp" width="1712" height="1232" data-i18n-alt="hero-alt" alt="あくびをするウォンバットのイラスト" />
         <p class="kicker">WOMBAT CHRONICLE — JAPAN</p>
@@ -2349,7 +2355,7 @@
       }
       function applyLang() {
         document.documentElement.lang = LANG === "en" ? "en" : "ja";
-        document.title = LANG === "en" ? "Wombat Chronicle — Japan" : "ウォンバット・クロニクル ― 日本版";
+        document.title = "「ウォンバット・クロニクル」 ― 日本に来たウォンバット全頭の年表"; /* language-url-title */
         var jb = document.getElementById("lang-btn-ja"), eb = document.getElementById("lang-btn-en");
         if (jb) jb.setAttribute("aria-pressed", LANG === "ja" ? "true" : "false");
         if (eb) eb.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
@@ -2396,8 +2402,14 @@
         applyLang();
         buildAll();
       }
-      document.getElementById("lang-btn-ja").addEventListener("click", function () { setLang("ja"); });
-      document.getElementById("lang-btn-en").addEventListener("click", function () { setLang("en"); });
+      /* language-url:start (generated; see generate-language-pages.py) */
+      document.querySelectorAll("[data-lang-switch]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          a.setAttribute("href", a.getAttribute("data-lang-switch") + location.search + location.hash);
+        });
+      });
+      applyLang();
+      /* language-url:end */
       buildAll();
       updateShareX();
 

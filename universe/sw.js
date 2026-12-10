@@ -1,9 +1,10 @@
-// Universe service worker. Cache version = md5(index.html)[0:8]; regenerate on sync.
+// Universe service worker. Cache version = md5(index.html + NUL + en/index.html)[0:8];
+// regenerate on sync (generate-language-pages.py does it when sw.js is beside the copy).
 // On sync, change only CACHE below. CACHE_PREFIX must stay version-free:
 // putting the version in it is what once stopped old caches from being deleted.
 const CACHE_PREFIX = 'wombat-universe-';
-const CACHE = 'wombat-universe-e9c9cba3';
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'wombat-universe-63e4ae6c';
+const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './en/', './en/index.html'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -35,19 +36,26 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   const scope = new URL(self.registration.scope).pathname;
   if (!url.pathname.startsWith(scope)) return;
-  const isDocument = url.pathname === scope || url.pathname === scope + 'index.html';
-  if (e.request.mode === 'navigate' && !isDocument) return;
+  // Japanese and English documents share this scope and cache, but never
+  // each other's cache entry: each URL maps to its own document key.
+  const documents = {};
+  documents[scope] = './index.html';
+  documents[scope + 'index.html'] = './index.html';
+  documents[scope + 'en/'] = './en/index.html';
+  documents[scope + 'en/index.html'] = './en/index.html';
+  const documentKey = documents[url.pathname];
+  if (e.request.mode === 'navigate' && !documentKey) return;
   // Read and write this version's cache only: caches.match() would also search
   // the sibling pages' caches and any old version still on the device.
-  if (isDocument) {
+  if (documentKey) {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {
         const r = await fetch(e.request);
-        if (isCacheable(r)) e.waitUntil(cache.put('./index.html', r.clone()).catch(() => {}));
+        if (isCacheable(r)) e.waitUntil(cache.put(documentKey, r.clone()).catch(() => {}));
         return r;
       } catch (err) {
-        const hit = await cache.match('./index.html');
+        const hit = await cache.match(documentKey);
         if (hit) return hit;
         throw err;
       }

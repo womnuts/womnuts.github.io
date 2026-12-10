@@ -8,11 +8,16 @@
     <link rel="icon" href="data:," />
     <title>ウォンバット・ユニヴァース ― ポケットから世界へ</title>
 <link rel="canonical" href="https://womnuts.com/universe/">
+<link rel="alternate" hreflang="ja" href="https://womnuts.com/universe/">
+<link rel="alternate" hreflang="en" href="https://womnuts.com/universe/en/">
+<link rel="alternate" hreflang="x-default" href="https://womnuts.com/universe/">
 <meta name="description" content="オーストラリアのウォンバット3種と進化、世界各地の飼育、守る人たちや文化までまとめた非公式ファンサイトです。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://womnuts.com/universe/">
 <meta property="og:title" content="ウォンバット・ユニヴァース ― ポケットから世界へ">
 <meta property="og:description" content="オーストラリアのウォンバット3種と進化、世界各地の飼育、守る人たちや文化までまとめた非公式ファンサイトです。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://womnuts.com/universe/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -278,10 +283,10 @@
 
       /* ---------- language toggle ---------- */
       .lang-toggle{display:flex;justify-content:flex-end;margin:0 0 20px}
-      .lang-toggle button{cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:5px 16px;min-height:2rem;background:transparent;color:var(--hero-ink);border:1px solid var(--gold)}
-      .lang-toggle button:first-child{border-radius:999px 0 0 999px;border-right:none}
-      .lang-toggle button:last-child{border-radius:0 999px 999px 0}
-      .lang-toggle button[aria-pressed="true"]{background:var(--gold);color:#14273f;border-color:var(--gold)}
+      .lang-toggle :is(button, a){cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:5px 16px;min-height:2rem;background:transparent;color:var(--hero-ink);border:1px solid var(--gold)}
+      .lang-toggle :is(button, a):first-child{border-radius:999px 0 0 999px;border-right:none}
+      .lang-toggle :is(button, a):last-child{border-radius:0 999px 999px 0}
+      .lang-toggle :is(button, a)[aria-pressed="true"]{background:var(--gold);color:#14273f;border-color:var(--gold)}
 
       footer{margin-top:56px;background:var(--forest-deep);color:#ccd6e4;padding:36px 0 44px;font-size:13.5px;line-height:1.9;border-top:6px double var(--gold)}
       footer h3{color:#ffffff;font-size:16px;margin:0 0 8px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900}
@@ -334,6 +339,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ウォンバット・ユニヴァース">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<style>/* language-url */ .lang-toggle a{text-decoration:none;display:inline-flex;align-items:center}</style>
 </head>
   <body>
     <div class="hp-banner" id="hp-banner" style="display:none">
@@ -353,8 +359,8 @@
     <header class="hero">
       <div class="wrap hero-body">
         <div class="lang-toggle" role="group" aria-label="言語 / Language">
-          <button type="button" id="lang-btn-ja" aria-pressed="true">日本語</button>
-          <button type="button" id="lang-btn-en" aria-pressed="false">English</button>
+          <a id="lang-btn-ja" href="./" hreflang="ja" lang="ja" data-lang-switch="./" aria-pressed="true" aria-current="page">日本語</a>
+          <a id="lang-btn-en" href="en/" hreflang="en" lang="en" data-lang-switch="en/" aria-pressed="false">English</a>
         </div>
         <p class="series">WOMBAT UNIVERSE</p>
         <h1 data-i18n="h1">ウォンバット・ユニヴァース</h1>
@@ -1871,7 +1877,7 @@
         function applyLang(){
           document.documentElement.lang = LANG === "en" ? "en" : "ja";
           updateShare();
-          document.title = LANG === "en" ? EN_TITLE : JA_TITLE;
+          document.title = "ウォンバット・ユニヴァース ― ポケットから世界へ"; /* language-url-title */
           var jb = document.getElementById("lang-btn-ja"), eb = document.getElementById("lang-btn-en");
           if(jb) jb.setAttribute("aria-pressed", LANG === "ja" ? "true" : "false");
           if(eb) eb.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
@@ -1884,8 +1890,14 @@
           document.querySelectorAll("[data-i18n-title]").forEach(function(el){ swapAttr(el, "title", el.getAttribute("data-i18n-title")); });
         }
         function setLang(l){ if(LANG === l) return; LANG = l; applyLang(); }
-        document.getElementById("lang-btn-ja").addEventListener("click", function(){ setLang("ja"); });
-        document.getElementById("lang-btn-en").addEventListener("click", function(){ setLang("en"); });
+        /* language-url:start (generated; see generate-language-pages.py) */
+        document.querySelectorAll("[data-lang-switch]").forEach(function (a) {
+          a.addEventListener("click", function () {
+            a.setAttribute("href", a.getAttribute("data-lang-switch") + location.search + location.hash);
+          });
+        });
+        applyLang();
+        /* language-url:end */
         updateShare();
         var copyBtn = document.getElementById("share-copy");
         if(copyBtn){
