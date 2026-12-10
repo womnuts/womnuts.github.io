@@ -1127,7 +1127,7 @@
           </div>
         </details>
         <figure class="poster-fig">
-          <button type="button" class="poster-thumb" id="poster-open" aria-haspopup="dialog"><img data-i18n-alt="poster-alt" src="assets/timeline-poster.png" width="3000" height="5666" alt="日本に来たウォンバットたち年表の全体図。1900年から2026年まで、全56頭を園ごとに並べ、出身地の色で在園期間の帯を示した図。番号は生年順、斜線は日付が推定の部分、ウォレスは2018年の移動で東山と茶臼山の2行に分かれ、飼育中の6頭には「飼育中」の表示がある。" /><span class="poster-zoom-hint" data-i18n="poster-zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>タップで拡大</span></button>
+          <button type="button" class="poster-thumb" id="poster-open" aria-haspopup="dialog"><img data-i18n-alt="poster-alt" src="assets/timeline-poster.webp" width="3000" height="5666" alt="日本に来たウォンバットたち年表の全体図。1900年から2026年まで、全56頭を園ごとに並べ、出身地の色で在園期間の帯を示した図。番号は生年順、斜線は日付が推定の部分、ウォレスは2018年の移動で東山と茶臼山の2行に分かれ、飼育中の6頭には「飼育中」の表示がある。" /><span class="poster-zoom-hint" data-i18n="poster-zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>タップで拡大</span></button>
         </figure>
 <div class="visually-hidden">
   <div lang="ja">
@@ -1687,7 +1687,7 @@
         <button type="button" class="lb-close" id="lb-close" data-i18n="lb-close">閉じる</button>
       </div>
       <div class="lb-stage" id="lb-stage">
-        <img id="lb-img" src="assets/timeline-poster.png" width="3000" height="5666" alt="" draggable="false" />
+        <img id="lb-img" src="assets/timeline-poster.webp" width="3000" height="5666" alt="" draggable="false" />
       </div>
     </div>
 
@@ -2367,14 +2367,14 @@
         document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { swapAttr(el, "alt", el.getAttribute("data-i18n-alt")); });
         document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { swapAttr(el, "aria-label", el.getAttribute("data-i18n-aria")); });
         document.querySelectorAll("[data-i18n-title]").forEach(function (el) { swapAttr(el, "title", el.getAttribute("data-i18n-title")); });
-        var posterSrc = LANG === "en" ? "assets/timeline-poster-en.png" : "assets/timeline-poster.png";
+        var posterSrc = LANG === "en" ? "assets/timeline-poster-en.webp" : "assets/timeline-poster.webp";
         var posterThumb = document.querySelector("#poster-open img");
         if (posterThumb) posterThumb.setAttribute("src", posterSrc);
         var lbImgEl = document.getElementById("lb-img");
         if (lbImgEl) lbImgEl.setAttribute("src", posterSrc);
         var posterSave = document.querySelector(".poster-save");
         if (posterSave) {
-          posterSave.setAttribute("href", posterSrc);
+          posterSave.setAttribute("href", LANG === "en" ? "assets/timeline-poster-en.png" : "assets/timeline-poster.png");
           posterSave.setAttribute("download", LANG === "en" ? "wombat-timeline-en.png" : "wombat-timeline.png");
         }
         updateShareX();

@@ -2,11 +2,11 @@
 // On sync, change only CACHE below. CACHE_PREFIX must stay version-free:
 // putting the version in it is what once stopped old caches from being deleted.
 const CACHE_PREFIX = 'wombat-chronicle-';
-const CACHE = 'wombat-chronicle-fe74ce9c';
+const CACHE = 'wombat-chronicle-10a72cec';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './assets/accordion-icon-closed.webp', './assets/accordion-icon-open.webp',
   './assets/accordion-icon-closed-feather.webp', './assets/accordion-icon-open-feather.webp',
-  './assets/hero-yawn-nose-ear.webp', './assets/timeline-poster.png'];
+  './assets/hero-yawn-nose-ear.webp', './assets/timeline-poster.webp'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
