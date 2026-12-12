@@ -66,25 +66,9 @@
       .hp-banner a{font-weight:900;color:var(--ochre);text-decoration:none;border-bottom:1.5px solid var(--ochre);padding-bottom:1px;white-space:nowrap}
       .hp-banner a::after{content:"↗";font-size:11px;margin-left:3px}
 
-      /* ---------- Hero ---------- */
-      .hero{background-color:var(--forest-deep);background-image:linear-gradient(rgba(227,184,98,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(227,184,98,.06) 1px,transparent 1px);background-size:44px 44px,44px 44px;background-position:0 0,0 0;background-repeat:repeat,repeat;color:var(--hero-ink);padding:0 0 56px;border-bottom:6px double var(--gold)}
-      .hero-body{padding-top:52px}
-      .hero .series{font-size:14px;letter-spacing:.3em;font-weight:900;color:var(--gold-bright);margin:0 0 16px}
       h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(24px,calc((100vw - 40px) / 12.3),80px);line-height:1.18;letter-spacing:0;margin:0 0 10px;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;text-shadow:0 3px 14px rgba(0,0,0,.4)}
       h1::after{content:"";display:block;width:92px;height:6px;background:var(--gold);border-radius:3px;margin-top:18px}
-      .tagline{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(20px,3.4vw,32px);letter-spacing:.14em;color:var(--gold-bright);margin:8px 0 22px}
-      .lead{font-size:clamp(15px,2.6vw,18px);line-height:2;max-width:46em;margin:0}
-      .credit{margin-top:14px;font-size:13px;color:#b9c6da}
       .fan-note{margin:0 0 16px;font-size:12.5px;line-height:1.7;color:#a3b4cb}
-
-      /* ---------- TOC ---------- */
-      nav.toc{background:var(--surface);border-bottom:1px solid var(--line)}
-      nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 4px;padding-top:8px;padding-bottom:8px}
-      nav.toc a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
-      nav.toc a:hover{background:var(--surface2)}
-      nav.toc a.active{background:var(--forest);color:#ffffff}
-      nav.toc a .no{color:var(--ochre);margin-right:5px;font-size:11px}
-      nav.toc a.active .no{color:var(--gold-bright)}
 
       /* ---------- Sections ---------- */
       section{padding:52px 0 8px}
@@ -222,7 +206,6 @@
       .eco.human .rel{color:var(--gold-bright);border-color:var(--gold-bright)}
       .eco.human .extlink{color:var(--gold-bright);border-bottom-color:rgba(227,184,98,.55)}
 
-
       /* external source links */
       .extlink{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ochre);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
       .extlink:hover{border-bottom-color:var(--ochre)}
@@ -235,61 +218,10 @@
       .morelinks{margin-top:16px;font-size:13px;color:var(--ink-soft)}
       .morelinks a{font-weight:700}
 
-      /* ---------- Chapters & subsections (5-chapter layout) ---------- */
-      .chapter-head{background:var(--forest-deep);color:var(--hero-ink);border-radius:var(--radius);border:1px solid var(--gold);border-top:5px solid var(--gold);padding:26px 28px;margin-top:64px}
-      .chapter-head.first{margin-top:36px}
-      .chapter-head .ch-label{display:inline-block;font-size:13px;letter-spacing:.16em;font-weight:900;color:var(--gold-bright);border:1.5px solid var(--gold-bright);border-radius:999px;padding:3px 16px;margin:0 0 12px}
-      .chapter-head h2{color:var(--hero-ink);font-size:clamp(26px,5vw,36px);margin:0}
-      .chapter-head .ch-intro{margin:8px 0 0;font-size:15px;line-height:1.8;color:#ccd8e8;max-width:44em}
       .sub-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--forest);padding-bottom:10px;margin-bottom:26px}
-      .sub-head .sub-label{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--ochre);white-space:nowrap;border:1.5px solid var(--ochre);border-radius:999px;padding:2px 12px}
       .sub-head h3{font-family:"Shippori Mincho B1",serif;font-size:clamp(21px,4.2vw,28px);font-weight:800;margin:0;line-height:1.4}
       .sub-head p{margin:2px 0 0;color:var(--ink-soft);font-size:14px}
       section.subsec{padding:38px 0 8px}
-
-      /* ---------- TOC (chapters + subsections) ---------- */
-      nav.toc .wrap{display:block;padding-top:10px;padding-bottom:10px}
-      .toc-group{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:5px 0}
-      .toc-group + .toc-group{border-top:1px dashed var(--line)}
-      .toc-group a{white-space:nowrap}
-      nav.toc a.toc-ch{background:var(--surface2);font-weight:900}
-      nav.toc a.toc-sub{font-size:12.5px;font-weight:500;color:var(--ink-soft);padding:6px 10px;min-height:32px}
-      nav.toc a.toc-sub.active{background:var(--forest);color:#ffffff}
-      nav.toc a.toc-ch.active{background:var(--forest);color:#ffffff}
-      @media (max-width:760px){ .chapter-head{padding:22px 20px} }
-
-      /* ---------- Chapter tabs & pager (page-turning) ---------- */
-      .chapter[hidden]{display:none}
-      .ch-tabs{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
-      .ch-tabs .tabs-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}
-      .ch-tab{flex:1 1 150px;display:flex;flex-direction:column;align-items:flex-start;gap:0;background:transparent;border:1px solid transparent;border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ink);font-family:inherit;text-align:left;line-height:1.35}
-      .ch-tab .tab-no{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--ochre);border:1.5px solid var(--ochre);border-radius:999px;padding:0 9px;margin-bottom:3px}
-      .ch-tab .tab-title{font-size:13.5px;font-weight:700}
-      .ch-tab:hover{background:var(--surface2)}
-      .ch-tab.active{background:var(--forest);color:#ffffff}
-      .ch-tab.active .tab-no{color:var(--gold-bright);border-color:var(--gold-bright)}
-      .pager{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
-      .pager-btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--surface);border:1.5px solid var(--moss);border-radius:12px;padding:10px 20px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:15px;font-weight:900;line-height:1.45;text-align:left}
-      .pager-btn .to{font-size:12px;font-weight:700;color:var(--ink-soft)}
-      .pager-btn:hover{background:var(--surface2)}
-      .pager-btn.next{margin-left:auto;align-items:flex-end;text-align:right;background:var(--ochre);border-color:var(--ochre);color:#fff}
-      .pager-btn.next .to{color:rgba(255,255,255,.88)}
-      .pager-btn.next:hover{filter:brightness(1.08);background:var(--ochre)}
-      @media (max-width:760px){
-        .ch-tab{flex-basis:calc(50% - 6px)}
-        .pager-btn{flex:1 1 100%}
-        .pager-btn.next{margin-left:0}
-      }
-      /* keep hash targets clear of the sticky chapter tabs; JS refines
-         --ch-tabs-h to the measured height, the fallbacks cover the
-         one-row layout and the two-row layouts (narrow and wide) */
-      .chapter-head,section.subsec{scroll-margin-top:calc(var(--ch-tabs-h,96px) + 8px)}
-      @media (max-width:760px){
-        .chapter-head,section.subsec{scroll-margin-top:calc(var(--ch-tabs-h,176px) + 8px)}
-      }
-      @media (min-width:1024px){
-        .chapter-head,section.subsec{scroll-margin-top:calc(var(--ch-tabs-h,140px) + 8px)}
-      }
 
       /* ---------- language toggle ---------- */
       .lang-toggle{display:flex;justify-content:flex-end;margin:0 0 20px}
@@ -298,8 +230,7 @@
       .lang-toggle :is(button, a):last-child{border-radius:0 999px 999px 0}
       .lang-toggle :is(button, a)[aria-pressed="true"]{background:var(--gold);color:#14273f;border-color:var(--gold)}
 
-
-      /* ---------- Chapter 1 expansion: body, wild places, history, register ---------- */
+      /* ---------- Body, wild places, history, register ---------- */
       .expansion-grid .eco h4{margin-bottom:8px}
       .source-row{display:flex;flex-wrap:wrap;gap:3px 14px;margin:10px 0 0;font-size:12.5px;line-height:1.65}
       .source-row .extlink{margin:0}
@@ -376,8 +307,6 @@
       /* ---------- Desktop (wide screens only) ---------- */
       @media (min-width:1024px){
         .wrap{max-width:1080px}
-        .ch-tabs .tabs-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-        .ch-tab{flex:none}
         .eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       }
 
@@ -393,6 +322,91 @@
         .tl-item{grid-template-columns:84px 1fr}
         section{padding-top:40px}
       }
+
+      /* ---------- One path + reference shelves ---------- */
+      html{scroll-padding-top:84px}
+      .scene-head,section.subsec,.shelf-head,.map,.sub-head{scroll-margin-top:84px}
+      .top{background-color:var(--forest-deep);background-image:linear-gradient(rgba(227,184,98,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(227,184,98,.06) 1px,transparent 1px);background-size:26px 26px;color:var(--hero-ink);border-bottom:4px solid var(--gold);padding:26px 0 22px}
+      .top-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 12px}
+      .top-eyebrow{font-size:12px;font-weight:900;letter-spacing:.28em;color:var(--gold-bright);margin:0}
+      .top .lang-toggle{margin:0}
+      .top h1{font-size:clamp(24px,5.4vw,40px);line-height:1.3;margin:0;white-space:normal}
+      .top h1::after{margin-top:12px}
+      .top-sub{margin:12px 0 0;font-size:15px;line-height:1.85;color:#ccd8e8;max-width:46em}
+      .top .fan-note{margin:12px 0 0}
+      .top .share-row{margin:14px 0 0}
+
+      .waynav{position:sticky;top:0;z-index:60;background:var(--forest-deep);border-bottom:1px solid var(--gold)}
+      .waynav-row{display:flex;align-items:stretch;gap:2px;padding-top:6px;padding-bottom:6px}
+      .waynav a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;min-height:38px;padding:4px 6px;border-radius:8px;color:#b9c7da;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.35;text-align:center}
+      .waynav a:hover{color:#fff;background:rgba(227,184,98,.12)}
+      .waynav a[aria-current="true"]{color:var(--forest-deep);background:var(--gold-bright);font-weight:900}
+      .waynav .nav-full{display:none}
+      @media (min-width:900px){ .waynav .nav-full{display:inline} .waynav .nav-short{display:none} .waynav a{font-size:12px} }
+      @media (max-width:640px){ .waynav a{font-size:11.5px;padding:4px 2px} }
+      .progress{height:3px;background:rgba(227,184,98,.18)}
+      .progress span{display:block;height:100%;width:0;background:var(--gold-bright)}
+
+      .map{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:26px;padding:0}
+      @media (max-width:820px){ .map{grid-template-columns:1fr} }
+      .map-path,.map-shelf{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px 14px}
+      .map-shelf{background:var(--ochre-soft)}
+      @media (prefers-color-scheme: dark){ .map-shelf{background:var(--surface2)} }
+      .map-h{font-family:"Shippori Mincho B1",serif;font-size:21px;font-weight:800;margin:0;line-height:1.4}
+      .map-lead{margin:3px 0 14px;font-size:13.5px;color:var(--ink-soft)}
+      .way-list{list-style:none;margin:0;padding:0;position:relative}
+      .way-list::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:2px;background:var(--line)}
+      .way-list li{position:relative}
+      .way-list a{display:flex;gap:14px;align-items:flex-start;padding:9px 6px 9px 0;min-height:44px;text-decoration:none;color:var(--ink);border-radius:8px}
+      .way-list a:hover{background:var(--surface2)}
+      .way-dot{flex:none;width:32px;height:32px;border-radius:50%;background:var(--forest);color:var(--gold-bright);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;position:relative;z-index:1;margin-top:2px}
+      .way-text strong{display:block;font-family:"Shippori Mincho B1",serif;font-size:16.5px;line-height:1.5}
+      .way-text span{display:block;font-size:13px;line-height:1.65;color:var(--ink-soft)}
+      .shelf-list{list-style:none;margin:0;padding:0}
+      .shelf-list li{border-top:1px dashed var(--line)}
+      .shelf-list li:first-child{border-top:none}
+      .shelf-list a{display:block;padding:8px 6px;min-height:40px;text-decoration:none;color:var(--ink);border-radius:8px}
+      .shelf-list a:hover{background:var(--surface)}
+      .shelf-list strong{font-size:14.5px}
+      .shelf-list span{display:block;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+      .threads{margin:22px 0 0;font-size:14.5px;line-height:1.9;max-width:52em;color:var(--ink)}
+      .threads strong{color:var(--clay)}
+      @media (prefers-color-scheme: dark){ .threads strong{color:var(--gold-bright)} }
+
+      .scene-head{display:flex;gap:18px;align-items:flex-start;background:var(--forest-deep);color:var(--hero-ink);border-radius:var(--radius);border:1px solid var(--gold);border-top:5px solid var(--gold);padding:28px;margin-top:72px}
+      .scene-dot{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold-bright);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:20px;margin-top:2px}
+      .scene-head h2{font-family:"Shippori Mincho B1",serif;color:var(--hero-ink);font-size:clamp(24px,4.6vw,34px);font-weight:800;line-height:1.4;margin:0}
+      .scene-head p{margin:8px 0 0;font-size:14.5px;line-height:1.85;color:#ccd8e8;max-width:44em}
+      @media (max-width:640px){ .scene-head{padding:22px 18px;gap:13px;margin-top:56px} .scene-dot{width:38px;height:38px;font-size:17px} }
+
+      .bridge{max-width:46em;margin:34px 0 0;font-size:15px;line-height:1.95;color:var(--ink-soft)}
+      section.subsec>p{max-width:48em}
+      .shelf-pointer{margin-top:18px;font-size:14px;line-height:1.85;color:var(--ink-soft);max-width:48em}
+      .shelf-pointer a{font-weight:900}
+      .also-known{font-size:.72em;font-weight:700;color:var(--ink-soft);margin-left:4px}
+
+      .entrance-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+      .entrance-row.one{grid-template-columns:1fr;max-width:640px}
+      @media (max-width:700px){ .entrance-row{grid-template-columns:1fr} }
+      .shelf-entrance{display:block;background:var(--ochre-soft);border:1.5px dashed var(--ochre);border-radius:var(--radius);padding:18px 20px;text-decoration:none;color:var(--ink)}
+      @media (prefers-color-scheme: dark){ .shelf-entrance{background:var(--surface2)} }
+      .shelf-entrance:hover{border-style:solid}
+      .se-kicker{display:block;font-size:11.5px;font-weight:900;letter-spacing:.16em;color:var(--ochre);margin-bottom:4px}
+      .shelf-entrance strong{display:block;font-family:"Shippori Mincho B1",serif;font-size:18px;line-height:1.5}
+      .se-text{display:block;margin-top:5px;font-size:13.5px;line-height:1.75;color:var(--ink-soft)}
+      .se-go{display:inline-block;margin-top:10px;font-size:13px;font-weight:900;color:var(--ochre)}
+
+      .closing{margin-top:64px;padding:34px 6px 6px;border-top:3px double var(--gold);max-width:44em}
+      .closing p{font-family:"Shippori Mincho B1",serif;font-size:17px;line-height:2.05;margin:0 0 14px}
+
+      .shelf-head{margin-top:80px;background:var(--surface2);border:1px solid var(--line);border-top:5px solid var(--moss);border-radius:var(--radius);padding:26px 28px}
+      .shelf-head h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(24px,4.6vw,32px);font-weight:800;margin:0;line-height:1.4}
+      .shelf-head p{margin:8px 0 0;font-size:14.5px;line-height:1.85;color:var(--ink-soft);max-width:46em}
+      @media (max-width:640px){ .shelf-head{padding:22px 18px} }
+      .back-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 6px;padding-top:14px;border-top:1px dashed var(--line)}
+      .back-row a{display:inline-flex;align-items:center;min-height:36px;font-size:13.5px;font-weight:900;text-decoration:none;color:var(--ochre)}
+      .index-decl{max-width:48em}
+    
     </style>
   <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1f3350">
@@ -419,8 +433,10 @@
         }
       })();
     </script>
-    <header class="hero">
-      <div class="wrap hero-body">
+    <header class="top">
+      <div class="wrap">
+        <div class="top-bar">
+          <p class="top-eyebrow">WOMBAT UNIVERSE</p>
         <div class="page-top-links">
           <a class="sister-link" href="/chronicle/">クロニクルへ</a>
           <div class="lang-toggle" role="group" aria-label="言語 / Language">
@@ -428,8 +444,9 @@
           <a id="lang-btn-en" href="en/" hreflang="en" lang="en" data-lang-switch="en/" aria-pressed="false">English</a>
           </div>
         </div>
-        <p class="series">WOMBAT UNIVERSE</p>
+        </div>
         <h1 data-i18n="h1">ウォンバット・ユニヴァース</h1>
+        <p class="top-sub" data-i18n="lead">ポケットから世界へ ― 動物そのものから始めて、野生、世界の園、名前のある個体、そして人の文化までを一本の道でたどる。表や目録は、道の後ろの資料棚にまとめた。</p>
         <p class="fan-note" data-i18n="fan-note">このページは、ウォンバットを愛する個人が運営する非公式のファンサイトです。関係団体の承認は得ておりません。</p>
         <div class="share-row">
           <div class="share-tiles">
@@ -440,66 +457,34 @@
             <button type="button" class="share-btn share-btn-copy" id="share-copy" aria-label="リンクをコピー" title="リンクをコピー" data-i18n-aria="share-copy" data-i18n-title="share-copy"><svg class="share-ico share-ico-link" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><svg class="share-ico share-ico-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
           </div>
         </div>
-        <p class="tagline" data-i18n="tagline">ポケットから世界へ</p>
-        <p class="lead" data-i18n="lead">本国オーストラリアの3種の今、世界へ渡ったウォンバットたち、彼らを守る人たち、そして200年続くファンの文化をまとめた総合ポータル。</p>
       </div>
     </header>
 
-    <nav class="ch-tabs" aria-label="章" data-i18n-aria="tabs-aria">
-      <div class="wrap tabs-row">
-        <button type="button" class="ch-tab" data-go="1"><span class="tab-no" data-i18n="ch1-label">第1章</span><span class="tab-title" data-i18n="tab1-title">動物としてのウォンバット</span></button>
-        <button type="button" class="ch-tab" data-go="2"><span class="tab-no" data-i18n="ch2-label">第2章</span><span class="tab-title" data-i18n="tab2-title">ウォンバットと生きる人々</span></button>
-        <button type="button" class="ch-tab" data-go="3"><span class="tab-no" data-i18n="ch3-label">第3章</span><span class="tab-title" data-i18n="tab3-title">文化の中のウォンバット</span></button>
-        <button type="button" class="ch-tab" data-go="4"><span class="tab-no" data-i18n="ch4-label">第4章</span><span class="tab-title" data-i18n="tab4-title">ウォンバットから広がる学び</span></button>
-      </div>
-    </nav>
-
-        <nav class="toc" aria-label="目次" data-i18n-aria="toc-aria">
-      <div class="wrap">
-        <div class="toc-group">
-          <a class="toc-ch" href="#ch1" data-i18n="toc-ch1">第1章 動物としてのウォンバット</a>
-          <a class="toc-sub" href="#australia" data-i18n="toc-australia">本国3種とキタケバナの回復</a>
-          <a class="toc-sub" href="#evolution" data-i18n="toc-evolution">進化と親戚たち</a>
-          <a class="toc-sub" href="#body-life" data-i18n="toc-body-life">体と暮らし</a>
-          <a class="toc-sub" href="#wild-places" data-i18n="toc-wild-places">野生に会える場所</a>
-          <a class="toc-sub" href="#ecology" data-i18n="toc-ecology">生態系のつながり</a>
-          <a class="toc-sub" href="#wild-death" data-i18n="toc-wild-death">野生の死因</a>
-          <a class="toc-sub" href="#world" data-i18n="toc-world">世界の飼育の地図</a>
-          <a class="toc-sub" href="#global-history" data-i18n="toc-global-history">世界へ渡った歴史</a>
-          <a class="toc-sub" href="#world-individuals" data-i18n="toc-world-individuals">名前でたどる世界のウォンバット</a>
-        </div>
-        <div class="toc-group">
-          <a class="toc-ch" href="#ch2" data-i18n="toc-ch2">第2章 ウォンバットと生きる人々</a>
-          <a class="toc-sub" href="#famous" data-i18n="toc-famous">有名なウォンバットたち</a>
-          <a class="toc-sub" href="#protectors" data-i18n="toc-protectors">守る人たち</a>
-          <a class="toc-sub" href="#causes-of-death" data-i18n="toc-causes">飼育下の死因</a>
-        </div>
-        <div class="toc-group">
-          <a class="toc-ch" href="#ch3" data-i18n="toc-ch3">第3章 文化の中のウォンバット</a>
-          <a class="toc-sub" href="#tradition" data-i18n="toc-tradition">伝承と物語</a>
-          <a class="toc-sub" href="#fan-culture" data-i18n="toc-fan-culture">ファンと人の文化</a>
-          <a class="toc-sub" href="#works" data-i18n="toc-works">作品になったウォンバット</a>
-          <a class="toc-sub" href="#objects-town" data-i18n="toc-objects">モノとまちに残るウォンバット</a>
-        </div>
-        <div class="toc-group">
-          <a class="toc-ch" href="#ch4" data-i18n="toc-ch4">第4章 ウォンバットから広がる学び</a>
-          <a class="toc-sub" href="#lens" data-i18n="toc-lens">分野の入口</a>
-          <a class="toc-sub" href="#education" data-i18n="toc-education">教育の現場</a>
-        </div>
-      </div>
+    <nav class="waynav" aria-label="現在地" data-i18n-aria="nav-aria">
+      <div class="wrap waynav-row"><a href="#scene-animal" data-nav="scene-animal" data-i18n="nav-animal"><span class="nav-short">動物</span><span class="nav-full">どんな動物か</span></a><a href="#scene-wild" data-nav="scene-wild" data-i18n="nav-wild"><span class="nav-short">野生</span><span class="nav-full">野生ではどう生きるか</span></a><a href="#scene-world" data-nav="scene-world" data-i18n="nav-world"><span class="nav-short">世界</span><span class="nav-full">なぜ世界の園にこんなに少ないのか</span></a><a href="#scene-names" data-nav="scene-names" data-i18n="nav-names"><span class="nav-short">名前</span><span class="nav-full">名前のある個体と、守る人たち</span></a><a href="#scene-culture" data-nav="scene-culture" data-i18n="nav-culture"><span class="nav-short">文化</span><span class="nav-full">人はどう愛してきたか</span></a><a href="#shelf" data-nav="shelf" data-i18n="nav-shelf"><span class="nav-short">資料棚</span><span class="nav-full">資料棚</span></a></div>
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
     </nav>
 
     <main class="wrap">
 
-      <div class="chapter" data-ch="1">
-      <div class="chapter-head first" id="ch1">
-        <p class="ch-label" data-i18n="ch1-label">第1章</p>
-        <h2 data-i18n="ch1-h2">動物としてのウォンバット</h2>
-        <p class="ch-intro" data-i18n="ch1-intro">本国の3種の今と、世界へ渡った仲間たちの地図。まずは動物そのものから。</p>
-      </div>
+      <section class="map" id="map" aria-label="全体の地図" data-i18n-aria="map-aria">
+        <div class="map-path">
+          <h2 class="map-h" data-i18n="map-path-h">一本道</h2>
+          <p class="map-lead" data-i18n="map-path-lead">上から順に読めるように並べてある。途中の目印から入ってもかまわない。</p>
+          <ol class="way-list"><li><a href="#scene-animal" data-i18n="map-path-1"><span class="way-dot" aria-hidden="true">1</span><span class="way-text"><strong>どんな動物か</strong><span>3種の今、遠い親戚たち、そして穴と省エネの体。</span></span></a></li><li><a href="#scene-wild" data-i18n="map-path-2"><span class="way-dot" aria-hidden="true">2</span><span class="way-text"><strong>野生ではどう生きるか</strong><span>巣穴を介してつながる生き物たちと、命を奪うもの。</span></span></a></li><li><a href="#scene-world" data-i18n="map-path-3"><span class="way-dot" aria-hidden="true">3</span><span class="way-text"><strong>なぜ世界の園にこんなに少ないのか</strong><span>いまの小さな地図と、それができた200年あまり。</span></span></a></li><li><a href="#scene-names" data-i18n="map-path-4"><span class="way-dot" aria-hidden="true">4</span><span class="way-text"><strong>名前のある個体と、守る人たち</strong><span>家系の糸、よく知られた顔、世話をする人たち、最期の記録。</span></span></a></li><li><a href="#scene-culture" data-i18n="map-path-5"><span class="way-dot" aria-hidden="true">5</span><span class="way-text"><strong>人はどう愛してきたか</strong><span>先住民の言葉と伝承から、画家とファンの文化まで。</span></span></a></li></ol>
+        </div>
+        <div class="map-shelf">
+          <h2 class="map-h" data-i18n="map-shelf-h">資料棚</h2>
+          <p class="map-lead" data-i18n="map-shelf-lead">通読しなくていいもの。必要なときに引くための棚。</p>
+          <ul class="shelf-list"><li><a href="#wild-places" data-i18n="map-shelf-wild-places"><strong>野生に会える場所</strong><span>8か所と、近づき方の礼儀</span></a></li><li><a href="#register" data-i18n="map-shelf-register"><strong>名前で引く個体表</strong><span>地域別・確認時点つき</span></a></li><li><a href="#timeline" data-i18n="map-shelf-timeline"><strong>世界へ渡った年表</strong><span>1803年から2023年まで</span></a></li><li><a href="#works" data-i18n="map-shelf-works"><strong>作品になったウォンバット</strong><span>本・映像・音楽の目録</span></a></li><li><a href="#objects-town" data-i18n="map-shelf-objects"><strong>モノとまちに残るウォンバット</strong><span>工芸・博物館・グッズ・標識</span></a></li><li><a href="#lens" data-i18n="map-shelf-lens"><strong>分野の入口</strong><span>学問への索引</span></a></li><li><a href="#education" data-i18n="map-shelf-education"><strong>教育の現場</strong><span>教室・博物館・動物園</span></a></li></ul>
+        </div>
+      </section>
+      <p class="threads" data-i18n="threads">読み始める前に、糸を2本だけ示しておく。<strong>キタケバナウォンバット</strong>と、<strong>日本――とりわけ五月山と池田</strong>は、この道のあちこちで何度も戻ってくる。野生でも、世界の園でも、文化でも顔を出すのは散らかりではなく、このページを通して張られた糸である。日本の個体一頭ずつの詳しい歴史は、クロニクルの領分に譲る。</p>
+
+      <div class="scene-head" id="scene-animal"><span class="scene-dot" aria-hidden="true">1</span><div><h2 data-i18n="scene-animal-h">どんな動物か</h2><p data-i18n="scene-animal-p">まずは動物そのものから。いま生きている3種の明暗を見て、系譜をさかのぼり、それから体の設計へ降りていく。</p></div></div>
 
       <section class="subsec" id="australia">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="aus-h">本国3種とキタケバナの回復</h3><p data-i18n="aus-sub">ウォンバットは3種だけ。その3種の明暗が、いま大きく分かれている。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="aus-h">本国3種とキタケバナの回復</h3><p data-i18n="aus-sub">ウォンバットは3種だけ。その3種の明暗が、いま大きく分かれている。</p></div></div>
 
         <div class="species">
           <article class="sp">
@@ -552,8 +537,10 @@
         </div>
       </section>
 
+      <p class="bridge" data-i18n="bridge-evolution">3種の「いま」が分かったところで、時間の物差しを一気に伸ばす。この動物の親戚たちは、思ったより大きく、思ったより多く消えている。</p>
+
       <section class="subsec" id="evolution">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="evo-h">進化と親戚たち</h3><p data-i18n="evo-sub">一番近い生きている親戚はコアラ。だが系譜をたどれば、そこには巨大な絶滅動物たちが並んでいる。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="evo-h">進化と親戚たち</h3><p data-i18n="evo-sub">一番近い生きている親戚はコアラ。だが系譜をたどれば、そこには巨大な絶滅動物たちが並んでいる。</p></div></div>
 
         <p data-i18n="evo-p1">ウォンバットに一番近い、いま生きている親戚は<strong>コアラ</strong>である。ウォンバット科とコアラ科は姉妹群で、2つを合わせて<strong>ウォンバット形亜目</strong>を作る。カンガルー類とポッサム類も同じ双前歯目の仲間だが、こちらは亜目の中の別の枝に分かれている。ウォンバットとコアラが分かれた時期は、分子による推定で<strong>約3500万〜4000万年前</strong>と幅がある。</p>
 
@@ -607,40 +594,31 @@
         <div class="note" data-i18n="evo-note"><b>見た目で呼ばれた名前と、取り違え注意。</b>ヨーロッパの入植者はウォンバットを<strong>「アナグマ」</strong>と呼び、百科事典 <strong>Britannica</strong> は<strong>ウッドチャック（マーモット類）</strong>になぞらえて紹介する。いずれも姿かたちからの類推で、実際の親戚ではない。また「木登りするウォンバットの親戚」として語られるのは、ウォンバット科ではなく<strong>ニンバドン</strong>の話である。名前の似た話の取り違えに注意したい。</div>
       </section>
 
+      <p class="bridge" data-i18n="bridge-body">系譜の話を、目の前の体に戻そう。大きな体で穴を掘り、栄養の乏しい草で生きるという無理を、ウォンバットはどう帳尻合わせしているのか。</p>
 
       <section class="subsec" id="body-life">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="body-life-h">体と暮らし ― 穴と省エネの設計</h3><p data-i18n="body-life-sub">大きな体で穴を掘り、栄養の乏しい草で生きる。その無理を、体と暮らしの両方で帳尻を合わせている。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="body-life-h">体と暮らし ― 穴と省エネの設計</h3><p data-i18n="body-life-sub">大きな体で穴を掘り、栄養の乏しい草で生きる。その無理を、体と暮らしの両方で帳尻を合わせている。</p></div></div>
         <div class="eco-grid expansion-grid">
           <article class="eco" data-i18n="body-life-1"><h4>89mの地下の家</h4><p>ミナミケバナのワーレンをカメラで調べた研究では、入口1つの単純な穴から<strong>全長89m・入口28か所</strong>の系まであった。深いトンネルは1日の温度変化こそ小さいが、平均温度は冬と夏で15.9℃違う。住人がいると空気も変わり、酸素16.3％・二酸化炭素3％まで達した記録がある。快適なだけの家ではなく、湿度と引き換えに息苦しさも引き受ける家である。</p><p class="source-row"><a class="extlink" href="https://www.cambridge.org/core/journals/journal-of-zoology/article/abs/warren-architecture-and-environment-of-the-southern-hairynosed-wombat-lasiorhinus-latifrons/2FE729F84A294F9379B96129D58F3E66" target="_blank" rel="noopener">出典：Shimmin et al. 2002（Journal of Zoology）</a></p></article>
           <article class="eco" data-i18n="body-life-2"><h4>掘るのは、とにかく高い買い物</h4><p>前脚の筋肉をコアラと定量的に比べると、一番の違いは肘にあった。ウォンバットは肘を力強く伸ばす側に重きがある。飼育下の統制実験では、ミナミケバナが50分で平均20〜30kg、ある個体は42kgの土を掘り出した。だから巣穴は使い捨てにしない。ヒメは同じ穴で1〜4日寝ては移り、1か所を平均2.2個体が使い回していた。</p><p class="source-row"><a class="extlink" href="https://academic.oup.com/zoolinnean/article/199/1/60/7197672" target="_blank" rel="noopener">出典：前肢筋の比較研究2023</a><a class="extlink" href="https://ielc.libguides.com/sdzg/factsheets/wombats/behavior" target="_blank" rel="noopener">出典：サンディエゴ動物園ファクトシート</a><span class="source-text">出典：Evans 2008（Wildlife Research）</span></p></article>
           <article class="eco" data-i18n="body-life-3"><h4>袋の中の、長い子ども時代</h4><p>妊娠は約3週間〜1か月と短いが、その後が長い。子はおおむね8〜10か月を後ろ向きの袋で過ごし、離乳は1歳前後（出典と種で幅がある）。小さく生んで、袋の中でゆっくり育てる。1頭に長い時間をかける繁殖だからこそ、干ばつで繁殖が止まる年の打撃は大きい。</p><p class="source-row"><a class="extlink" href="https://www.dcceew.gov.au/sites/default/files/env/pages/a117ced5-9a94-4586-afdb-1f333618e1e3/files/32-ind.pdf" target="_blank" rel="noopener">出典：豪州連邦『Fauna of Australia』</a><a class="extlink" href="https://wildlife.vic.gov.au/__data/assets/pdf_file/0013/114430/Common-Wombat_fact-sheet-April-2020.pdf" target="_blank" rel="noopener">出典：ビクトリア州ファクトシート</a></p></article>
           <article class="eco" data-i18n="body-life-4"><h4>草を2〜3日かけて搾る</h4><p>ウォンバットは有袋類で唯一、結腸で発酵させる動物で、結腸は消化管容量の約70％を占める。食べた粒子の平均滞留時間は研究条件により52〜75時間。伸び続ける歯で硬い草をすりつぶし、長い後腸と長い時間で、水と栄養を搾り取る。</p><p class="source-row"><a class="extlink" href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1F82B9A22500EF165A47F82C5DFD4A57/S0029665189000157a.pdf/div-class-title-nutrition-of-marsupial-herbivores-div.pdf" target="_blank" rel="noopener">出典：Hume 1989</a><a class="extlink" href="https://ielc.libguides.com/sdzg/factsheets/wombats/characteristics" target="_blank" rel="noopener">出典：サンディエゴ動物園ファクトシート（Barboza 1993）</a></p></article>
+          <article class="eco">
+            <h4 data-i18n="square-h">四角いうんち</h4>
+            <p data-i18n="lens-physics-p1">四角いうんちは腸の最後の17%で、腸壁の硬さの不均一によって角が形作られる（Yang、Huら、<i>Soft Matter</i>誌2021年）。2019年にイグノーベル物理学賞を受賞した。</p>
+            <p data-i18n="lens-physics-p2">転がらない形には、糞を積んで縄張りを示す意味がある。</p>
+            <a class="extlink" href="https://pubs.rsc.org/pl/content/articlelanding/2021/sm/d0sm01230k" target="_blank" rel="noopener" data-i18n="lens-physics-src1">出典：Soft Matter 論文</a><a class="extlink" href="https://improbable.com/2019/09/12/announcing-the-2019-ig-nobel-prize-winners/" target="_blank" rel="noopener" data-i18n="lens-physics-src2">イグノーベル賞公式</a>
+          </article>
           <article class="eco" data-i18n="body-life-5"><h4>暗闇は、ひげと匂いで読む</h4><p>2025年に標本のひげを数えた研究では、ミナミケバナはヒメよりひげが長く太く、口吻では平均60本対42本と多かった。複雑な巣穴を移動する手がかりになっている可能性がある。ヒメでは鋤鼻器を含む嗅覚の仕組みと、糞の匂いによるやりとりが2025年に本格的に調べられたばかりである。</p><p class="source-row"><a class="extlink" href="https://www.publish.csiro.au/am/AM25025" target="_blank" rel="noopener">出典：Old et al. 2025（Australian Mammalogy）</a><a class="extlink" href="https://zslpublications.onlinelibrary.wiley.com/doi/10.1111/jzo.70068" target="_blank" rel="noopener">出典：McMahon et al. 2025（Journal of Zoology）</a></p></article>
           <article class="eco" data-i18n="body-life-6"><h4>時速40kmは、本当か</h4><p>有名な数字の出どころをMuseums Victoriaが2024年に追った。元の研究者は「ストップウォッチで測った覚えはない。追跡車が40km/hまで加速したのだろう」と答えた。ところがその後、別の研究チームが、ミナミケバナの捕獲時に車両の速度で40km/h到達を確認してきたと名乗り出た。ただし約50mの短い疾走で、査読論文にはなっていない。他の2種では未検証である。神話と切り捨てることも、3種共通の記録と書くことも、どちらも正確ではない。</p><p class="source-row"><a class="extlink" href="https://museumsvictoria.com.au/article/can-wombats-run-at-40kmh/" target="_blank" rel="noopener">出典：Museums Victoria（2024）</a></p></article>
           <article class="eco wide" data-i18n="body-life-7"><h4>眠って、代謝を半分にする</h4><p>飼育下ミナミケバナ12頭の1年間の監視では、全時間の69.9％が睡眠だった。深部体温の平均は34℃台で、夜の活動に合わせて上がる。野生3種の実測では、野外代謝率は他の有袋類の記録より低く、キタケバナの乾季は哺乳類の予測値の40％。餌の乏しい季節には代謝を約半分に落とし、ケバナ属は飲水なしでも水分収支を保てる。のんびり見える暮らしは、怠けではなく収支計算である。</p><p class="source-row"><span class="source-text">出典：Hogan et al. 2009（Australian Mammalogy）</span><a class="extlink" href="https://www.publish.csiro.au/am/AM15041" target="_blank" rel="noopener">出典：Descovich et al. 2016</a><a class="extlink" href="https://researchers.une.edu.au/en/publications/the-field-energetics-and-water-fluxes-of-free-living-wombats-mars-5/" target="_blank" rel="noopener">出典：Evans et al. 2003</a></p></article>
         </div>
       </section>
 
-      <section class="subsec" id="wild-places">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="wild-places-h">野生に会える場所 ― 保証のない約束</h3><p data-i18n="wild-places-sub">公式が観察地・生息地として示す8か所を、確からしさの違いごと並べる。</p></div></div>
-        <div data-i18n="wild-places-intro"><p>野生のウォンバットに、開園時刻はない。主として夜に動く動物で、夕方から朝が観察の基本になる。涼しい土地や時期には明るい時間に草を食べることもあるが、それは約束ではない。ここでは観光宣伝の「必ず会える」を使わず、公園や州政府が観察地・生息地として示す場所だけを、確からしさの違いごと並べる。</p><p class="source-row"><a class="extlink" href="https://www.environment.nsw.gov.au/sites/default/files/2026-06/guidelines-for-the-initial-treatment-and-care-of-rescued-wombats-260174.pdf" target="_blank" rel="noopener">出典：NSW州政府</a></p></div>
-        <div class="details-list">
-          <details class="expansion-details"><summary data-i18n="wild-place-1-h">マライア島国立公園（タスマニア）― 車のない島の草地</summary><div class="details-body" data-i18n="wild-place-1"><p class="place-meta">ヒメウォンバット／タスマニア州立公園当局が観察地に挙げる</p><p>タスマニアの公園当局がウォンバットを見られる場所として挙げる3か所の一つ。島のウォンバットには人の手も入っている。1960年代初め、動物保護区づくりの中でフリンダース島のウォンバットなどが島へ運ばれた。つまりここは「手つかずの楽園」ではなく、保護の歴史を背負った島で、いま野生として暮らす個体に会う場所である。アクセスはトリアブンナからの旅客フェリーで、車は入れず、島内に店やカフェもない。食料と水、防寒・防水を持ち、帰りの船から逆算して歩く。</p><p class="source-row"><a class="extlink" href="https://parks.tas.gov.au/discovery-and-learning/wildlife/land-mammals/wombats" target="_blank" rel="noopener">出典：観察地</a><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/maria-island-national-park/maria-island-history" target="_blank" rel="noopener">出典：歴史・アクセス</a><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/maria-island-national-park" target="_blank" rel="noopener">出典：公園公式</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="wild-place-2-h">クレイドル・マウンテン（タスマニア）― 高原の夕暮れ</summary><div class="details-body" data-i18n="wild-place-2"><p class="place-meta">ヒメウォンバット／公式が観察地に挙げる</p><p>氷河の谷、ボタン・グラスの荒原、雨林が重なる公園で、公式はウォンバット、タスマニアデビル、クオール、カモノハシ、ハリモグラに出会う機会があると書く。ビジターセンターからロニー・クリーク、ダヴ湖へはシャトルバスが走り、有効なパークスパスと乗車の手続きが要る。山の天気と帰りのバスを先に確かめ、夜の運転はできるだけ避ける。夕暮れの観察と、暗くなってからの移動は分けて考える場所である。</p><p class="source-row"><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/cradle-mountain" target="_blank" rel="noopener">出典：公園公式</a><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/cradle-mountain/cradle-mountain-shuttle-bus-information" target="_blank" rel="noopener">出典：シャトル</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="wild-place-3-h">マウント・ウィリアム国立公園（タスマニア北東部）― 芝生のような海岸</summary><div class="details-body" data-i18n="wild-place-3"><p class="place-meta">ヒメウォンバット／公式が観察地に挙げる</p><p>ベイ・オブ・ファイヤーズ北端の公園。公式によれば、wukalina／マウント・ウィリアム周辺では草を食べる有袋類が多く、芝生のような開けた場所ができ、その一部にキャンプ地がある。ウォンバットのほかフォレスターカンガルー、ワラビー、ハリモグラ、タスマニアデビルも暮らす。にぎやかな名所というより、海岸のキャンプ地で夕方と朝を待つ型の観察地である。</p><p class="source-row"><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/mount-william-national-park" target="_blank" rel="noopener">出典：公園公式</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="wild-place-4-h">ベンディーラ・レクリエーションエリア（NSW、カンガルー・ヴァレー）― キャンプ地を通る住民</summary><div class="details-body" data-i18n="wild-place-4"><p class="place-meta">ヒメウォンバット／管理者が明け方・夕暮れの通過を明記</p><p>シドニーの南約150km、カンガルー川沿いのキャンプ地。管理者WaterNSWは、大きなヒメウォンバットの個体群が暮らし、特に明け方と夕暮れにキャンプ地をよく歩くと書く。写真は歓迎されるが、触る・餌をやる場所ではない。ここでは疥癬も現実で、WaterNSWとタスマニア大学による治療プログラムが行われた。キャンプは予約制で、大雨では閉まることがあり、携帯電話の電波も限られる。</p><p class="source-row"><a class="extlink" href="https://www.waternsw.com.au/nsw-dams/greater-sydney-dams/bendeela-recreation-area" target="_blank" rel="noopener">出典：WaterNSW</a><a class="extlink" href="https://www.waternsw.com.au/news/featured-stories/2023/wombat-mange-treatment-a-success-at-bendeela" target="_blank" rel="noopener">出典：疥癬治療の報告</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="wild-place-5-h">コジオスコ国立公園（NSW）― 「名所」より広い生息地</summary><div class="details-body" data-i18n="wild-place-5"><p class="place-meta">ヒメウォンバット／広く生息するが、一点での観察保証はない</p><p>2022–23年のNSW国立公園当局の生態モニタリングでは、ヒメウォンバットの占有率は69％とされ、公園全体に広く、普通に見られる種と評価された。ただしこれは調査地点での検出の話で、旅行者が特定のキャンプ地でその晩に会える確率ではない。スレドボ・ディギングスのような川沿いのキャンプ地を拠点に、巣穴や四角い糞といった痕跡も含めて高原を読む場所として置きたい。冬は雪道の条件が観察以前の問題になる。</p><p class="source-row"><a class="extlink" href="https://www.environment.nsw.gov.au/sites/default/files/2025-02/kosciuszko-national-park-2022-23-scorecard-240364.pdf" target="_blank" rel="noopener">出典：生態モニタリング</a><a class="extlink" href="https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/thredbo-diggings-campground" target="_blank" rel="noopener">出典：キャンプ地</a><a class="extlink" href="https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/thredbo-diggings-campground/visitor-info" target="_blank" rel="noopener">出典：アクセス</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="wild-place-6-h">ウィルソンズ・プロモントリー国立公園（ビクトリア）― 野生動物のための小道</summary><div class="details-body" data-i18n="wild-place-6"><p class="place-meta">ヒメウォンバット／公式の観察路あり</p><p>本土最南端の公園には、開けた草地を横切るProm Wildlife Walkがあり、公式ガイドはカンガルー、ワラビー、エミュー、ウォンバットを見るための道とする。Parks Victoriaは冬について、人が少なく、ウォンバットが日没ごろ巣穴から出てくる姿に目を向けよと書いている。道端で見るときは車を安全に寄せ、餌で近づけない。</p><p class="source-row"><a class="extlink" href="https://www.parks.vic.gov.au/news/2024/11/08/03/20/Wildlife-Walk-Start-of-Works" target="_blank" rel="noopener">出典：観察路</a><a class="extlink" href="https://www.parks.vic.gov.au/news/2024/05/31/05/57/wilsons-prom-in-winter" target="_blank" rel="noopener">出典：冬の案内</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="wild-place-7-h">ケープ・コンラン海岸公園（ビクトリア東部）― 静かな海岸の偶然</summary><div class="details-body" data-i18n="wild-place-7"><p class="place-meta">ヒメウォンバット／生息は公式、観察の名所としては控えめに</p><p>ビクトリア東端のウィルダネス・コースト。Parks Victoriaはウォンバット、レースモニター、ミナミブラウンバンディクート、ポトルーなどが暮らす公園と紹介する。ビクトリアの野生動物観察の一般指針どおり、狙うなら明け方と夕暮れ。ただし公式が「この草地、この時刻」と示す場所ではないので、海岸キャンプのおまけとして出会いを待つカードにする。</p><p class="source-row"><a class="extlink" href="http://www.parks.vic.gov.au/places-to-see/parks/cape-conran-coastal-park" target="_blank" rel="noopener">出典：公園公式</a><a class="extlink" href="https://www.parks.vic.gov.au/things-to-do/wildlife-viewing" target="_blank" rel="noopener">出典：野生動物観察の時間帯</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="wild-place-8-h">ブルックフィールド保全公園（南オーストラリア）― ミナミケバナの乾いた国</summary><div class="details-body" data-i18n="wild-place-8"><p class="place-meta">ミナミケバナウォンバット／朝夕を公式が勧める</p><p>タスマニアや東部の森とは景色が違う。ブランチタウン近くの半乾燥地で、南オーストラリア州の動物エンブレムであるミナミケバナに会う候補地。州政府は早朝か夕方遅くが最良とし、公園当局は約1km、45分から1時間のThree Habitat Walkを早朝に歩けば、草を食べに出る個体に運よく出会えるかもしれないと書く。「かもしれない」までが正直な案内である。</p><p class="source-row"><a class="extlink" href="https://www.environment.sa.gov.au/goodliving/posts/2025/05/6-activities-to-do-in-the-murraylands" target="_blank" rel="noopener">出典：南オーストラリア州政府</a><a class="extlink" href="https://www.parks.sa.gov.au/insider-tips/riverland-parks" target="_blank" rel="noopener">出典：公園当局</a></p></div></details>
-        </div>
-        <div class="story expansion-story" data-i18n="wild-etiquette"><h4>近づき方の礼儀 ― 2メートルは目標ではない</h4><p>タスマニアの公園当局は、在来動物から最低2メートル離れ、餌をやらないことを求める。</p><p class="source-row"><a class="extlink" href="https://parks.tas.gov.au/discovery-and-learning/wildlife/caring-for-wildlife" target="_blank" rel="noopener">出典：タスマニア州立公園当局</a></p><p>2メートルは「そこまで寄ってよい距離」ではなく下限である。個体が食事をやめる、進路を変える、巣穴への道をふさがれるなら、こちらが近すぎる。追わない、囲まない、餌で呼ばない、触らない。写真は相手がそのまま暮らし続けられる距離から。車では夕暮れから明け方に速度を落とし、可能なら保護区内の夜間運転を避ける。</p></div>
-        <details class="expansion-details standalone"><summary data-i18n="wild-mange-h">疥癬らしい個体を見たら ― 治療者にならず、目撃者になる</summary><div class="details-body" data-i18n="wild-mange"><p>毛が抜け、皮膚が厚くかさぶた状になった個体を見ても、捕まえたり、自分の薬を付けたりしない。安全な距離から場所・日時・状態を記録し、写真が撮れるなら添えて、その土地の管理者か州の窓口へ知らせる。</p><ul class="contact-list"><li>タスマニアではNRE Tasが負傷・疥癬のウォンバットの報告を受け付ける（(03) 6165 4305／wildlife.services@nre.tas.gov.au）。負傷・孤児の動物については、タスマニアの公園当局が24時間のBonorong Wildlife Rescue（0447 264 625）を案内する。</li><li>NSWでは最寄りの獣医か許可を受けた野生動物リハビリ事業者へ、場所と状態をできるだけ詳しく伝える。</li><li>ビクトリアではParks VictoriaがWildlife Victoria（(03) 8400 7300）を案内する。</li><li>南オーストラリアの国立公園内では、州政府は公園の地域当直官への連絡を示す。</li><li>ベンディーラではWaterNSW自身が、気になる個体を写真付きフォームで知らせるよう案内してきた。</li></ul><p>連絡先は変わるので、番号より公式ページへのリンクを正本にする。 連絡先は2026年12月12日に公式ページで確認した。</p><p class="source-row"><a class="extlink" href="https://nre.tas.gov.au/Documents/Wombat%20Mange%20Information%20Sheet.pdf" target="_blank" rel="noopener">出典：タスマニアの疥癬</a><a class="extlink" href="https://parks.tas.gov.au/discovery-and-learning/wildlife/caring-for-wildlife" target="_blank" rel="noopener">出典：タスマニアの救護</a><a class="extlink" href="https://www.environment.nsw.Gov.Au/about-us/report-a-problem-or-incident" target="_blank" rel="noopener">出典：NSW</a><a class="extlink" href="https://www.parks.vic.gov.au/things-to-do/wildlife-viewing" target="_blank" rel="noopener">出典：ビクトリア</a><a class="extlink" href="https://www.environment.sa.gov.au/topics/animals-and-plants/helping-protecting-wildlife/helping-wildlife" target="_blank" rel="noopener">出典：南オーストラリア</a><a class="extlink" href="https://www.waternsw.com.au/news/featured-stories/2023/wombat-mange-treatment-a-success-at-bendeela" target="_blank" rel="noopener">出典：ベンディーラ</a></p></div></details>
-        <div class="note expansion-note" data-i18n="wild-not-go"><h4>会いに行かない場所 ― キタケバナ</h4><p>3種すべてを野生で見に行く地図にはしない。エッピング・フォレストは学術国立公園で、キタケバナウォンバット保護のため一般公開されていないと地元自治体が明記する。ここでの「行かない」は、観察旅行の失敗ではなく保全への参加である。</p><p class="source-row"><a class="extlink" href="https://www.isaac.qld.gov.au/Residents/Environment/Biodiversity/Endangered-or-threatened-species" target="_blank" rel="noopener">出典：地元自治体</a></p></div>
-      </section>
+      <div class="scene-head" id="scene-wild"><span class="scene-dot" aria-hidden="true">2</span><div><h2 data-i18n="scene-wild-h">野生ではどう生きるか</h2><p data-i18n="scene-wild-p">体の設計が分かったら、その体が暮らす場所へ。巣穴は本人の家であると同時に、ほかの生き物たちとの交差点でもある。</p></div></div>
 
       <section class="subsec" id="ecology">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="eco-h">生態系のつながり ― ウォンバットと関わる生き物たち</h3><p data-i18n="eco-sub">巣穴を介して、食う・食われるを介して。野生のウォンバットと特に関係の深い顔ぶれを、裏付けのあるものだけ抜粋する。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="eco-h">生態系のつながり ― ウォンバットと関わる生き物たち</h3><p data-i18n="eco-sub">巣穴を介して、食う・食われるを介して。野生のウォンバットと特に関係の深い顔ぶれを、裏付けのあるものだけ抜粋する。</p></div></div>
 
         <p data-i18n="eco-intro">ウォンバットは単独で暮らす動物だが、野生では決して独りではない。掘った巣穴は他の生き物の住まいになり、体は捕食者の糧になり、糞は菌の乗り物になる。ここでは、研究論文や研究機関の発表で裏付けの取れた関係の中から、特に関係の深いものを取り上げる。証拠の薄い話は、その旨を明記して分けてある。</p>
 
@@ -649,7 +627,7 @@
             <h4 data-i18n="eco1-h">ヒゼンダニ</h4>
             <p class="latin" data-i18n="eco1-latin"><i>Sarcoptes scabiei</i> ／ 疥癬を引き起こすダニ</p>
             <span class="rel" data-i18n="eco1-rel">寄生 ― 一番深い関係</span>
-            <p data-i18n="eco1-p">ウォンバットにとって最も深刻な相手。感染の主経路は体同士の接触ではなく、<strong>巣穴</strong>である。ウォンバットは1〜9日ごとに寝る巣穴を乗り換え、ダニは寝床の部屋に残って次の住人を待つ。「貸し手」としての習性が、そのまま弱点になっている。タスマニア中部では7年間で個体数が<strong>80%減</strong>り分布も55%縮小し、ナラウンタプ国立公園では<strong>94%減</strong>が記録された。ダニはヨーロッパの入植者とその家畜と一緒に持ち込まれたと考えられているが、系統の調査はまだ少なく、起源は完全には解けていない。</p>
+            <p data-i18n="eco1-p">ウォンバットにとって最も深刻な相手。感染の主経路は体同士の接触ではなく、<strong>巣穴</strong>である。ウォンバットは1〜9日ごとに寝る巣穴を乗り換え、ダニは寝床の部屋に残って次の住人を待つ。「貸し手」としての習性が、そのまま弱点になっている。タスマニア中部では7年間で個体数が<strong>80%減</strong>り、分布も55%縮小した。その大きさの数字は、次の「野生の死因」でまとめて見る。ダニはヨーロッパの入植者とその家畜と一緒に持ち込まれたと考えられているが、系統の調査はまだ少なく、起源は完全には解けていない。</p>
             <a class="extlink" href="https://royalsocietypublishing.org/rsbl/article/19/8/20230169/63345/Density-independent-decline-from-an" target="_blank" rel="noopener" data-i18n="eco1-src1">出典：Carver et al. 2023（Biology Letters）</a><a class="extlink" href="https://link.springer.com/article/10.1186/s13071-016-1578-2" target="_blank" rel="noopener" data-i18n="eco1-src2">出典：Fraser et al. 2016（起源の総説）</a>
           </article>
           <article class="eco">
@@ -702,8 +680,10 @@
         <p class="small" style="margin:16px 0 0" data-i18n="eco-weak">あえて外した顔ぶれもある。オナガイヌワシはペリット（吐き戻し）から毛が見つかっただけで、獲物か死骸かも判別できない。ハリモグラは巣穴の入口をのぞいた記録があるにとどまる。ウサギは草をめぐる競合相手とされるが、ウォンバット相手に量った研究は見つからなかった。関係が「ない」のではなく、裏付けがまだ足りない、という扱いである。</p>
       </section>
 
+      <p class="bridge" data-i18n="bridge-wild-death">つながりの中には、命を奪う相手もいた。ここからは、その大きさを数字で見る。</p>
+
       <section class="subsec" id="wild-death">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="wd-h">野生の死因</h3><p data-i18n="wd-sub">野生では何が命を奪うのか。数字は死因ごとに、地域ごとに残っている。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="wd-h">野生の死因</h3><p data-i18n="wd-sub">野生では何が命を奪うのか。数字は死因ごとに、地域ごとに残っている。</p></div></div>
 
         <p data-i18n="wd-intro">野生のウォンバットについて、死因別に集計した統計はありません。数字は死因ごと・地域ごとに分かれて存在していて、それらを同じ土俵で比べる統合データはない、というのが現状です。ここでは、研究や公的資料に残る数字を死因ごとに並べます。</p>
 
@@ -723,8 +703,14 @@
         <a class="extlink" href="https://www.sciencedirect.com/science/article/pii/S1383576914001640" target="_blank" rel="noopener" data-i18n="wd-other-src">出典：Donahoe et al. 2015（トキソプラズマ症、Parasitology International）</a>
       </section>
 
+      <div class="entrance-row one">
+        <a class="shelf-entrance" href="#wild-places" data-i18n="entrance-wild-places"><span class="se-kicker">資料棚</span><strong>野生に会える場所 ― 保証のない約束</strong><span class="se-text">公式が観察地・生息地として示す8か所、近づき方の礼儀、そして疥癬らしい個体を見たときの連絡先。旅の計画を立てるときに引く棚。</span><span class="se-go">資料棚で開く →</span></a>
+      </div>
+
+      <div class="scene-head" id="scene-world"><span class="scene-dot" aria-hidden="true">3</span><div><h2 data-i18n="scene-world-h">なぜ世界の園にこんなに少ないのか</h2><p data-i18n="scene-world-p">野生の暮らしから、豪州の外へ目を移す。世界の動物園にいるウォンバットは驚くほど少ない。まずその小ささを見て、それから理由の200年をたどる。</p></div></div>
+
       <section class="subsec" id="world">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="world-h">世界の飼育の地図</h3><p data-i18n="world-sub">豪州外で飼われるのはヒメとミナミケバナの2種のみ。キタケバナは豪州外にいない。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="world-h">世界の飼育の地図</h3><p data-i18n="world-sub">豪州外で飼われるのはヒメとミナミケバナの2種のみ。キタケバナは豪州外にいない。</p></div></div>
 
         <p data-i18n="world-intro">世界合計の公式値はないが、豪州外の飼育は<strong>総計で数十頭規模</strong>。日本国内で一頭ずつ数える個体数とは違い、世界では「点」で散らばる小さな個体群が、計画繁殖の網でつながれている。</p>
 
@@ -732,21 +718,21 @@
           <article class="region">
             <div><span class="tag">EUROPE</span><h3 data-i18n="eu-h">ヨーロッパ</h3></div>
             <div>
-            <p data-i18n="eu-p">世界で最も層が厚い地域。<strong>EEP</strong>（欧州絶滅危惧種繁殖計画、調整園はデュイスブルク）のもとで管理される。ドイツは4園（デュイスブルク、ハノーファー、ヴィルヘルマ、ハレ）、そのほかブダペスト、プラハ、コペンハーゲン、ボーバル、BestZoo、La Torbiera、ハマートン、ベルギーのペリデイザ（Pairi Daiza）など、ヒメウォンバットは計12園。繁殖の動きも続いており、デュイスブルクでは2024年12月に第2子が、プラハでは2025年6月に第2子（メス、<strong>Barunga</strong>）が生まれた。プラハの第1子 <strong>Mersey</strong> は2026年3月にボーバルへ移った。欧州唯一のミナミケバナはロングリートの <strong>Ellie</strong> 1頭。</p>
+            <p data-i18n="eu-p">世界で最も層が厚い地域。<strong>EEP</strong>（欧州絶滅危惧種繁殖計画、調整園はデュイスブルク）のもとで管理される。ドイツは4園（デュイスブルク、ハノーファー、ヴィルヘルマ、ハレ）、そのほかブダペスト、プラハ、コペンハーゲン、ボーバル、BestZoo、La Torbiera、ハマートン、ベルギーのペリデイザ（Pairi Daiza）など、ヒメウォンバットは計12園で、繁殖の動きも続いている。欧州唯一のミナミケバナはロングリートの1頭。</p>
             <a class="extlink" href="https://zoo-duisburg.de/unser-zoo/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=429&amp;cHash=e4fd6ce61ab54f69ea4bc131cad33c6c" target="_blank" rel="noopener" data-i18n="eu-src1">出典：デュイスブルク動物園（EEP調整園）</a><a class="extlink" href="https://www.longleat.co.uk/things-to-do/animals/southern-hairy-nosed-wombat" target="_blank" rel="noopener" data-i18n="eu-src2">出典：ロングリート</a>
             </div>
           </article>
           <article class="region">
             <div><span class="tag">NORTH AMERICA</span><h3 data-i18n="na-h">北米</h3></div>
             <div>
-            <p data-i18n="na-p">ミナミケバナ<strong>約10頭</strong>は、北米の血統登録（スタッドブック）を担うブルックフィールド動物園を中心に管理され、トロント、ズー・マイアミ、ロサンゼルス、コロンバスなどに分散する。ブルックフィールド自体が飼育するのは、現在はメスの <strong>Mia</strong> 1頭。2026年にはトロントとマイアミで繁殖があり、マイアミの子はメスの <strong>Kirra</strong>（推定2026年1月19日生まれ、父 Gordon・母 Adelaid）と名付けられた。</p>
+            <p data-i18n="na-p">ミナミケバナ<strong>約10頭</strong>は、北米の血統登録（スタッドブック）を担うブルックフィールド動物園を中心に管理され、トロント、ズー・マイアミ、ロサンゼルス、コロンバスなどに分散する。ブルックフィールド自体が飼育するのは現在1頭で、2026年にはトロントとマイアミで繁殖があった。</p>
             <a class="extlink" href="https://www.torontozoo.com/mediaroom/press2026/20261007" target="_blank" rel="noopener" data-i18n="na-src1">出典：トロント動物園</a><a class="extlink" href="https://themiami.org/news/zoo-miami-announces-historic-wombat-birth" target="_blank" rel="noopener" data-i18n="na-src2">出典：ズー・マイアミ</a>
             </div>
           </article>
           <article class="region">
             <div><span class="tag">ASIA</span><h3 data-i18n="asia-h">アジア</h3></div>
             <div>
-            <p data-i18n="asia-p">日本の2園6頭のほか、タイ・カオキアオの<strong>アイサ1頭</strong>、インドネシアのタマンサファリプリゲン。アジアのウォンバットは、園ごとに「その国で唯一に近い存在」になりやすい。</p>
+            <p data-i18n="asia-p">日本の2園6頭のほか、タイ・カオキアオの1頭、インドネシアのタマンサファリプリゲン。アジアのウォンバットは、園ごとに「その国で唯一に近い存在」になりやすい。</p>
             <a class="extlink" href="https://thepattayanews.com/2025/11/16/khao-kheow-open-zoo-welcomes-new-star-aunt-aisa-only-wombat-currently-on-display-in-thailand/" target="_blank" rel="noopener" data-i18n="asia-src1">出典：The Pattaya News（カオキアオ）</a><a class="extlink" href="https://tamansafari.com/taman-safari-prigen/australiana-zone/" target="_blank" rel="noopener" data-i18n="asia-src2">出典：タマン・サファリ・プリゲン</a>
             </div>
           </article>
@@ -760,27 +746,35 @@
         </div>
 
         <div class="note" data-i18n="world-note"><b>野外に定着した個体群は、どこにもない。</b>19世紀の「順化」の時代、多くの動物が世界各地の野外に放たれたが、ウォンバットは放たれなかった。豪州外のウォンバットは、いまもすべて人の管理のもとで暮らしている。</div>
+        <p class="shelf-pointer" data-i18n="shelf-pointer-world">この地図の点ひとつひとつにいる個体の名前・生年・移送は、資料棚の<a href="#register">「名前で引く個体表」</a>にまとめてある。ここでは、まず点の小ささだけを見てほしい。</p>
       </section>
 
+      <p class="bridge" data-i18n="bridge-history">点の小ささには、理由の積み重ねがある。探検船の時代から、許可と血統登録の時代まで。</p>
+
       <section class="subsec" id="global-history">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="global-history-h">世界へ渡った歴史 ― 地図の点は、どう生まれたか</h3><p data-i18n="global-history-sub">探検船から輸出許可と血統登録まで。いまの小さな地図ができた200年あまりをたどる。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="global-history-h">世界へ渡った歴史 ― 地図の点は、どう生まれたか</h3><p data-i18n="global-history-sub">探検船から輸出許可と血統登録まで。いまの小さな地図ができた200年あまりをたどる。</p></div></div>
         <div data-i18n="global-history-intro"><p>豪州の外に暮らすウォンバットは、世界地図の上に散らばる小さな点にすぎない。その小ささは偶然ではない。探検船が珍しい動物を連れ帰った時代、役立つ動物を新しい土地へ移そうとした順化の時代、そして豪州が国境を閉じ、園と園の約束でだけ扉を開くようになった時代。200年あまりの積み重ねが、いまの地図を作っている。</p></div>
         <div class="history-list">
           <article class="history-card" data-i18n="global-history-1"><h4>1803年 ― 探検船からパリへ</h4><p>記録に残る最初の動物園飼育として、サンディエゴ動物園ライブラリは1803年のパリを挙げる。ニコラ・ボーダンの探検がフランスへ持ち帰ったヒメウォンバット3頭が、国立自然史博物館の動物園で飼われたという。ウォンバットは、まず「展示のために選ばれた動物」ではなく、未知の大陸を測り、集め、持ち帰る探検の成果としてヨーロッパに現れた。</p><p class="source-row"><a class="extlink" href="https://ielc.libguides.com/sdzg/factsheets/wombats/managedcare" target="_blank" rel="noopener">出典：サンディエゴ動物園ライブラリ（Jackson 2003を引く）</a></p></article>
           <article class="history-card" data-i18n="global-history-2"><h4>1808年 ― 膝の上で眠る動物が、論文になる</h4><p>バス海峡の島々から英国へ送られたオス1頭は、飼いならされた状態で2年間生きた。外科医・博物学者エヴェラード・ホームは1808年の王立協会論文で、昼は静かで夜に動き、機会があれば驚く速さで土に潜り、新しい干し草を1本ずつ齧ったこと、慣れた人の膝に前足をかけ、抱かれると眠ったことを記した。解剖学の論文の中に、いま読んでもウォンバットらしい姿が残っている。</p><p class="source-row"><a class="extlink" href="https://royalsocietypublishing.org/rstl/article/doi/10.1098/rstl.1808.0020/121361/XIX-An-account-of-some-peculiarities-in-the" target="_blank" rel="noopener">出典：Home 1808（Philosophical Transactions）</a></p></article>
           <article class="history-card" data-i18n="global-history-3"><h4>1860年代 ― 「順化」の網と、放たれなかった構想</h4><p>19世紀半ば、順化協会は有用・観賞用の動植物を別の土地へ定着させることを目指し、動物園への供給と野外への導入が同じ網の中で動いていた。1861年設立のビクトリア順化協会の初期報告には、ハリモグラをロンドンへ、ウォンバットをパリへ、カンガルーをモーリシャスへ送ったことが記録されている。</p><p>英国の順化運動に関わったエドワード・ウィルソンは、ウォンバットが英国の中産階級家庭へ食肉を供給するのにちょうどよい大きさではないか、とも考えた。だが英国の野外へ放つ構想は実現しなかった。ポッサムやワラビーがニュージーランドなどで野生化したのと対照的に、ウォンバットは園や人のもとまでは渡っても、豪州外の野外に定着した個体群を作らなかった。</p><p class="source-row"><a class="extlink" href="https://blog.biodiversitylibrary.org/2018/01/if-it-lives-we-want-it-exploring-the-acclimatisation-society-of-victorias-role-in-australias-ecological-history" target="_blank" rel="noopener">出典：Biodiversity Heritage Library</a><a class="extlink" href="https://teara.govt.nz/en/acclimatisation/page-1" target="_blank" rel="noopener">出典：Te Ara Encyclopedia of New Zealand</a></p></article>
-          <article class="history-card" data-i18n="global-history-4"><h4>1869年 ― 動物商から買えた時代</h4><p>ロセッティがロンドンでウォンバット「トップ」を手に入れた1869年は、現代の許可制とは遠い時代だった。珍しい動物は探検、順化協会、動物商、私的な愛好家をつなぐ回路を流れ、飼育の知識もまだ薄かった。トップとラファエル前派の物語は第3章に譲るが、世界史として見れば、これは「好きな人が買って飼えた」最後の時代の風景でもある。</p><p class="source-row"><a class="extlink" href="https://publicdomainreview.org/essay/o-uommibatto-how-the-pre-raphaelites-became-obsessed-with-the-wombat/" target="_blank" rel="noopener">出典：Public Domain Review</a></p></article>
+          <article class="history-card" data-i18n="global-history-4"><h4>1869年 ― 動物商から買えた時代</h4><p>ロセッティがロンドンでウォンバット「トップ」を手に入れた1869年は、現代の許可制とは遠い時代だった。珍しい動物は探検、順化協会、動物商、私的な愛好家をつなぐ回路を流れ、飼育の知識もまだ薄かった。トップとラファエル前派の物語は、後の「人はどう愛してきたか」に譲るが、世界史として見れば、これは「好きな人が買って飼えた」最後の時代の風景でもある。</p><p class="source-row"><a class="extlink" href="https://publicdomainreview.org/essay/o-uommibatto-how-the-pre-raphaelites-became-obsessed-with-the-wombat/" target="_blank" rel="noopener">出典：Public Domain Review</a></p></article>
           <article class="history-card" data-i18n="global-history-5"><h4>20世紀 ― 園で生まれることの難しさ</h4><p>渡ることと、渡った先で世代をつなぐことは別だった。ハレ動物園は1914年に本土産ヒメウォンバットの繁殖があったと公式に伝えているが、ロンドンの1850年代の出生説は一次記録で閉じていないため、「豪州外で最初」と無限定には書けない。</p><p>ミナミケバナでは、ブルックフィールド動物園が1969年に3頭を受け入れ、1974年に豪州外で初めて同種の繁殖に成功したと園公式が述べる。北米の管理がこの園を起点にしたのは、単に早く飼ったからではなく、子が生まれ、血統を記録し続けたからである。</p><p class="source-row"><a class="extlink" href="https://www.facebook.com/zoohalle/posts/pfbid05mzw29rdr3DzNWCxLyp8GMHQsUtC9SH9ecsZyNncvRxbxjwWHgsQwy9rw3SfrSgwl" target="_blank" rel="noopener">出典：ハレ動物園公式SNS</a><a class="extlink" href="https://publicdomainreview.org/essay/o-uommibatto-how-the-pre-raphaelites-became-obsessed-with-the-wombat/" target="_blank" rel="noopener">出典：ロンドン説の整理</a><a class="extlink" href="https://online.flipbuilder.com/qlxm/hbzm/files/basic-html/page7.html" target="_blank" rel="noopener">出典：ブルックフィールド動物園広報誌</a><a class="extlink" href="http://online.flipbuilder.com/qlxm/pnzi/files/basic-html/page19.html" target="_blank" rel="noopener">出典：ブルックフィールド動物園広報誌（1974年の園の表現）</a></p></article>
           <article class="history-card" data-i18n="global-history-6"><h4>豪州が扉を絞る ― 1911年の規則から許可制へ</h4><p>1976年の連邦議会報告書によれば、豪州の動物輸出規則は1911年に作られ、その後たびたび見直され、1959年に強化された。1976年時点では、コアラ等を除く在来種の輸出は原則として正当な動物園目的の園対園のみで、受入園は非営利の公的園とされ、視察や州承認、連邦側の勧告と承認が求められていた。1982年野生生物保護法は1984年5月1日に施行され、許可制の近代的な土台になった。</p><p>現在のEPBC法のもとでも、生きたウォンバットの海外移送は自由な売買ではない。2008年の連邦政府「ウォンバットの海外移送条件」は、対象をヒメとミナミケバナに限り、輸出許可、受入施設の評価、輸出者・輸入者・豪州政府の三者による Ambassador Agreement を求める。適した年齢の目安は生後18か月から10歳で、飼育下生まれで社会化された個体が優先され、人工哺育され社会化された、野生復帰できない孤児も候補になりうる、と書かれている。キタケバナが豪州外にいない背景には、希少さだけでなく、制度そのものが対象を絞っていることもある。</p><p class="source-row"><a class="extlink" href="https://www.aph.gov.au/parliamentary_business/committees/house_of_representatives_committees?url=reports/1976/1976_pp301.pdf" target="_blank" rel="noopener">出典：連邦議会報告書（1976）</a><a class="extlink" href="https://www.dcceew.gov.au/sites/default/files/documents/wombat-export-conditions.pdf" target="_blank" rel="noopener">出典：DCCEEW『Conditions for the overseas transfer of wombats』（2008）</a><a class="extlink" href="https://www.dcceew.gov.au/environment/wildlife-trade/publications/guide-import-export-wildlife-specimens-non-commercial-purposes" target="_blank" rel="noopener">出典：DCCEEW非商業目的ガイド</a></p></article>
           <article class="history-card" data-i18n="global-history-7"><h4>計画でつなぐ時代 ― EEPと北米スタッドブック</h4><p>新しい個体がめったに来ないなら、すでにいる個体の血縁をどうつなぐかが飼育の中心になる。欧州のEEPは、EAZAの説明ではコーディネーターと種委員会が個体群の役割と目標を見て、繁殖や移動を勧告する仕組みである。EAZAの2022年11月のプログラム一覧では、ヒメウォンバットのEEP担当園としてデュイスブルク動物園が挙がっている。</p><p>その細い線が見える例が、2023年にプラハへ来たメス Winkleigh である。プラハ動物園によれば、彼女は2019年2月にタスマニアのトロワナで生まれ、コペンハーゲン動物園を経てプラハへ移り、オスの Cooper と繁殖ペアになった。豪州から欧州への一本の線と、欧州内での園対園の移動が重なって、ようやく新しい園に繁殖ペアができる。</p><p>北米ではブルックフィールドがミナミケバナのスタッドブックを管理し、AZA加盟園の個体の血統を記録している。2012年には、Zoos South Australia との取り組みで野生復帰できない孤児2頭がブルックフィールドを経てトロントへ渡った。トロント動物園はこれを、同種では数十年ぶりの北米への輸入と発表した。豪州政府側の記録では、調整には5年を要し、シカゴで30日間の検疫もあった。1回の移送の背後に、年単位の交渉と検疫と血統計画がある。</p><p class="source-row"><a class="extlink" href="https://www.eaza.net/population-management/" target="_blank" rel="noopener">出典：EAZA</a><a class="extlink" href="https://b5d7ac.staticwbm.com/20230416152930/https://www.eaza.net/assets/Uploads/CCC/Other/November2022.pdf" target="_blank" rel="noopener">出典：EAZAプログラム一覧（2022年11月）</a><a class="extlink" href="https://www.zoopraha.cz/en/about-zoo/news/14090-female-wombat-on-her-way-to-prague-zoo" target="_blank" rel="noopener">出典：プラハ動物園</a><a class="extlink" href="https://online.flipbuilder.com/qlxm/hbzm/files/basic-html/page7.html" target="_blank" rel="noopener">出典：ブルックフィールド動物園広報誌</a><a class="extlink" href="https://www.torontozoo.com/pdfs/Press%20Release%20-%20Toronto%20Zoo%20Welcomes%20Orphaned%20Wombats%20Millie%20and%20Arthur%20FINAL.pdf" target="_blank" rel="noopener">出典：トロント動物園（2012）</a><a class="extlink" href="https://www.dfat.gov.au/people-to-people/public-diplomacy/programs-activities/Pages/orphaned-wombats-heading-for-a-breeding-program-at-toronto-zoo" target="_blank" rel="noopener">出典：豪州外務貿易省</a></p></article>
           <article class="history-card conclusion" data-i18n="global-history-8"><h4>結び ― 少ないからこそ、1頭に歴史がある</h4><p>探検船、順化協会、動物商、輸出許可、血統登録。ウォンバットが世界へ渡る方法は、200年でまったく変わった。いま豪州の外で会える1頭は、珍しい動物を並べた結果というより、国の制度と園同士の約束と、長い調整を通り抜けてきた存在である。地図の点が少ないのは弱さでもあるが、だからこそ、どの点にも来歴がある。</p></article>
         </div>
-        <details class="expansion-details standalone"><summary data-i18n="global-history-timeline-h">年表 ― 1803年から2023年まで</summary><div class="details-body" data-i18n="global-history-timeline"><ul class="compact-timeline"><li>1803年：パリで記録上初期の動物園飼育（サンディエゴ動物園ライブラリ）。</li><li>1808年：英国で飼われた個体の行動と解剖が王立協会論文に残る。</li><li>1860年代：順化協会の網でパリなどへ。英国野外への食肉用導入構想は実現せず。</li><li>1869年：ロセッティとトップ。私的飼育が可能だった時代。</li><li>1914年：ハレ動物園が本土産ヒメの繁殖を伝える（「最初」の範囲は限定して読む）。</li><li>1969／1974年：ブルックフィールドがミナミケバナを受け入れ、園公式によれば豪州外初の同種繁殖。</li><li>1984年：豪州1982年法施行、許可制の近代化。</li><li>2008年：ウォンバット海外移送条件。対象2種、施設評価と Ambassador Agreement。</li><li>2012年：数十年ぶりの北米へのミナミケバナ輸入（トロント動物園発表）。</li><li>2023年：トロワナ生まれの Winkleigh がコペンハーゲン経由でプラハへ。</li></ul></div></details>
       </section>
 
+      <div class="entrance-row one">
+        <a class="shelf-entrance" href="#timeline" data-i18n="entrance-timeline"><span class="se-kicker">資料棚</span><strong>世界へ渡った年表</strong><span class="se-text">いま読んだ200年あまりを、1803年から2023年まで一行ずつに畳んだ年表。日付から引きたいときに。</span><span class="se-go">資料棚で開く →</span></a>
+      </div>
+
+      <div class="scene-head" id="scene-names"><span class="scene-dot" aria-hidden="true">4</span><div><h2 data-i18n="scene-names-h">名前のある個体と、守る人たち</h2><p data-i18n="scene-names-p">地図の点に名前を入れると、話の温度が変わる。ここからは個体と、そのそばにいる人たちの話である。</p></div></div>
+
       <section class="subsec" id="world-individuals">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch1-label">第1章</span><div><h3 data-i18n="world-individuals-h">名前でたどる世界のウォンバット</h3><p data-i18n="world-individuals-sub">園や公的機関の公開情報で名前と所在を追えた個体を、確認時点つきで並べる。</p></div></div>
-        <div data-i18n="world-individuals-intro"><p>地図の点に、名前を入れてみる。すると世界の飼育ウォンバットは、ばらばらの展示動物ではなく、少数の親から枝分かれし、海を越えてつながる家系として見えてくる。</p><p>ただし、これは世界同時の頭数調査ではない。園によって、個体名も生年も公表する園と、頭数すら出さない園がある。ここに並ぶのは、園や公的機関の公開情報で名前と所在を追えた個体であり、表の「確認時点」は、その個体がその園にいると最後に追えた時点である。古い確認は古いまま示す。名前が公表されていない個体や、所在を追い切れていない個体は、表の後の別枠に分けた。</p><p>飼育されているのはヒメウォンバットとミナミケバナウォンバットの2種だけである。キタケバナウォンバットに飼育個体はなく、動物園での繁殖計画もない。</p><p class="source-row"><a class="extlink" href="https://www.wombatfoundation.com.au/wombats/" target="_blank" rel="noopener">出典：The Wombat Foundation（キタケバナの飼育個体なし）</a></p></div>
+        <div class="sub-head"><div><h3 data-i18n="world-individuals-h">名前でたどる世界のウォンバット</h3><p data-i18n="world-individuals-sub">園や公的機関の公開情報で名前と所在を追えた個体を、確認時点つきで並べる。</p></div></div>
+        <div data-i18n="world-individuals-intro"><p>地図の点に、名前を入れてみる。すると世界の飼育ウォンバットは、ばらばらの展示動物ではなく、少数の親から枝分かれし、海を越えてつながる家系として見えてくる。</p><p>飼育されているのはヒメウォンバットとミナミケバナウォンバットの2種だけである。キタケバナウォンバットに飼育個体はなく、動物園での繁殖計画もない。</p><p class="source-row"><a class="extlink" href="https://www.wombatfoundation.com.au/wombats/" target="_blank" rel="noopener">出典：The Wombat Foundation（キタケバナの飼育個体なし）</a></p></div>
         <h3 data-i18n="world-lineage-h">家系の糸は、思ったより少ない</h3>
         <div class="eco-grid expansion-grid">
           <article class="eco" data-i18n="world-lineage-1"><h4>ヨーロッパの主軸は、ブダペストからハノーファーへ</h4><p>タスマニア出身のMollyとWallyはブダペストで子を重ね、その娘Mayaがハノーファーへ渡った。コペンハーゲン生まれのKellyとの子は、プラハのCooper、ハレのEthan、ボーバルのSandyへ散り、Cooperの子MerseyとBarungaが次の世代を作っている。国の違う園の名前が、ひとつの家系図に収まる。</p></article>
@@ -788,35 +782,18 @@
           <article class="eco" data-i18n="world-lineage-3"><h4>北米のミナミケバナは、少数の創始個体から</h4><p>サンディエゴ生まれのKamboraの子AdelaidはマイアミでKirraを産み、もう1頭の子Miaはブルックフィールドに残る。2026年に生まれたマイアミのKirraとトロントのCloverは、園同士で遠縁のいとこ同士として紹介されている。ただし共通祖先の内訳は公表されていない。</p></article>
           <article class="eco" data-i18n="world-lineage-4"><h4>保護された孤児が、海外の飼育を支えることもある</h4><p>ビクトリア州のHealesville Sanctuaryで育った野生孤児の個体が、サンディエゴのBelleとPhoenixにつながる。繁殖計画の家系とは別に、交通事故で母を失った子を育てる現場からも、世界の園への線が伸びている。</p></article>
         </div>
-        <div class="note expansion-note" data-i18n="world-register-reading"><h4>表の読み方</h4><p>豪州外は、名前を追えた個体をできるだけ挙げた。豪州は施設が非常に多く全頭名簿が存在しないため、繁殖の中心、日本や海外とのつながり、近年の公式確認がある代表個体だけを選んだ。「未公表」は、園の台帳にないという意味ではなく、公開情報では追えないという意味である。</p></div>
-        <div class="details-list register-list">
-          <details class="expansion-details"><summary data-i18n="world-register-1-h">表A ヨーロッパ</summary><div class="details-body" data-i18n="world-register-1"><table class="register-table"><thead><tr><th scope="col">名前</th><th scope="col">園</th><th scope="col">性別</th><th scope="col">生年／出身・血縁</th><th scope="col">確認時点</th></tr></thead><tbody><tr><td data-label="名前">Apari</td><td data-label="園">デュイスブルク（独）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2018、デュイスブルク生まれ。母Tinsel</td><td data-label="確認時点">2025-07 園公式<span class="row-sources"><a class="extlink" href="https://zoo-duisburg.de/unser-zoo/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=429&amp;cHash=e4fd6ce61ab54f69ea4bc131cad33c6c" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Hope</td><td data-label="園">デュイスブルク</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2020、ハマートン（英）生まれ</td><td data-label="確認時点">2025-07 園公式<span class="row-sources"><a class="extlink" href="https://zoo-duisburg.de/unser-zoo/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=429&amp;cHash=e4fd6ce61ab54f69ea4bc131cad33c6c" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Ellie</td><td data-label="園">デュイスブルク</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2020。2024年にプラハから移入と報道</td><td data-label="確認時点">2024-08 報道<span class="row-sources"><a class="extlink" href="https://www.rundschauduisburg.de/2024/08/24/neuer-wombat-im-zoo-duisburg-willkommen-ellie/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">（無名の子）</td><td data-label="園">デュイスブルク</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">推定2024-12生まれ。Apari×Hopeの第2子</td><td data-label="確認時点">2025-07 園公式<span class="row-sources"><a class="extlink" href="https://zoo-duisburg.de/unser-zoo/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=429&amp;cHash=e4fd6ce61ab54f69ea4bc131cad33c6c" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Kelly</td><td data-label="園">ハノーファー（独）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2016、コペンハーゲン生まれ</td><td data-label="確認時点">2025-12 後援会リスト<span class="row-sources"><a class="extlink" href="https://Zoofreunde-hannover.de/Tasmanischer_Nacktnasenwombat_2025-12.pdf" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Maya</td><td data-label="園">ハノーファー</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2018、ブダペスト生まれ。Molly×Wallyの子</td><td data-label="確認時点">2025-12 後援会リスト<span class="row-sources"><a class="extlink" href="https://Zoofreunde-hannover.de/Tasmanischer_Nacktnasenwombat_2025-12.pdf" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Wendy</td><td data-label="園">ヴィルヘルマ（独）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2020、ブダペスト生まれ。父母は公式未公表</td><td data-label="確認時点">2023-11 園公式（古い）<span class="row-sources"><a class="extlink" href="https://webcam02.wilhelma.de/fileadmin/user_upload/Aktuelles/Presse/2023/2023-11-29-Wombats/KW48b_Wombats_29.11.2023.pdf" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Windemere</td><td data-label="園">ヴィルヘルマ</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">2020、タスマニアの施設で繁殖</td><td data-label="確認時点">2024年秋 獣医療事例</td></tr><tr><td data-label="名前">Kochii</td><td data-label="園">ハレ（独）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">生年・出身未公表。Cocoの母</td><td data-label="確認時点">2026 園公式<span class="row-sources"><a class="extlink" href="https://zoo-halle.de/gebirge/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Ethan</td><td data-label="園">ハレ</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2023、ハノーファー生まれ。Kelly×Mayaの子</td><td data-label="確認時点">2025-11 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DRSfhQ3DHGP/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Coco</td><td data-label="園">ハレ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">2025-09、ハレ生まれ。母Kochii、父Cody</td><td data-label="確認時点">2026-06 命名<span class="row-sources"><a class="extlink" href="https://zoo-halle.de/gebirge/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Molly</td><td data-label="園">ブダペスト（ハンガリー）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">2008、タスマニアの園出身</td><td data-label="確認時点">2024 園公式・財団リスト<span class="row-sources"><a class="extlink" href="https://zoobudapest.com/en/news/the-wombat-castle-has-been-completed-and-a-new-resident-has-arrived/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Wally</td><td data-label="園">ブダペスト</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">2008、タスマニアの園出身</td><td data-label="確認時点">2024 園公式・財団リスト<span class="row-sources"><a class="extlink" href="https://zoobudapest.com/en/news/the-wombat-castle-has-been-completed-and-a-new-resident-has-arrived/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Mia</td><td data-label="園">ブダペスト</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2021、ブダペスト生まれ。Molly×Wallyの子</td><td data-label="確認時点">2024 園公式<span class="row-sources"><a class="extlink" href="https://zoobudapest.com/en/news/the-wombat-castle-has-been-completed-and-a-new-resident-has-arrived/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Kaoota</td><td data-label="園">ブダペスト</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2020、コペンハーゲン生まれ</td><td data-label="確認時点">2024 園公式<span class="row-sources"><a class="extlink" href="https://zoobudapest.com/en/news/the-wombat-castle-has-been-completed-and-a-new-resident-has-arrived/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Cooper</td><td data-label="園">プラハ（チェコ）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2020、ハノーファー生まれ。Kelly×Mayaの子</td><td data-label="確認時点">2026-04 園公式<span class="row-sources"><a class="extlink" href="https://www.zoopraha.cz/en/about-zoo/news/16104-prague-zoo-s-wombat-joey-has-left-its-pouch" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Winkleigh</td><td data-label="園">プラハ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">2019-02、トロワナ生まれ、コペンハーゲン経由</td><td data-label="確認時点">2026-04 園公式<span class="row-sources"><a class="extlink" href="https://www.zoopraha.cz/en/about-zoo/news/14090-female-wombat-on-her-way-to-prague-zoo" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Barunga</td><td data-label="園">プラハ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">推定2025-06初旬、プラハ生まれ。Cooper×Winkleighの第2子</td><td data-label="確認時点">2026-04 園公式<span class="row-sources"><a class="extlink" href="https://www.zoopraha.cz/en/about-zoo/news/16133-prague-zoo-s-young-wombat-is-a-female" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Mersey</td><td data-label="園">ボーバル（仏）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">2023-09、プラハ生まれ。Cooper×Winkleighの第1子</td><td data-label="確認時点">2026-03末 移送<span class="row-sources"><a class="extlink" href="https://actus.zoobeauval.com/bienvenue-animaux-terres-rouges/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Sandy</td><td data-label="園">ボーバル</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2025、ハノーファー生まれ。Kelly×Mayaの子</td><td data-label="確認時点">2026-03 移送記録<span class="row-sources"><a class="extlink" href="https://www.beauvalnature.org/nos-actualites/nouveaute-parrainage-wombats-beauval" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Tinsel</td><td data-label="園">Pairi Daiza（ベルギー）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">生年未公表。Apariの母</td><td data-label="確認時点">2024 移送報道（古い）<span class="row-sources"><a class="extlink" href="https://www.rundschauduisburg.de/2024/08/24/neuer-wombat-im-zoo-duisburg-willkommen-ellie/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Ellie</td><td data-label="園">ロングリート（英）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。南オーストラリア州のClelandから来園</td><td data-label="確認時点">2025-09 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.longleat.co.uk/things-to-do/animals/southern-hairy-nosed-wombat" target="_blank" rel="noopener">園公式</a></span></td></tr></tbody></table><p class="register-note"><strong>名前が公表されていない園々。</strong> コペンハーゲンは園公式年報の台帳で2024-12-31時点7頭（3♂・4♀）だが、現存個体の名前は公表されていない。2026-08には同園からイタリアのLa Torbieraへ1頭が移り、その個体の名前・性別も未公表である。英国ハマートンとオランダBestZooも飼育は追えるが、現在の個体名と構成は公式には確認できない。デュイスブルク生まれのNandalieと、ブダペストの財団リストに名前だけあるTasiは追跡中である。</p><p class="source-row"><a class="extlink" href="https://content.zoo.dk/media/vz2pemif/dyrebestandsliste-2024-2.pdf" target="_blank" rel="noopener">出典：コペンハーゲン公式年報・個体台帳2024</a><a class="extlink" href="https://www.instagram.com/reel/DcBp-w0CSyC/" target="_blank" rel="noopener">出典：La Torbiera公式Instagram</a><a class="extlink" href="https://hamertonzoopark.com/our-animals/marsupials/" target="_blank" rel="noopener">出典：ハマートン公式</a><a class="extlink" href="https://allatkertialapitvany.hu/orokbefogadhato-allatok" target="_blank" rel="noopener">出典：ブダペスト財団リスト</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="world-register-2-h">表B 北米</summary><div class="details-body" data-i18n="world-register-2"><table class="register-table"><thead><tr><th scope="col">名前</th><th scope="col">園</th><th scope="col">性別</th><th scope="col">生年／出身・血縁</th><th scope="col">確認時点</th></tr></thead><tbody><tr><td data-label="名前">Mia</td><td data-label="園">ブルックフィールド（米）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2018-08-08、同園生まれ。母Kambora</td><td data-label="確認時点">2025-04 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DImbHpEuRlI/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Arthur</td><td data-label="園">トロント（カナダ）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。ca.2011、南オーストラリア州の野生孤児</td><td data-label="確認時点">2026-10 園公式<span class="row-sources"><a class="extlink" href="https://www.torontozoo.com/mediaroom/press2026/20261007" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Matilba</td><td data-label="園">トロント</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。生年・出生園は公式未公表</td><td data-label="確認時点">2026-11 園公式SNS</td></tr><tr><td data-label="名前">Clover</td><td data-label="園">トロント</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2026年生まれ。Arthur×Matilbaの子</td><td data-label="確認時点">2026-11 園公式SNS</td></tr><tr><td data-label="名前">Gordon</td><td data-label="園">ズー・マイアミ（米）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。ca.2017–2018、ロサンゼルス出身</td><td data-label="確認時点">2026-08 園公式<span class="row-sources"><a class="extlink" href="https://www.facebook.com/zoomiami/posts/pfbid0J7G6GCzuFnfxtPAYyeEYDeCx9vzpZu8hgvZZKLSxcFch9vS9bjVxWZf3yQyF34tdl" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Adelaid</td><td data-label="園">ズー・マイアミ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2017-02-04、ブルックフィールド生まれ。母Kambora</td><td data-label="確認時点">2026-08 園公式<span class="row-sources"><a class="extlink" href="https://www.facebook.com/zoomiami/posts/pfbid0J7G6GCzuFnfxtPAYyeEYDeCx9vzpZu8hgvZZKLSxcFch9vS9bjVxWZf3yQyF34tdl" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Kirra</td><td data-label="園">ズー・マイアミ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。推定2026-01-19生まれ。Gordon×Adelaidの子</td><td data-label="確認時点">2026-12-02 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/p/DezLm6Rl-Va/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Murray</td><td data-label="園">ロサンゼルス（米）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。生年・出身未公表</td><td data-label="確認時点">2026-10 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DepCR7LCUXL/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Glen</td><td data-label="園">コロンバス（米）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。生年・出身未公表。2014年来園</td><td data-label="確認時点">2026-08 地元報道<span class="row-sources"><a class="extlink" href="https://www.instagram.com/p/DQHTcikDjVn/" target="_blank" rel="noopener">園公式SNS</a><a class="extlink" href="https://614now.com/2014/hot-topics/news/meet-glen-the-wombat-at-the-zoo" target="_blank" rel="noopener">2014年の報道</a></span></td></tr><tr><td data-label="名前">Belle</td><td data-label="園">サンディエゴ（米）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ。ca.2010–2011、ビクトリア州の野生孤児</td><td data-label="確認時点">2026-05 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DYTGmofvUck/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Phoenix</td><td data-label="園">サンディエゴ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ。ca.2011、ビクトリア州の野生孤児</td><td data-label="確認時点">2025–2026 公式確認はBelleより弱い<span class="row-sources"><a class="extlink" href="http://animals.sandiegozoo.org/animals/wombat" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Lily</td><td data-label="園">トレド（米）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ。生年・来歴の園公式発表は未確認</td><td data-label="確認時点">2026-10 Photo Ark側の発信<span class="row-sources"><a class="extlink" href="http://www.joelsartore.com/ani051-00276/" target="_blank" rel="noopener">出典</a></span></td></tr></tbody></table><p class="register-note">ロサンゼルスはUSDA検査記録（2025年）で2頭だが、名前を公式に追えるのはMurrayだけである。メンフィスとABQ BioParkは2025年に最後の個体を失い、現在の新規導入は公表されていない。</p><p class="source-row"><a class="extlink" href="https://www.cabq.gov/artsculture/biopark/news/abq-biopark-grieves-the-loss-of-resident-wombat" target="_blank" rel="noopener">出典：ABQ BioPark（アルバカーキ市公式）</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="world-register-3-h">表C アジア</summary><div class="details-body" data-i18n="world-register-3"><table class="register-table"><thead><tr><th scope="col">名前</th><th scope="col">園</th><th scope="col">性別</th><th scope="col">生年／出身</th><th scope="col">確認時点</th></tr></thead><tbody><tr><td data-label="名前">ワイン（Wain）</td><td data-label="園">Satsukiyama DAYZOO（日本）</td><td data-label="性別">♂</td><td data-label="生年／出身">推定1989-01、トロワナ</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">フク</td><td data-label="園">Satsukiyama DAYZOO</td><td data-label="性別">♂</td><td data-label="生年／出身">2004-10、ドリームワールド</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">ユキ</td><td data-label="園">Satsukiyama DAYZOO</td><td data-label="性別">♀</td><td data-label="生年／出身">2016-01、トロワナ</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">リク</td><td data-label="園">Satsukiyama DAYZOO</td><td data-label="性別">♂</td><td data-label="生年／出身">2022-08-18、トロワナ</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">ソラ</td><td data-label="園">Satsukiyama DAYZOO</td><td data-label="性別">♂</td><td data-label="生年／出身">2022-09-01、トロワナ</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">ウォレス</td><td data-label="園">茶臼山動物園（日本）</td><td data-label="性別">♂</td><td data-label="生年／出身">1996-09、タロンガ動物園</td><td data-label="確認時点">2026-10 長野市公式<span class="row-sources"><a class="extlink" href="https://www.city.nagano.nagano.jp/documents/25673/r081015-2.pdf" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">アイサ（Aisa / Aiza）</td><td data-label="園">カオキアオ動物園（タイ）</td><td data-label="性別">♀</td><td data-label="生年／出身">生年・出身施設は未確認。タイで展示される唯一の個体と報道</td><td data-label="確認時点">2026-11 園公式SNS<span class="row-sources"><a class="extlink" href="https://thepattayanews.com/2025/11/16/khao-kheow-open-zoo-welcomes-new-star-aunt-aisa-only-wombat-currently-on-display-in-thailand/" target="_blank" rel="noopener">報道</a></span></td></tr></tbody></table><p class="register-note">日本の6頭の詳しい個体史は、クロニクルの領分である。ここでは世界の家系の中の位置だけを示す。</p><p class="register-note"><strong>追跡中。</strong> インドネシアのタマンサファリ・プリゲンでは、2018年にオーストラリア・ズーからWendyとWattleの2頭が来園した。2023年の報道で名前が出るのはWendyだけで、2025年にも園にウォンバットがいることは追えるが、現在の頭数と個体は公式には特定できない。ブラジルのサンパウロ水族館も、2023年まではPotatoとBurguerの2頭が名前で追えたが、2026年時点で展示が確認できるのは少なくとも1頭で、その個体の名前は公表されていない。</p><p class="source-row"><a class="extlink" href="https://phinemo.com/taman-safari-prigen-pasuruan-kedatangan-wombat-dan-red-necked-wallaby/" target="_blank" rel="noopener">出典：Phinemo（2018年）</a><a class="extlink" href="https://www.fimela.com/lifestyle/read/5339709/serunya-mengenal-satwa-dan-berlibur-di-taman-safari-prigen-jatim" target="_blank" rel="noopener">出典：Fimela（2023年）</a><a class="extlink" href="https://vemproparque.com.br/wombat-aquario-sao-paulo/" target="_blank" rel="noopener">出典：サンパウロ水族館発表の転載</a><a class="extlink" href="https://aquariodesp.com.br/site/animais-2/mamiferos-2/" target="_blank" rel="noopener">出典：サンパウロ水族館公式哺乳類リスト</a></p></div></details>
-          <details class="expansion-details"><summary data-i18n="world-register-4-h">表D オーストラリア代表（全頭名簿ではない）</summary><div class="details-body" data-i18n="world-register-4"><table class="register-table"><thead><tr><th scope="col">名前</th><th scope="col">施設</th><th scope="col">性別</th><th scope="col">生年／出身・血縁</th><th scope="col">確認時点</th></tr></thead><tbody><tr><td data-label="名前">Jedda</td><td data-label="施設">タロンガ動物園（NSW）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。繁殖母獣。出生の公式詳細は未確認</td><td data-label="確認時点">2026 園公式・報道<span class="row-sources"><a class="extlink" href="https://www.taronga.org.au/about/newsroom/media-releases/wombat-birth-continues-tarongas-breeding-success-story" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Yadu</td><td data-label="施設">タロンガ動物園</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2023年生まれ。母Jedda</td><td data-label="確認時点">2026 園の記事<span class="row-sources"><a class="extlink" href="https://www.taronga.org.au/about/newsroom/media-releases/wombat-joey-announcement" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Bira</td><td data-label="施設">タロンガ動物園</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。2025年ごろ生まれ。Jeddaの第5子</td><td data-label="確認時点">2026-10 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DXIm1ZBAcvK/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Poppy</td><td data-label="施設">National Zoo &amp; Aquarium（ACT）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。生年・出身未公表</td><td data-label="確認時点">2026-10 公式SNS</td></tr><tr><td data-label="名前">Milo</td><td data-label="施設">Healesville Sanctuary（VIC）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ヒメ。ca.2011</td><td data-label="確認時点">2025-10 公式SNS</td></tr><tr><td data-label="名前">Gem</td><td data-label="施設">Healesville Sanctuary</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ。ca.2015</td><td data-label="確認時点">2025-10 公式SNS</td></tr><tr><td data-label="名前">Harriet</td><td data-label="施設">アデレード動物園（SA）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2017年から在園と公式投稿</td><td data-label="確認時点">2025-10 公式SNS<span class="row-sources"><a class="extlink" href="https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Lillie</td><td data-label="施設">アデレード動物園</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。ca.2013–2014。2026年に他園から来園</td><td data-label="確認時点">2026-06 公式SNS<span class="row-sources"><a class="extlink" href="https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Juno</td><td data-label="施設">アデレード動物園</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2025年ごろ生まれの野生孤児</td><td data-label="確認時点">2026-08 公式SNS<span class="row-sources"><a class="extlink" href="https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Elara</td><td data-label="施設">アデレード動物園</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。Junoと同時期の孤児</td><td data-label="確認時点">2026-08 公式SNS<span class="row-sources"><a class="extlink" href="https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Sabine</td><td data-label="施設">Currumbin Wildlife Sanctuary（QLD）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。同園唯一の常駐個体と紹介</td><td data-label="確認時点">2026-10 公式SNS</td></tr><tr><td data-label="名前">Kinta</td><td data-label="施設">ドリームワールド（QLD）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ</td><td data-label="確認時点">2026-10 公式系配信</td></tr><tr><td data-label="名前">Edna</td><td data-label="施設">トロワナ（タスマニア）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ・タスマニア亜種。2026年に子が出袋</td><td data-label="確認時点">2026-08 公式SNS</td></tr><tr><td data-label="名前">（無名の子）</td><td data-label="施設">トロワナ</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">2026年生まれ。母Edna</td><td data-label="確認時点">2026-08 公式SNS</td></tr><tr><td data-label="名前">Pepper</td><td data-label="施設">トロワナ</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">ヒメ・タスマニア亜種</td><td data-label="確認時点">2026-09 公式SNS</td></tr><tr><td data-label="名前">Mish</td><td data-label="施設">トロワナ</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">ヒメ・タスマニア亜種</td><td data-label="確認時点">2026-09 公式SNS</td></tr><tr><td data-label="名前">Pancake</td><td data-label="施設">Devils@Cradle（タスマニア）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">推定2017-07-16生まれの野生孤児。放獣不適で終生飼育</td><td data-label="確認時点">2026-12-07 公式SNS</td></tr><tr><td data-label="名前">Grace</td><td data-label="施設">East Coast Natureworld（タスマニア）</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">ヒメ・タスマニア亜種</td><td data-label="確認時点">2026-03 公式SNS</td></tr></tbody></table><p class="register-note">タスマニアでは、頭数を公式に示す施設自体が少ない。Devils@Cradleは常駐1頭と明言する数少ない例である。救護して放獣を目指す子は、この表の飼育個体には数えていない。</p></div></details>
-        </div>
-        <div class="story expansion-story" data-i18n="world-register-limits"><h4>この名簿の限界</h4><p>名前と生年の両方が追えた個体は、全体のおよそ半数強にとどまる。ヨーロッパの計画繁殖と北米の繁殖個体は記録が厚く、豪州国内は「名前は分かるが生年は非公表」が大半だった。ZIMSのような園館間の台帳には当たっていないため、「未公表」は公開情報の限界であって、記録が存在しないという意味ではない。この節は、完成した世界名簿ではなく、確認日つきで育てていく名簿である。</p></div>
+        <p class="shelf-pointer" data-i18n="shelf-pointer-register">名前と所在を一頭ずつ追った地域別の表は、資料棚の<a href="#register">「名前で引く個体表」</a>にある。読み進める人は、このまま顔ぶれのほうへ。</p>
       </section>
 
-        <nav class="pager" aria-label="章の移動" data-i18n-aria="pager-aria">
-          <button type="button" class="pager-btn next" data-go="2" data-i18n="pager1-next">次の章へ →<span class="to">第2章 ウォンバットと生きる人々</span></button>
-        </nav>
-      </div>
-
-      <div class="chapter" data-ch="2">
-      <div class="chapter-head" id="ch2">
-        <p class="ch-label" data-i18n="ch2-label">第2章</p>
-        <h2 data-i18n="ch2-h2">ウォンバットと生きる人々</h2>
-        <p class="ch-intro" data-i18n="ch2-intro">名前で呼ばれる個体たちと、彼らを守る人たち。人とウォンバットの暮らしを見る。</p>
-      </div>
+      <p class="bridge" data-i18n="bridge-famous">家系の糸の先にいるのは、一頭ずつの顔である。よく知られた名前たちを並べてみる。</p>
 
       <section class="subsec" id="famous">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch2-label">第2章</span><div><h3 data-i18n="fam-h">有名なウォンバットたち</h3><p data-i18n="fam-sub">名前で呼ばれる個体たち。長寿の系譜と、動画で世界に知られた顔ぶれ。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="fam-h">有名なウォンバットたち</h3><p data-i18n="fam-sub">名前で呼ばれる個体たち。長寿の系譜と、動画で世界に知られた顔ぶれ。</p></div></div>
 
         <div class="famous">
           <article class="person star">
             <div>
-              <div class="who" data-i18n="patrick-who"><h3>パトリック</h3><span class="where">オーストラリア・バララット</span></div>
+              <div class="who" data-i18n="patrick-who"><h3>パトリック<span class="also-known">（Patrick）</span></h3><span class="where">オーストラリア・バララット</span></div>
               <p data-i18n="patrick-p">「世界一有名なウォンバット」。2017年、飼育下の有袋類として史上最長寿の <span class="age">少なくとも30歳200日</span> で没した。その「最長寿」の座は、五月山の<strong>ワイン</strong>が継いでいる。世界の記録と日本の園が、1頭の生涯でつながっている。</p>
               <a class="extlink" href="https://www.guinnessworldrecords.com/world-records/oldest-marsupial" target="_blank" rel="noopener" data-i18n="patrick-src">出典：ギネス世界記録</a>
             </div>
@@ -843,20 +820,22 @@
             <a class="extlink" href="https://today.line.me/th/v3/article/9mLyBPe" target="_blank" rel="noopener" data-i18n="aisa-src">出典：LINE TODAY（園の公式紹介）</a>
           </article>
           <article class="person">
-            <div class="who" data-i18n="clover-who"><h3>クローバー</h3><span class="where">トロント</span></div>
+            <div class="who" data-i18n="clover-who"><h3>クローバー<span class="also-known">（Clover）</span></h3><span class="where">トロント</span></div>
             <p data-i18n="clover-p">2026年生まれ。同園で<strong>30年以上ぶり</strong>に育った子で、名前は<strong>1万6千票超</strong>の一般投票で決まった。</p>
             <a class="extlink" href="https://www.torontozoo.com/mediaroom/press2026/20261007" target="_blank" rel="noopener" data-i18n="clover-src">出典：トロント動物園</a>
           </article>
           <article class="person">
-            <div class="who" data-i18n="otto-who"><h3>オットー</h3><span class="where">米・アルバカーキ</span></div>
+            <div class="who" data-i18n="otto-who"><h3>オットー<span class="also-known">（Otto）</span></h3><span class="where">米・アルバカーキ</span></div>
             <p data-i18n="otto-p">北米唯一のタスマニア亜種（ヒメ）の最後の1頭。2025年7月19日、<span class="age">16歳</span>で安楽死された。その死で、北米のタスマニア亜種はいなくなった。</p>
             <a class="extlink" href="https://www.cabq.gov/artsculture/biopark/news/abq-biopark-grieves-the-loss-of-resident-wombat" target="_blank" rel="noopener" data-i18n="otto-src">出典：アルバカーキ市公式発表</a>
           </article>
         </div>
       </section>
 
+      <p class="bridge" data-i18n="bridge-protectors">名前で呼ばれる個体のそばには、必ず世話をする人がいる。今度は守る側の顔ぶれを。</p>
+
       <section class="subsec" id="protectors">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch2-label">第2章</span><div><h3 data-i18n="pro-h">守る人たち</h3><p data-i18n="pro-sub">豪州各地で、保護・治療・野生復帰を担う団体たち。その多くが、1頭との出会いから始まっている。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="pro-h">守る人たち</h3><p data-i18n="pro-sub">豪州各地で、保護・治療・野生復帰を担う団体たち。その多くが、1頭との出会いから始まっている。</p></div></div>
 
         <div class="orgs">
           <article class="org">
@@ -899,8 +878,10 @@
         <p class="morelinks" data-i18n="pro-morelinks">関連リンク：<a href="https://mangemanagement.org.au/" target="_blank" rel="noopener">Mange Management</a>（疥癬治療）／<a href="https://wombatrescuetas.org.au/who-we-are/" target="_blank" rel="noopener">Wombat Rescue Tasmania</a></p>
       </section>
 
+      <p class="bridge" data-i18n="bridge-causes">そして、名前のある生涯には最期の記録も残る。野生の死因とは違う、公表された訃報と症例の側から見る。</p>
+
       <section class="subsec" id="causes-of-death">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch2-label">第2章</span><div><h3 data-i18n="cod-h">飼育下の死因</h3><p data-i18n="cod-sub">公表された訃報と症例報告からたどれる、飼育下の最期の記録。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="cod-h">飼育下の死因</h3><p data-i18n="cod-sub">公表された訃報と症例報告からたどれる、飼育下の最期の記録。</p></div></div>
 
         <p data-i18n="cod-intro">世界の園で死因まで公表された事例は多くありません。公式発表と学術報告を当たって確認できたのは<strong>17件</strong>で、血統登録（スタッドブック）全体の死因を集計した公表資料はありません。ここに並ぶのは、公表された事例の傾向であって、飼育下全体の統計ではない点に注意が必要です。</p>
 
@@ -921,21 +902,10 @@
         <p class="morelinks" data-i18n="cod-morelinks">飼育下で知られる健康上の問題（寄生虫・感染症・足のトラブルなど）の総覧は、飼育マニュアルにもまとめられています：<a href="https://chloelikeswombats.weebly.com/uploads/2/4/2/1/24213535/wombat_husbandry_manual.pdf" target="_blank" rel="noopener">Wombat Husbandry Manual（Treby 2005）</a></p>
       </section>
 
-        <nav class="pager" aria-label="章の移動" data-i18n-aria="pager-aria">
-          <button type="button" class="pager-btn prev" data-go="1" data-i18n="pager2-prev">← 前の章へ<span class="to">第1章 動物としてのウォンバット</span></button>
-          <button type="button" class="pager-btn next" data-go="3" data-i18n="pager2-next">次の章へ →<span class="to">第3章 文化の中のウォンバット</span></button>
-        </nav>
-      </div>
-
-      <div class="chapter" data-ch="3">
-      <div class="chapter-head" id="ch3">
-        <p class="ch-label" data-i18n="ch3-label">第3章</p>
-        <h2 data-i18n="ch3-h2">文化の中のウォンバット</h2>
-        <p class="ch-intro" data-i18n="ch3-intro">伝承とファンの営み、本や映像、音楽やモノまで。人の文化の中に息づく姿をたどる。</p>
-      </div>
+      <div class="scene-head" id="scene-culture"><span class="scene-dot" aria-hidden="true">5</span><div><h2 data-i18n="scene-culture-h">人はどう愛してきたか</h2><p data-i18n="scene-culture-p">最期の記録のあとで、時間の向きを変える。ウォンバットと人の付き合いは、動物園よりずっと前から続いている。</p></div></div>
 
       <section class="subsec" id="tradition">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch3-label">第3章</span><div><h3 data-i18n="trad-h">伝承と物語</h3><p data-i18n="trad-sub">ウォンバットと先住民の関わりは、英語の名前そのものに残っている。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="trad-h">伝承と物語</h3><p data-i18n="trad-sub">ウォンバットと先住民の関わりは、英語の名前そのものに残っている。</p></div></div>
 
         <div class="regions">
           <article class="region">
@@ -960,11 +930,13 @@
           <p style="margin:0" data-i18n="trad-callout"><b>言葉は今も生きている。</b>ウォンバットは、現代の再興言語パルワ・カニで <strong>prupilathina</strong> と呼ばれる。2025年には、タスマニア州の病院の子ども病棟が <strong>「Wombat Ward / prupilathina」</strong> と改名された。伝承の言葉が、現代の暮らしの場所の名になっている。</p>
         </div>
 
-        <div class="note" data-i18n="trad-note"><b>現代の協働。</b>キタケバナの第3拠点では、<strong>Gunggari</strong> の Traditional Owners が州政府や The Wombat Foundation と保全に協働している。その拠点は <strong>「Dhuny Yumba（ウォンバットの家）」</strong> と名付けられた（第1章「本国3種とキタケバナの回復」）。先住民の言葉と知恵が、いまの保全の土台に戻ってきている。</div>
+        <div class="note" data-i18n="trad-note"><b>現代の協働。</b>キタケバナの第3拠点では、<strong>Gunggari</strong> の Traditional Owners が州政府や The Wombat Foundation と保全に協働している。その拠点は <strong>「Dhuny Yumba（ウォンバットの家）」</strong> と名付けられた（「本国3種とキタケバナの回復」）。先住民の言葉と知恵が、いまの保全の土台に戻ってきている。</div>
       </section>
 
+      <p class="bridge" data-i18n="bridge-fan">土地の言葉と伝承の次は、海を越えて広がった愛着のほうへ。ヴィクトリア朝のアトリエから、いまのファンまで。</p>
+
       <section class="subsec" id="fan-culture">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch3-label">第3章</span><div><h3 data-i18n="fan-h">ファンと人の文化</h3><p data-i18n="fan-sub">「ウォンバッター」の系譜は、ヴィクトリア朝の画家のアトリエから始まっている。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="fan-h">ファンと人の文化</h3><p data-i18n="fan-sub">「ウォンバッター」の系譜は、ヴィクトリア朝の画家のアトリエから始まっている。</p></div></div>
 
         <div class="quote">
           <h3 style="margin-top:0" data-i18n="rossetti-h">ウォンバットに魅入られた画家 ― ロセッティ</h3>
@@ -1011,8 +983,67 @@
         </div>
       </section>
 
+      <p class="bridge" data-i18n="bridge-shelves">愛着は、作品とモノにも残っている。目録として引けるように、2つの棚に分けて置いた。</p>
+
+      <div class="entrance-row">
+        <a class="shelf-entrance" href="#works" data-i18n="entrance-works"><span class="se-kicker">資料棚</span><strong>作品になったウォンバット</strong><span class="se-text">研究の土台の本から国民的絵本、映像、音楽まで。ウォンバットを主題にした作品の系譜を、題名から引ける目録で。</span><span class="se-go">資料棚で開く →</span></a>
+        <a class="shelf-entrance" href="#objects-town" data-i18n="entrance-objects"><span class="se-kicker">資料棚</span><strong>モノとまちに残るウォンバット</strong><span class="se-text">毛を紡ぎ、標本を残し、まちに置く。工芸と博物館、グッズと標識――暮らしの風景の中のウォンバット。</span><span class="se-go">資料棚で開く →</span></a>
+      </div>
+
+      <section class="closing" aria-label="締め" data-i18n-aria="closing-aria">
+        <p data-i18n="closing-1">穴の中で代謝を落として眠る動物の話が、血統登録の台帳と、画家のアトリエと、まちのマンホールまでつながってしまった。それがこの動物の不思議なところで、少ないからこそ一頭に歴史があり、静かだからこそ人のほうが近づいていく。</p>
+        <p data-i18n="closing-2">道はここで終わる。後ろの資料棚は、気になった名前や場所や題名を、好きなときに引くためのものである。</p>
+      </section>
+
+      <div class="shelf-head" id="shelf">
+        <h2 data-i18n="shelf-h">資料棚</h2>
+        <p data-i18n="shelf-p">通読のための場所ではない。観察地、個体表、年表、目録、索引――必要なときに、必要な棚だけを開いてほしい。各棚の終わりから、本編の関係する場所へ戻れる。</p>
+      </div>
+
+      <section class="subsec" id="wild-places">
+        <div class="sub-head"><div><h3 data-i18n="wild-places-h">野生に会える場所 ― 保証のない約束</h3><p data-i18n="wild-places-sub">公式が観察地・生息地として示す8か所を、確からしさの違いごと並べる。</p></div></div>
+        <div data-i18n="wild-places-intro"><p>野生のウォンバットに、開園時刻はない。主として夜に動く動物で、夕方から朝が観察の基本になる。涼しい土地や時期には明るい時間に草を食べることもあるが、それは約束ではない。ここでは観光宣伝の「必ず会える」を使わず、公園や州政府が観察地・生息地として示す場所だけを、確からしさの違いごと並べる。</p><p class="source-row"><a class="extlink" href="https://www.environment.nsw.gov.au/sites/default/files/2026-06/guidelines-for-the-initial-treatment-and-care-of-rescued-wombats-260174.pdf" target="_blank" rel="noopener">出典：NSW州政府</a></p></div>
+        <div class="details-list">
+          <details class="expansion-details"><summary data-i18n="wild-place-1-h">マライア島国立公園（タスマニア）― 車のない島の草地</summary><div class="details-body" data-i18n="wild-place-1"><p class="place-meta">ヒメウォンバット／タスマニア州立公園当局が観察地に挙げる</p><p>タスマニアの公園当局がウォンバットを見られる場所として挙げる3か所の一つ。島のウォンバットには人の手も入っている。1960年代初め、動物保護区づくりの中でフリンダース島のウォンバットなどが島へ運ばれた。つまりここは「手つかずの楽園」ではなく、保護の歴史を背負った島で、いま野生として暮らす個体に会う場所である。アクセスはトリアブンナからの旅客フェリーで、車は入れず、島内に店やカフェもない。食料と水、防寒・防水を持ち、帰りの船から逆算して歩く。</p><p class="source-row"><a class="extlink" href="https://parks.tas.gov.au/discovery-and-learning/wildlife/land-mammals/wombats" target="_blank" rel="noopener">出典：観察地</a><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/maria-island-national-park/maria-island-history" target="_blank" rel="noopener">出典：歴史・アクセス</a><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/maria-island-national-park" target="_blank" rel="noopener">出典：公園公式</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="wild-place-2-h">クレイドル・マウンテン（タスマニア）― 高原の夕暮れ</summary><div class="details-body" data-i18n="wild-place-2"><p class="place-meta">ヒメウォンバット／公式が観察地に挙げる</p><p>氷河の谷、ボタン・グラスの荒原、雨林が重なる公園で、公式はウォンバット、タスマニアデビル、クオール、カモノハシ、ハリモグラに出会う機会があると書く。ビジターセンターからロニー・クリーク、ダヴ湖へはシャトルバスが走り、有効なパークスパスと乗車の手続きが要る。山の天気と帰りのバスを先に確かめ、夜の運転はできるだけ避ける。夕暮れの観察と、暗くなってからの移動は分けて考える場所である。</p><p class="source-row"><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/cradle-mountain" target="_blank" rel="noopener">出典：公園公式</a><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/cradle-mountain/cradle-mountain-shuttle-bus-information" target="_blank" rel="noopener">出典：シャトル</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="wild-place-3-h">マウント・ウィリアム国立公園（タスマニア北東部）― 芝生のような海岸</summary><div class="details-body" data-i18n="wild-place-3"><p class="place-meta">ヒメウォンバット／公式が観察地に挙げる</p><p>ベイ・オブ・ファイヤーズ北端の公園。公式によれば、wukalina／マウント・ウィリアム周辺では草を食べる有袋類が多く、芝生のような開けた場所ができ、その一部にキャンプ地がある。ウォンバットのほかフォレスターカンガルー、ワラビー、ハリモグラ、タスマニアデビルも暮らす。にぎやかな名所というより、海岸のキャンプ地で夕方と朝を待つ型の観察地である。</p><p class="source-row"><a class="extlink" href="https://parks.tas.gov.au/explore-our-parks/mount-william-national-park" target="_blank" rel="noopener">出典：公園公式</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="wild-place-4-h">ベンディーラ・レクリエーションエリア（NSW、カンガルー・ヴァレー）― キャンプ地を通る住民</summary><div class="details-body" data-i18n="wild-place-4"><p class="place-meta">ヒメウォンバット／管理者が明け方・夕暮れの通過を明記</p><p>シドニーの南約150km、カンガルー川沿いのキャンプ地。管理者WaterNSWは、大きなヒメウォンバットの個体群が暮らし、特に明け方と夕暮れにキャンプ地をよく歩くと書く。写真は歓迎されるが、触る・餌をやる場所ではない。ここでは疥癬も現実で、WaterNSWとタスマニア大学による治療プログラムが行われた。キャンプは予約制で、大雨では閉まることがあり、携帯電話の電波も限られる。</p><p class="source-row"><a class="extlink" href="https://www.waternsw.com.au/nsw-dams/greater-sydney-dams/bendeela-recreation-area" target="_blank" rel="noopener">出典：WaterNSW</a><a class="extlink" href="https://www.waternsw.com.au/news/featured-stories/2023/wombat-mange-treatment-a-success-at-bendeela" target="_blank" rel="noopener">出典：疥癬治療の報告</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="wild-place-5-h">コジオスコ国立公園（NSW）― 「名所」より広い生息地</summary><div class="details-body" data-i18n="wild-place-5"><p class="place-meta">ヒメウォンバット／広く生息するが、一点での観察保証はない</p><p>2022–23年のNSW国立公園当局の生態モニタリングでは、ヒメウォンバットの占有率は69％とされ、公園全体に広く、普通に見られる種と評価された。ただしこれは調査地点での検出の話で、旅行者が特定のキャンプ地でその晩に会える確率ではない。スレドボ・ディギングスのような川沿いのキャンプ地を拠点に、巣穴や四角い糞といった痕跡も含めて高原を読む場所として置きたい。冬は雪道の条件が観察以前の問題になる。</p><p class="source-row"><a class="extlink" href="https://www.environment.nsw.gov.au/sites/default/files/2025-02/kosciuszko-national-park-2022-23-scorecard-240364.pdf" target="_blank" rel="noopener">出典：生態モニタリング</a><a class="extlink" href="https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/thredbo-diggings-campground" target="_blank" rel="noopener">出典：キャンプ地</a><a class="extlink" href="https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/thredbo-diggings-campground/visitor-info" target="_blank" rel="noopener">出典：アクセス</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="wild-place-6-h">ウィルソンズ・プロモントリー国立公園（ビクトリア）― 野生動物のための小道</summary><div class="details-body" data-i18n="wild-place-6"><p class="place-meta">ヒメウォンバット／公式の観察路あり</p><p>本土最南端の公園には、開けた草地を横切るProm Wildlife Walkがあり、公式ガイドはカンガルー、ワラビー、エミュー、ウォンバットを見るための道とする。Parks Victoriaは冬について、人が少なく、ウォンバットが日没ごろ巣穴から出てくる姿に目を向けよと書いている。道端で見るときは車を安全に寄せ、餌で近づけない。</p><p class="source-row"><a class="extlink" href="https://www.parks.vic.gov.au/news/2024/11/08/03/20/Wildlife-Walk-Start-of-Works" target="_blank" rel="noopener">出典：観察路</a><a class="extlink" href="https://www.parks.vic.gov.au/news/2024/05/31/05/57/wilsons-prom-in-winter" target="_blank" rel="noopener">出典：冬の案内</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="wild-place-7-h">ケープ・コンラン海岸公園（ビクトリア東部）― 静かな海岸の偶然</summary><div class="details-body" data-i18n="wild-place-7"><p class="place-meta">ヒメウォンバット／生息は公式、観察の名所としては控えめに</p><p>ビクトリア東端のウィルダネス・コースト。Parks Victoriaはウォンバット、レースモニター、ミナミブラウンバンディクート、ポトルーなどが暮らす公園と紹介する。ビクトリアの野生動物観察の一般指針どおり、狙うなら明け方と夕暮れ。ただし公式が「この草地、この時刻」と示す場所ではないので、海岸キャンプのおまけとして出会いを待つカードにする。</p><p class="source-row"><a class="extlink" href="http://www.parks.vic.gov.au/places-to-see/parks/cape-conran-coastal-park" target="_blank" rel="noopener">出典：公園公式</a><a class="extlink" href="https://www.parks.vic.gov.au/things-to-do/wildlife-viewing" target="_blank" rel="noopener">出典：野生動物観察の時間帯</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="wild-place-8-h">ブルックフィールド保全公園（南オーストラリア）― ミナミケバナの乾いた国</summary><div class="details-body" data-i18n="wild-place-8"><p class="place-meta">ミナミケバナウォンバット／朝夕を公式が勧める</p><p>タスマニアや東部の森とは景色が違う。ブランチタウン近くの半乾燥地で、南オーストラリア州の動物エンブレムであるミナミケバナに会う候補地。州政府は早朝か夕方遅くが最良とし、公園当局は約1km、45分から1時間のThree Habitat Walkを早朝に歩けば、草を食べに出る個体に運よく出会えるかもしれないと書く。「かもしれない」までが正直な案内である。</p><p class="source-row"><a class="extlink" href="https://www.environment.sa.gov.au/goodliving/posts/2025/05/6-activities-to-do-in-the-murraylands" target="_blank" rel="noopener">出典：南オーストラリア州政府</a><a class="extlink" href="https://www.parks.sa.gov.au/insider-tips/riverland-parks" target="_blank" rel="noopener">出典：公園当局</a></p></div></details>
+        </div>
+        <div class="story expansion-story" data-i18n="wild-etiquette"><h4>近づき方の礼儀 ― 2メートルは目標ではない</h4><p>タスマニアの公園当局は、在来動物から最低2メートル離れ、餌をやらないことを求める。</p><p class="source-row"><a class="extlink" href="https://parks.tas.gov.au/discovery-and-learning/wildlife/caring-for-wildlife" target="_blank" rel="noopener">出典：タスマニア州立公園当局</a></p><p>2メートルは「そこまで寄ってよい距離」ではなく下限である。個体が食事をやめる、進路を変える、巣穴への道をふさがれるなら、こちらが近すぎる。追わない、囲まない、餌で呼ばない、触らない。写真は相手がそのまま暮らし続けられる距離から。車では夕暮れから明け方に速度を落とし、可能なら保護区内の夜間運転を避ける。</p></div>
+        <details class="expansion-details standalone"><summary data-i18n="wild-mange-h">疥癬らしい個体を見たら ― 治療者にならず、目撃者になる</summary><div class="details-body" data-i18n="wild-mange"><p>毛が抜け、皮膚が厚くかさぶた状になった個体を見ても、捕まえたり、自分の薬を付けたりしない。安全な距離から場所・日時・状態を記録し、写真が撮れるなら添えて、その土地の管理者か州の窓口へ知らせる。</p><ul class="contact-list"><li>タスマニアではNRE Tasが負傷・疥癬のウォンバットの報告を受け付ける（(03) 6165 4305／wildlife.services@nre.tas.gov.au）。負傷・孤児の動物については、タスマニアの公園当局が24時間のBonorong Wildlife Rescue（0447 264 625）を案内する。</li><li>NSWでは最寄りの獣医か許可を受けた野生動物リハビリ事業者へ、場所と状態をできるだけ詳しく伝える。</li><li>ビクトリアではParks VictoriaがWildlife Victoria（(03) 8400 7300）を案内する。</li><li>南オーストラリアの国立公園内では、州政府は公園の地域当直官への連絡を示す。</li><li>ベンディーラではWaterNSW自身が、気になる個体を写真付きフォームで知らせるよう案内してきた。</li></ul><p>連絡先は変わるので、番号より公式ページへのリンクを正本にする。 連絡先は2026年12月12日に公式ページで確認した。</p><p class="source-row"><a class="extlink" href="https://nre.tas.gov.au/Documents/Wombat%20Mange%20Information%20Sheet.pdf" target="_blank" rel="noopener">出典：タスマニアの疥癬</a><a class="extlink" href="https://parks.tas.gov.au/discovery-and-learning/wildlife/caring-for-wildlife" target="_blank" rel="noopener">出典：タスマニアの救護</a><a class="extlink" href="https://www.environment.nsw.Gov.Au/about-us/report-a-problem-or-incident" target="_blank" rel="noopener">出典：NSW</a><a class="extlink" href="https://www.parks.vic.gov.au/things-to-do/wildlife-viewing" target="_blank" rel="noopener">出典：ビクトリア</a><a class="extlink" href="https://www.environment.sa.gov.au/topics/animals-and-plants/helping-protecting-wildlife/helping-wildlife" target="_blank" rel="noopener">出典：南オーストラリア</a><a class="extlink" href="https://www.waternsw.com.au/news/featured-stories/2023/wombat-mange-treatment-a-success-at-bendeela" target="_blank" rel="noopener">出典：ベンディーラ</a></p></div></details>
+        <div class="note expansion-note" data-i18n="wild-not-go"><h4>会いに行かない場所 ― キタケバナ</h4><p>3種すべてを野生で見に行く地図にはしない。エッピング・フォレストは学術国立公園で、キタケバナウォンバット保護のため一般公開されていないと地元自治体が明記する。ここでの「行かない」は、観察旅行の失敗ではなく保全への参加である。</p><p class="source-row"><a class="extlink" href="https://www.isaac.qld.gov.au/Residents/Environment/Biodiversity/Endangered-or-threatened-species" target="_blank" rel="noopener">出典：地元自治体</a></p></div>
+      </section>
+
+      <p class="back-row" data-i18n="back-wild-places"><a href="#scene-wild">↑ 「野生ではどう生きるか」へ戻る</a><a href="#map">全体の地図へ</a></p>
+
+      <section class="subsec" id="register-sec">
+        <div class="sub-head" id="register"><div><h3 data-i18n="register-h">名前で引く個体表</h3><p data-i18n="register-sub">園や公的機関の公開情報で名前と所在を追えた個体を、確認時点つきで並べる。</p></div></div>
+        <p data-i18n="register-intro">ただし、これは世界同時の頭数調査ではない。園によって、個体名も生年も公表する園と、頭数すら出さない園がある。ここに並ぶのは、園や公的機関の公開情報で名前と所在を追えた個体であり、表の「確認時点」は、その個体がその園にいると最後に追えた時点である。古い確認は古いまま示す。名前が公表されていない個体や、所在を追い切れていない個体は、表の後の別枠に分けた。</p>
+        <div class="note expansion-note" data-i18n="world-register-reading"><h4>表の読み方</h4><p>豪州外は、名前を追えた個体をできるだけ挙げた。豪州は施設が非常に多く全頭名簿が存在しないため、繁殖の中心、日本や海外とのつながり、近年の公式確認がある代表個体だけを選んだ。「未公表」は、園の台帳にないという意味ではなく、公開情報では追えないという意味である。</p></div>
+        <div class="details-list register-list">
+          <details class="expansion-details"><summary data-i18n="world-register-1-h">表A ヨーロッパ</summary><div class="details-body" data-i18n="world-register-1"><table class="register-table"><thead><tr><th scope="col">名前</th><th scope="col">園</th><th scope="col">性別</th><th scope="col">生年／出身・血縁</th><th scope="col">確認時点</th></tr></thead><tbody><tr><td data-label="名前">Apari</td><td data-label="園">デュイスブルク（独）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2018、デュイスブルク生まれ。母Tinsel</td><td data-label="確認時点">2025-07 園公式<span class="row-sources"><a class="extlink" href="https://zoo-duisburg.de/unser-zoo/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=429&amp;cHash=e4fd6ce61ab54f69ea4bc131cad33c6c" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Hope</td><td data-label="園">デュイスブルク</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2020、ハマートン（英）生まれ</td><td data-label="確認時点">2025-07 園公式<span class="row-sources"><a class="extlink" href="https://zoo-duisburg.de/unser-zoo/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=429&amp;cHash=e4fd6ce61ab54f69ea4bc131cad33c6c" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Ellie</td><td data-label="園">デュイスブルク</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2020。2024年にプラハから移入と報道</td><td data-label="確認時点">2024-08 報道<span class="row-sources"><a class="extlink" href="https://www.rundschauduisburg.de/2024/08/24/neuer-wombat-im-zoo-duisburg-willkommen-ellie/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">（無名の子）</td><td data-label="園">デュイスブルク</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">推定2024-12生まれ。Apari×Hopeの第2子</td><td data-label="確認時点">2025-07 園公式<span class="row-sources"><a class="extlink" href="https://zoo-duisburg.de/unser-zoo/aktuelles/detailansicht?tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=429&amp;cHash=e4fd6ce61ab54f69ea4bc131cad33c6c" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Kelly</td><td data-label="園">ハノーファー（独）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2016、コペンハーゲン生まれ</td><td data-label="確認時点">2025-12 後援会リスト<span class="row-sources"><a class="extlink" href="https://Zoofreunde-hannover.de/Tasmanischer_Nacktnasenwombat_2025-12.pdf" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Maya</td><td data-label="園">ハノーファー</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2018、ブダペスト生まれ。Molly×Wallyの子</td><td data-label="確認時点">2025-12 後援会リスト<span class="row-sources"><a class="extlink" href="https://Zoofreunde-hannover.de/Tasmanischer_Nacktnasenwombat_2025-12.pdf" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Wendy</td><td data-label="園">ヴィルヘルマ（独）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2020、ブダペスト生まれ。父母は公式未公表</td><td data-label="確認時点">2023-11 園公式（古い）<span class="row-sources"><a class="extlink" href="https://webcam02.wilhelma.de/fileadmin/user_upload/Aktuelles/Presse/2023/2023-11-29-Wombats/KW48b_Wombats_29.11.2023.pdf" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Windemere</td><td data-label="園">ヴィルヘルマ</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">2020、タスマニアの施設で繁殖</td><td data-label="確認時点">2024年秋 獣医療事例</td></tr><tr><td data-label="名前">Kochii</td><td data-label="園">ハレ（独）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">生年・出身未公表。Cocoの母</td><td data-label="確認時点">2026 園公式<span class="row-sources"><a class="extlink" href="https://zoo-halle.de/gebirge/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Ethan</td><td data-label="園">ハレ</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2023、ハノーファー生まれ。Kelly×Mayaの子</td><td data-label="確認時点">2025-11 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DRSfhQ3DHGP/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Coco</td><td data-label="園">ハレ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">2025-09、ハレ生まれ。母Kochii、父Cody</td><td data-label="確認時点">2026-06 命名<span class="row-sources"><a class="extlink" href="https://zoo-halle.de/gebirge/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Molly</td><td data-label="園">ブダペスト（ハンガリー）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">2008、タスマニアの園出身</td><td data-label="確認時点">2024 園公式・財団リスト<span class="row-sources"><a class="extlink" href="https://zoobudapest.com/en/news/the-wombat-castle-has-been-completed-and-a-new-resident-has-arrived/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Wally</td><td data-label="園">ブダペスト</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">2008、タスマニアの園出身</td><td data-label="確認時点">2024 園公式・財団リスト<span class="row-sources"><a class="extlink" href="https://zoobudapest.com/en/news/the-wombat-castle-has-been-completed-and-a-new-resident-has-arrived/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Mia</td><td data-label="園">ブダペスト</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ca.2021、ブダペスト生まれ。Molly×Wallyの子</td><td data-label="確認時点">2024 園公式<span class="row-sources"><a class="extlink" href="https://zoobudapest.com/en/news/the-wombat-castle-has-been-completed-and-a-new-resident-has-arrived/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Kaoota</td><td data-label="園">ブダペスト</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2020、コペンハーゲン生まれ</td><td data-label="確認時点">2024 園公式<span class="row-sources"><a class="extlink" href="https://zoobudapest.com/en/news/the-wombat-castle-has-been-completed-and-a-new-resident-has-arrived/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Cooper</td><td data-label="園">プラハ（チェコ）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2020、ハノーファー生まれ。Kelly×Mayaの子</td><td data-label="確認時点">2026-04 園公式<span class="row-sources"><a class="extlink" href="https://www.zoopraha.cz/en/about-zoo/news/16104-prague-zoo-s-wombat-joey-has-left-its-pouch" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Winkleigh</td><td data-label="園">プラハ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">2019-02、トロワナ生まれ、コペンハーゲン経由</td><td data-label="確認時点">2026-04 園公式<span class="row-sources"><a class="extlink" href="https://www.zoopraha.cz/en/about-zoo/news/14090-female-wombat-on-her-way-to-prague-zoo" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Barunga</td><td data-label="園">プラハ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">推定2025-06初旬、プラハ生まれ。Cooper×Winkleighの第2子</td><td data-label="確認時点">2026-04 園公式<span class="row-sources"><a class="extlink" href="https://www.zoopraha.cz/en/about-zoo/news/16133-prague-zoo-s-young-wombat-is-a-female" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Mersey</td><td data-label="園">ボーバル（仏）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">2023-09、プラハ生まれ。Cooper×Winkleighの第1子</td><td data-label="確認時点">2026-03末 移送<span class="row-sources"><a class="extlink" href="https://actus.zoobeauval.com/bienvenue-animaux-terres-rouges/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Sandy</td><td data-label="園">ボーバル</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ca.2025、ハノーファー生まれ。Kelly×Mayaの子</td><td data-label="確認時点">2026-03 移送記録<span class="row-sources"><a class="extlink" href="https://www.beauvalnature.org/nos-actualites/nouveaute-parrainage-wombats-beauval" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Tinsel</td><td data-label="園">Pairi Daiza（ベルギー）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">生年未公表。Apariの母</td><td data-label="確認時点">2024 移送報道（古い）<span class="row-sources"><a class="extlink" href="https://www.rundschauduisburg.de/2024/08/24/neuer-wombat-im-zoo-duisburg-willkommen-ellie/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Ellie</td><td data-label="園">ロングリート（英）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。南オーストラリア州のClelandから来園</td><td data-label="確認時点">2025-09 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.longleat.co.uk/things-to-do/animals/southern-hairy-nosed-wombat" target="_blank" rel="noopener">園公式</a></span></td></tr></tbody></table><p class="register-note"><strong>名前が公表されていない園々。</strong> コペンハーゲンは園公式年報の台帳で2024-12-31時点7頭（3♂・4♀）だが、現存個体の名前は公表されていない。2026-08には同園からイタリアのLa Torbieraへ1頭が移り、その個体の名前・性別も未公表である。英国ハマートンとオランダBestZooも飼育は追えるが、現在の個体名と構成は公式には確認できない。デュイスブルク生まれのNandalieと、ブダペストの財団リストに名前だけあるTasiは追跡中である。</p><p class="source-row"><a class="extlink" href="https://content.zoo.dk/media/vz2pemif/dyrebestandsliste-2024-2.pdf" target="_blank" rel="noopener">出典：コペンハーゲン公式年報・個体台帳2024</a><a class="extlink" href="https://www.instagram.com/reel/DcBp-w0CSyC/" target="_blank" rel="noopener">出典：La Torbiera公式Instagram</a><a class="extlink" href="https://hamertonzoopark.com/our-animals/marsupials/" target="_blank" rel="noopener">出典：ハマートン公式</a><a class="extlink" href="https://allatkertialapitvany.hu/orokbefogadhato-allatok" target="_blank" rel="noopener">出典：ブダペスト財団リスト</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="world-register-2-h">表B 北米</summary><div class="details-body" data-i18n="world-register-2"><table class="register-table"><thead><tr><th scope="col">名前</th><th scope="col">園</th><th scope="col">性別</th><th scope="col">生年／出身・血縁</th><th scope="col">確認時点</th></tr></thead><tbody><tr><td data-label="名前">Mia</td><td data-label="園">ブルックフィールド（米）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2018-08-08、同園生まれ。母Kambora</td><td data-label="確認時点">2025-04 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DImbHpEuRlI/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Arthur</td><td data-label="園">トロント（カナダ）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。ca.2011、南オーストラリア州の野生孤児</td><td data-label="確認時点">2026-10 園公式<span class="row-sources"><a class="extlink" href="https://www.torontozoo.com/mediaroom/press2026/20261007" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Matilba</td><td data-label="園">トロント</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。生年・出生園は公式未公表</td><td data-label="確認時点">2026-11 園公式SNS</td></tr><tr><td data-label="名前">Clover</td><td data-label="園">トロント</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2026年生まれ。Arthur×Matilbaの子</td><td data-label="確認時点">2026-11 園公式SNS</td></tr><tr><td data-label="名前">Gordon</td><td data-label="園">ズー・マイアミ（米）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。ca.2017–2018、ロサンゼルス出身</td><td data-label="確認時点">2026-08 園公式<span class="row-sources"><a class="extlink" href="https://www.facebook.com/zoomiami/posts/pfbid0J7G6GCzuFnfxtPAYyeEYDeCx9vzpZu8hgvZZKLSxcFch9vS9bjVxWZf3yQyF34tdl" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Adelaid</td><td data-label="園">ズー・マイアミ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2017-02-04、ブルックフィールド生まれ。母Kambora</td><td data-label="確認時点">2026-08 園公式<span class="row-sources"><a class="extlink" href="https://www.facebook.com/zoomiami/posts/pfbid0J7G6GCzuFnfxtPAYyeEYDeCx9vzpZu8hgvZZKLSxcFch9vS9bjVxWZf3yQyF34tdl" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Kirra</td><td data-label="園">ズー・マイアミ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。推定2026-01-19生まれ。Gordon×Adelaidの子</td><td data-label="確認時点">2026-12-02 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/p/DezLm6Rl-Va/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Murray</td><td data-label="園">ロサンゼルス（米）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。生年・出身未公表</td><td data-label="確認時点">2026-10 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DepCR7LCUXL/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Glen</td><td data-label="園">コロンバス（米）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。生年・出身未公表。2014年来園</td><td data-label="確認時点">2026-08 地元報道<span class="row-sources"><a class="extlink" href="https://www.instagram.com/p/DQHTcikDjVn/" target="_blank" rel="noopener">園公式SNS</a><a class="extlink" href="https://614now.com/2014/hot-topics/news/meet-glen-the-wombat-at-the-zoo" target="_blank" rel="noopener">2014年の報道</a></span></td></tr><tr><td data-label="名前">Belle</td><td data-label="園">サンディエゴ（米）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ。ca.2010–2011、ビクトリア州の野生孤児</td><td data-label="確認時点">2026-05 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DYTGmofvUck/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Phoenix</td><td data-label="園">サンディエゴ</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ。ca.2011、ビクトリア州の野生孤児</td><td data-label="確認時点">2025–2026 公式確認はBelleより弱い<span class="row-sources"><a class="extlink" href="http://animals.sandiegozoo.org/animals/wombat" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Lily</td><td data-label="園">トレド（米）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ。生年・来歴の園公式発表は未確認</td><td data-label="確認時点">2026-10 Photo Ark側の発信<span class="row-sources"><a class="extlink" href="http://www.joelsartore.com/ani051-00276/" target="_blank" rel="noopener">出典</a></span></td></tr></tbody></table><p class="register-note">ロサンゼルスはUSDA検査記録（2025年）で2頭だが、名前を公式に追えるのはMurrayだけである。メンフィスとABQ BioParkは2025年に最後の個体を失い、現在の新規導入は公表されていない。</p><p class="source-row"><a class="extlink" href="https://www.cabq.gov/artsculture/biopark/news/abq-biopark-grieves-the-loss-of-resident-wombat" target="_blank" rel="noopener">出典：ABQ BioPark（アルバカーキ市公式）</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="world-register-3-h">表C アジア</summary><div class="details-body" data-i18n="world-register-3"><table class="register-table"><thead><tr><th scope="col">名前</th><th scope="col">園</th><th scope="col">性別</th><th scope="col">生年／出身</th><th scope="col">確認時点</th></tr></thead><tbody><tr><td data-label="名前">ワイン（Wain）</td><td data-label="園">Satsukiyama DAYZOO（日本）</td><td data-label="性別">♂</td><td data-label="生年／出身">推定1989-01、トロワナ</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">フク</td><td data-label="園">Satsukiyama DAYZOO</td><td data-label="性別">♂</td><td data-label="生年／出身">2004-10、ドリームワールド</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">ユキ</td><td data-label="園">Satsukiyama DAYZOO</td><td data-label="性別">♀</td><td data-label="生年／出身">2016-01、トロワナ</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">リク</td><td data-label="園">Satsukiyama DAYZOO</td><td data-label="性別">♂</td><td data-label="生年／出身">2022-08-18、トロワナ</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">ソラ</td><td data-label="園">Satsukiyama DAYZOO</td><td data-label="性別">♂</td><td data-label="生年／出身">2022-09-01、トロワナ</td><td data-label="確認時点">2026 国内公式情報<span class="row-sources"><a class="extlink" href="https://www.city.ikeda.osaka.jp/ikeda_wombat/15111.html" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">ウォレス</td><td data-label="園">茶臼山動物園（日本）</td><td data-label="性別">♂</td><td data-label="生年／出身">1996-09、タロンガ動物園</td><td data-label="確認時点">2026-10 長野市公式<span class="row-sources"><a class="extlink" href="https://www.city.nagano.nagano.jp/documents/25673/r081015-2.pdf" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">アイサ（Aisa / Aiza）</td><td data-label="園">カオキアオ動物園（タイ）</td><td data-label="性別">♀</td><td data-label="生年／出身">生年・出身施設は未確認。タイで展示される唯一の個体と報道</td><td data-label="確認時点">2026-11 園公式SNS<span class="row-sources"><a class="extlink" href="https://thepattayanews.com/2025/11/16/khao-kheow-open-zoo-welcomes-new-star-aunt-aisa-only-wombat-currently-on-display-in-thailand/" target="_blank" rel="noopener">報道</a></span></td></tr></tbody></table><p class="register-note">日本の6頭の詳しい個体史は、クロニクルの領分である。ここでは世界の家系の中の位置だけを示す。</p><p class="register-note"><strong>追跡中。</strong> インドネシアのタマンサファリ・プリゲンでは、2018年にオーストラリア・ズーからWendyとWattleの2頭が来園した。2023年の報道で名前が出るのはWendyだけで、2025年にも園にウォンバットがいることは追えるが、現在の頭数と個体は公式には特定できない。ブラジルのサンパウロ水族館も、2023年まではPotatoとBurguerの2頭が名前で追えたが、2026年時点で展示が確認できるのは少なくとも1頭で、その個体の名前は公表されていない。</p><p class="source-row"><a class="extlink" href="https://phinemo.com/taman-safari-prigen-pasuruan-kedatangan-wombat-dan-red-necked-wallaby/" target="_blank" rel="noopener">出典：Phinemo（2018年）</a><a class="extlink" href="https://www.fimela.com/lifestyle/read/5339709/serunya-mengenal-satwa-dan-berlibur-di-taman-safari-prigen-jatim" target="_blank" rel="noopener">出典：Fimela（2023年）</a><a class="extlink" href="https://vemproparque.com.br/wombat-aquario-sao-paulo/" target="_blank" rel="noopener">出典：サンパウロ水族館発表の転載</a><a class="extlink" href="https://aquariodesp.com.br/site/animais-2/mamiferos-2/" target="_blank" rel="noopener">出典：サンパウロ水族館公式哺乳類リスト</a></p></div></details>
+          <details class="expansion-details"><summary data-i18n="world-register-4-h">表D オーストラリア代表（全頭名簿ではない）</summary><div class="details-body" data-i18n="world-register-4"><table class="register-table"><thead><tr><th scope="col">名前</th><th scope="col">施設</th><th scope="col">性別</th><th scope="col">生年／出身・血縁</th><th scope="col">確認時点</th></tr></thead><tbody><tr><td data-label="名前">Jedda</td><td data-label="施設">タロンガ動物園（NSW）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。繁殖母獣。出生の公式詳細は未確認</td><td data-label="確認時点">2026 園公式・報道<span class="row-sources"><a class="extlink" href="https://www.taronga.org.au/about/newsroom/media-releases/wombat-birth-continues-tarongas-breeding-success-story" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Yadu</td><td data-label="施設">タロンガ動物園</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2023年生まれ。母Jedda</td><td data-label="確認時点">2026 園の記事<span class="row-sources"><a class="extlink" href="https://www.taronga.org.au/about/newsroom/media-releases/wombat-joey-announcement" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Bira</td><td data-label="施設">タロンガ動物園</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ。2025年ごろ生まれ。Jeddaの第5子</td><td data-label="確認時点">2026-10 園公式SNS<span class="row-sources"><a class="extlink" href="https://www.instagram.com/reel/DXIm1ZBAcvK/" target="_blank" rel="noopener">出典</a></span></td></tr><tr><td data-label="名前">Poppy</td><td data-label="施設">National Zoo &amp; Aquarium（ACT）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。生年・出身未公表</td><td data-label="確認時点">2026-10 公式SNS</td></tr><tr><td data-label="名前">Milo</td><td data-label="施設">Healesville Sanctuary（VIC）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ヒメ。ca.2011</td><td data-label="確認時点">2025-10 公式SNS</td></tr><tr><td data-label="名前">Gem</td><td data-label="施設">Healesville Sanctuary</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ。ca.2015</td><td data-label="確認時点">2025-10 公式SNS</td></tr><tr><td data-label="名前">Harriet</td><td data-label="施設">アデレード動物園（SA）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2017年から在園と公式投稿</td><td data-label="確認時点">2025-10 公式SNS<span class="row-sources"><a class="extlink" href="https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Lillie</td><td data-label="施設">アデレード動物園</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。ca.2013–2014。2026年に他園から来園</td><td data-label="確認時点">2026-06 公式SNS<span class="row-sources"><a class="extlink" href="https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Juno</td><td data-label="施設">アデレード動物園</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。2025年ごろ生まれの野生孤児</td><td data-label="確認時点">2026-08 公式SNS<span class="row-sources"><a class="extlink" href="https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Elara</td><td data-label="施設">アデレード動物園</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。Junoと同時期の孤児</td><td data-label="確認時点">2026-08 公式SNS<span class="row-sources"><a class="extlink" href="https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/" target="_blank" rel="noopener">園公式</a></span></td></tr><tr><td data-label="名前">Sabine</td><td data-label="施設">Currumbin Wildlife Sanctuary（QLD）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ミナミケバナ。同園唯一の常駐個体と紹介</td><td data-label="確認時点">2026-10 公式SNS</td></tr><tr><td data-label="名前">Kinta</td><td data-label="施設">ドリームワールド（QLD）</td><td data-label="性別">♂</td><td data-label="生年／出身・血縁">ミナミケバナ</td><td data-label="確認時点">2026-10 公式系配信</td></tr><tr><td data-label="名前">Edna</td><td data-label="施設">トロワナ（タスマニア）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">ヒメ・タスマニア亜種。2026年に子が出袋</td><td data-label="確認時点">2026-08 公式SNS</td></tr><tr><td data-label="名前">（無名の子）</td><td data-label="施設">トロワナ</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">2026年生まれ。母Edna</td><td data-label="確認時点">2026-08 公式SNS</td></tr><tr><td data-label="名前">Pepper</td><td data-label="施設">トロワナ</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">ヒメ・タスマニア亜種</td><td data-label="確認時点">2026-09 公式SNS</td></tr><tr><td data-label="名前">Mish</td><td data-label="施設">トロワナ</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">ヒメ・タスマニア亜種</td><td data-label="確認時点">2026-09 公式SNS</td></tr><tr><td data-label="名前">Pancake</td><td data-label="施設">Devils@Cradle（タスマニア）</td><td data-label="性別">♀</td><td data-label="生年／出身・血縁">推定2017-07-16生まれの野生孤児。放獣不適で終生飼育</td><td data-label="確認時点">2026-12-07 公式SNS</td></tr><tr><td data-label="名前">Grace</td><td data-label="施設">East Coast Natureworld（タスマニア）</td><td data-label="性別">未公表</td><td data-label="生年／出身・血縁">ヒメ・タスマニア亜種</td><td data-label="確認時点">2026-03 公式SNS</td></tr></tbody></table><p class="register-note">タスマニアでは、頭数を公式に示す施設自体が少ない。Devils@Cradleは常駐1頭と明言する数少ない例である。救護して放獣を目指す子は、この表の飼育個体には数えていない。</p></div></details>
+        </div>
+        <div class="story expansion-story" data-i18n="world-register-limits"><h4>この名簿の限界</h4><p>名前と生年の両方が追えた個体は、全体のおよそ半数強にとどまる。ヨーロッパの計画繁殖と北米の繁殖個体は記録が厚く、豪州国内は「名前は分かるが生年は非公表」が大半だった。ZIMSのような園館間の台帳には当たっていないため、「未公表」は公開情報の限界であって、記録が存在しないという意味ではない。この節は、完成した世界名簿ではなく、確認日つきで育てていく名簿である。</p></div>
+      </section>
+
+      <p class="back-row" data-i18n="back-register"><a href="#scene-names">↑ 「名前のある個体と、守る人たち」へ戻る</a><a href="#map">全体の地図へ</a></p>
+
+      <section class="subsec">
+        <div class="sub-head" id="timeline"><div><h3 data-i18n="shelf-timeline-h">世界へ渡った年表</h3><p data-i18n="shelf-timeline-sub">本編「世界へ渡った歴史」の200年あまりを、日付から引ける形に畳んだもの。</p></div></div>
+        <details class="expansion-details standalone"><summary data-i18n="global-history-timeline-h">年表 ― 1803年から2023年まで</summary><div class="details-body" data-i18n="global-history-timeline"><ul class="compact-timeline"><li>1803年：パリで記録上初期の動物園飼育（サンディエゴ動物園ライブラリ）。</li><li>1808年：英国で飼われた個体の行動と解剖が王立協会論文に残る。</li><li>1860年代：順化協会の網でパリなどへ。英国野外への食肉用導入構想は実現せず。</li><li>1869年：ロセッティとトップ。私的飼育が可能だった時代。</li><li>1914年：ハレ動物園が本土産ヒメの繁殖を伝える（「最初」の範囲は限定して読む）。</li><li>1969／1974年：ブルックフィールドがミナミケバナを受け入れ、園公式によれば豪州外初の同種繁殖。</li><li>1984年：豪州1982年法施行、許可制の近代化。</li><li>2008年：ウォンバット海外移送条件。対象2種、施設評価と Ambassador Agreement。</li><li>2012年：数十年ぶりの北米へのミナミケバナ輸入（トロント動物園発表）。</li><li>2023年：トロワナ生まれの Winkleigh がコペンハーゲン経由でプラハへ。</li></ul></div></details>
+      </section>
+
+      <p class="back-row" data-i18n="back-timeline"><a href="#scene-world">↑ 「なぜ世界の園にこんなに少ないのか」へ戻る</a><a href="#map">全体の地図へ</a></p>
+
       <section class="subsec" id="works">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch3-label">第3章</span><div><h3 data-i18n="works-h">作品になったウォンバット</h3><p data-i18n="works-sub">研究の土台から国民的絵本まで。本、映像、音楽――ウォンバットを主題にした作品の系譜をたどる。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="works-h">作品になったウォンバット</h3><p data-i18n="works-sub">研究の土台から国民的絵本まで。本、映像、音楽――ウォンバットを主題にした作品の系譜をたどる。</p></div></div>
 
         <h3 data-i18n="works-cat-sci">科学・リファレンス</h3>
         <div class="books">
@@ -1135,7 +1166,7 @@
             <a class="extlink" href="https://www.acmi.net.au/works/83658--lizards-of-oz-wombats-bulldozers-of-the-bush/" target="_blank" rel="noopener" data-i18n="film-bulldozers-src">出典：ACMI</a>
           </article>
         </div>
-        <div class="note" data-i18n="works-fatso-note"><b>ファッツォについて。</b>テレビドラマのファッツォとシドニー五輪の非公式マスコットは、<a href="#famous">第2章「有名なウォンバットたち」</a>と重なるため、ここでは参照に留める。</div>
+        <div class="note" data-i18n="works-fatso-note"><b>ファッツォについて。</b>テレビドラマのファッツォとシドニー五輪の非公式マスコットは、この目録では名前を挙げるにとどめる。</div>
 
         <h3 data-i18n="works-cat-music">音楽</h3>
         <div class="books">
@@ -1165,8 +1196,10 @@
         </div>
       </section>
 
+      <p class="back-row" data-i18n="back-works"><a href="#scene-culture">↑ 「人はどう愛してきたか」へ戻る</a><a href="#map">全体の地図へ</a></p>
+
       <section class="subsec" id="objects-town">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch3-label">第3章</span><div><h3 data-i18n="objects-h">モノとまちに残るウォンバット</h3><p data-i18n="objects-sub">毛を紡ぎ、標本を残し、まちに置く。ウォンバットは人の手仕事と暮らしの風景の中にも生きている。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="objects-h">モノとまちに残るウォンバット</h3><p data-i18n="objects-sub">毛を紡ぎ、標本を残し、まちに置く。ウォンバットは人の手仕事と暮らしの風景の中にも生きている。</p></div></div>
 
         <p data-i18n="objects-intro">画面の中に、暮らしの中に、道ばたに。ウォンバットは日常の風景にも入り込んでいる。</p>
 
@@ -1275,32 +1308,15 @@
         </div>
       </section>
 
-        <nav class="pager" aria-label="章の移動" data-i18n-aria="pager-aria">
-          <button type="button" class="pager-btn prev" data-go="2" data-i18n="pager3-prev">← 前の章へ<span class="to">第2章 ウォンバットと生きる人々</span></button>
-          <button type="button" class="pager-btn next" data-go="4" data-i18n="pager3-next">次の章へ →<span class="to">第4章 ウォンバットから広がる学び</span></button>
-        </nav>
-      </div>
-
-      <div class="chapter" data-ch="4">
-      <div class="chapter-head" id="ch4">
-        <p class="ch-label" data-i18n="ch4-label">第4章</p>
-        <h2 data-i18n="ch4-h2">ウォンバットから広がる学び</h2>
-        <p class="ch-intro" data-i18n="ch4-intro">分野を入口に広がる学びと、教室や現場での教育の取り組み。</p>
-      </div>
+      <p class="back-row" data-i18n="back-objects"><a href="#scene-culture">↑ 「人はどう愛してきたか」へ戻る</a><a href="#map">全体の地図へ</a></p>
 
       <section class="subsec" id="lens">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch4-label">第4章</span><div><h3 data-i18n="lens-h">分野の入口</h3><p data-i18n="lens-sub">1種を入口に、学問は横へ広がっていく。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="lens-h">分野の入口</h3><p data-i18n="lens-sub">1種を入口に、学問は横へ広がっていく。</p></div></div>
 
+        <p class="index-decl" data-i18n="lens-index-decl">ここは本編の読み直しではなく、<strong>索引</strong>である。ウォンバットを入口にどの分野へ進めるかを一枚で見渡すための棚で、話そのものは本編と資料棚の各所にある。たとえば物理学・力学の「四角いうんち」は、<a href="#body-life">「体と暮らし」</a>の中で読める。</p>
         <p data-i18n="lens-intro">ウォンバット1種からでも、分野は横へ広がっていく。各分野の入口をカードで示す。</p>
 
         <div class="lens-grid">
-          <article class="lens">
-            <p class="field">PHYSICS ／ MECHANICS</p>
-            <h3 data-i18n="lens-physics-h">物理学・力学</h3>
-            <p data-i18n="lens-physics-p1">四角いうんちは腸の最後の17%で、腸壁の硬さの不均一によって角が形作られる（Yang、Huら、<i>Soft Matter</i>誌2021年）。2019年にイグノーベル物理学賞を受賞した。</p>
-            <p data-i18n="lens-physics-p2">転がらない形には、糞を積んで縄張りを示す意味がある。</p>
-            <a class="extlink" href="https://pubs.rsc.org/pl/content/articlelanding/2021/sm/d0sm01230k" target="_blank" rel="noopener" data-i18n="lens-physics-src1">出典：Soft Matter 論文</a><a class="extlink" href="https://improbable.com/2019/09/12/announcing-the-2019-ig-nobel-prize-winners/" target="_blank" rel="noopener" data-i18n="lens-physics-src2">イグノーベル賞公式</a>
-          </article>
           <article class="lens">
             <p class="field">ECOLOGY ／ ENGINEERING</p>
             <h3 data-i18n="lens-eco-h">生態学・土木</h3>
@@ -1341,8 +1357,10 @@
         </div>
       </section>
 
+      <p class="back-row" data-i18n="back-lens"><a href="#map">↑ 全体の地図へ戻る</a></p>
+
       <section class="subsec" id="education">
-        <div class="sub-head"><span class="sub-label" data-i18n="ch4-label">第4章</span><div><h3 data-i18n="edu-h">教育の現場</h3><p data-i18n="edu-sub">教室で、博物館で、動物園で。ウォンバットは「教える動物」でもある。</p></div></div>
+        <div class="sub-head"><div><h3 data-i18n="edu-h">教育の現場</h3><p data-i18n="edu-sub">教室で、博物館で、動物園で。ウォンバットは「教える動物」でもある。</p></div></div>
 
         <div class="orgs">
           <article class="org">
@@ -1380,10 +1398,7 @@
         </div>
       </section>
 
-        <nav class="pager" aria-label="章の移動" data-i18n-aria="pager-aria">
-          <button type="button" class="pager-btn prev" data-go="3" data-i18n="pager4-prev">← 前の章へ<span class="to">第3章 文化の中のウォンバット</span></button>
-        </nav>
-      </div>
+      <p class="back-row" data-i18n="back-education"><a href="#map">↑ 全体の地図へ戻る</a></p>
 
     </main>
 
@@ -1398,145 +1413,42 @@
 
     <script>
       (function(){
-        var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
-        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ch-tab'));
-        var tabBar = document.querySelector('.ch-tabs');
-        var tocLinks = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
-        var tocCh = {}, tocSub = {};
-        tocLinks.forEach(function(a){
-          var id = a.getAttribute('href').slice(1);
-          if(a.classList.contains('toc-ch')) tocCh[id] = a; else tocSub[id] = a;
-        });
-
-        function chapterNumOf(el){
-          var c = el;
-          while(c && !(c.classList && c.classList.contains('chapter'))) c = c.parentElement;
-          return c ? parseInt(c.getAttribute('data-ch'), 10) : null;
-        }
-        /* scroll-margin-top follows the tab bar's real height, which
-           changes with the row count, fonts and language */
-        function syncTabBarHeight(){
-          if(tabBar) document.documentElement.style.setProperty('--ch-tabs-h', tabBar.offsetHeight + 'px');
-        }
-        syncTabBarHeight();
-        if(tabBar && 'ResizeObserver' in window) new ResizeObserver(syncTabBarHeight).observe(tabBar);
-        else window.addEventListener('resize', syncTabBarHeight);
-        function scrollToEl(el){
-          syncTabBarHeight();
-          var barH = tabBar ? tabBar.offsetHeight : 0;
-          var y = el.getBoundingClientRect().top + window.pageYOffset - barH - 8;
-          window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
-        }
-        function setHash(id){
-          try { history.replaceState(null, '', '#' + id); } catch(e) {}
-        }
-        function showChapter(n, target, scroll){
-          chapters.forEach(function(c){
-            if(parseInt(c.getAttribute('data-ch'), 10) === n) c.removeAttribute('hidden');
-            else c.setAttribute('hidden', '');
-          });
-          tabs.forEach(function(t, i){
-            var on = i === n - 1;
-            t.classList.toggle('active', on);
-            if(on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
-          });
-          tocLinks.forEach(function(a){ if(a.classList.contains('toc-ch')) a.classList.remove('active'); });
-          var chLink = tocCh['ch' + n]; if(chLink) chLink.classList.add('active');
-          if(scroll){
-            var dest = target || chapters[n - 1].querySelector('.chapter-head');
-            if(dest) scrollToEl(dest);
-          }
-        }
-        function goTo(el){
-          var n = chapterNumOf(el);
-          if(n === null) return false;
-          showChapter(n, el.classList.contains('chapter-head') ? null : el, true);
-          setHash(el.id);
-          return true;
-        }
-
-        tabs.forEach(function(t){
-          t.addEventListener('click', function(){
-            var n = parseInt(t.getAttribute('data-go'), 10);
-            showChapter(n, null, true);
-            setHash('ch' + n);
-          });
-        });
-        Array.prototype.forEach.call(document.querySelectorAll('.pager-btn'), function(b){
-          b.addEventListener('click', function(){
-            var n = parseInt(b.getAttribute('data-go'), 10);
-            showChapter(n, null, true);
-            setHash('ch' + n);
-          });
-        });
-        document.addEventListener('click', function(e){
-          var a = e.target;
-          while(a && !(a.tagName === 'A' && a.getAttribute('href') && a.getAttribute('href').charAt(0) === '#')) a = a.parentElement;
-          if(!a) return;
-          var id = a.getAttribute('href').slice(1);
-          if(!id) return;
+        var ids = ['scene-animal','scene-wild','scene-world','scene-names','scene-culture','shelf'];
+        var links = {}, heads = [];
+        ids.forEach(function(id){
+          links[id] = document.querySelector('[data-nav="' + id + '"]');
           var el = document.getElementById(id);
-          if(el && goTo(el)) e.preventDefault();
+          if (el) heads.push({id:id, el:el});
         });
-        window.addEventListener('hashchange', function(){
-          var id = location.hash.slice(1);
-          if(!id) return;
-          var el = document.getElementById(id);
-          if(el) goTo(el);
-        });
-
-        /* scrollspy for subsection links in the TOC */
-        if('IntersectionObserver' in window){
-          var subLinks = Object.keys(tocSub).map(function(k){ return tocSub[k]; });
-          var obs = new IntersectionObserver(function(entries){
-            entries.forEach(function(e){
-              if(e.isIntersecting){
-                subLinks.forEach(function(a){ a.classList.remove('active'); });
-                var a = tocSub[e.target.id]; if(a) a.classList.add('active');
-              }
+        var bar = document.getElementById('progress-bar');
+        var current = null;
+        function update(){
+          var y = window.scrollY || document.documentElement.scrollTop;
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          if (bar) bar.style.width = (max > 0 ? Math.min(100, Math.max(0, y / max * 100)) : 0) + '%';
+          var probe = y + Math.min(240, window.innerHeight * 0.35);
+          var found = null;
+          heads.forEach(function(h){
+            var top = h.el.getBoundingClientRect().top + y;
+            if (top <= probe) found = h.id;
+          });
+          if (found !== current){
+            current = found;
+            ids.forEach(function(id){
+              if (!links[id]) return;
+              if (id === current) links[id].setAttribute('aria-current','true');
+              else links[id].removeAttribute('aria-current');
             });
-          }, { rootMargin: '-30% 0px -60% 0px' });
-          document.querySelectorAll('main section[id]').forEach(function(s){ obs.observe(s); });
-        }
-
-        /* initial chapter: follow the URL hash when it points inside a chapter */
-        var startId = location.hash.slice(1);
-        var startEl = startId ? document.getElementById(startId) : null;
-        var startN = startEl ? chapterNumOf(startEl) : null;
-        if(startEl && startN !== null){
-          showChapter(startN, null, false);
-          var dest = startEl.classList.contains('chapter-head')
-            ? chapters[startN - 1].querySelector('.chapter-head') : startEl;
-          if(dest){
-            setTimeout(function(){ scrollToEl(dest); }, 30);
-            /* webfonts can still shift the layout after that first jump,
-               so align once more when fonts and the page have finished
-               loading -- unless the reader has already taken over */
-            var userMoved = false;
-            var moveEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
-            function noteUserMove(){ userMoved = true; }
-            moveEvents.forEach(function(t){ window.addEventListener(t, noteUserMove, { passive: true }); });
-            var pending = 0, realigned = false;
-            function realignOnce(){
-              if(--pending > 0 || realigned) return;
-              realigned = true;
-              moveEvents.forEach(function(t){ window.removeEventListener(t, noteUserMove); });
-              if(userMoved || location.hash.slice(1) !== startId) return;
-              scrollToEl(dest);
-            }
-            if(document.readyState !== 'complete'){
-              pending++;
-              window.addEventListener('load', realignOnce);
-            }
-            if(document.fonts && document.fonts.ready){
-              pending++;
-              document.fonts.ready.then(realignOnce, realignOnce);
-            }
-            if(!pending) moveEvents.forEach(function(t){ window.removeEventListener(t, noteUserMove); });
           }
-        } else {
-          showChapter(1, null, false);
         }
+        var ticking = false;
+        function onScroll(){
+          if (ticking) return; ticking = true;
+          requestAnimationFrame(function(){ ticking = false; update(); });
+        }
+        window.addEventListener('scroll', onScroll, {passive:true});
+        window.addEventListener('resize', onScroll);
+        update();
       })();
     </script>
     <script>
@@ -1549,43 +1461,7 @@
 "hp-banner-link": "Open the website version",
 "h1": "Wombat Universe",
 "fan-note": "This is an unofficial fan site run by an individual who loves wombats. It has not been endorsed by any zoo or related organisation.",
-"tagline": "From the Pocket to the World",
-"lead": "A portal bringing together the three species in their Australian homeland today, the wombats that journeyed out into the world, the people who protect them, and a fan culture that has lasted 200 years.",
-"tabs-aria": "Chapters",
-"toc-aria": "Contents",
-"pager-aria": "Chapter navigation",
-"ch1-label": "Chapter 1",
-"ch2-label": "Chapter 2",
-"ch3-label": "Chapter 3",
-"ch4-label": "Chapter 4",
-"tab1-title": "Wombats as Animals",
-"tab2-title": "People Who Live with Wombats",
-"tab3-title": "Wombats in Culture",
-"tab4-title": "Learning from Wombats",
-"toc-ch1": "Chapter 1: Wombats as Animals",
-"toc-australia": "The Three Species at Home & the Northern Hairy-nosed Recovery",
-"toc-evolution": "Evolution & Relatives",
-"toc-world": "A World Map of Wombats in Captivity",
-"toc-ecology": "Ecological Connections",
-"toc-wild-death": "Causes of Death in the Wild",
-"toc-ch2": "Chapter 2: People Who Live with Wombats",
-"toc-famous": "Famous Wombats",
-"toc-protectors": "The Protectors",
-"toc-causes": "Causes of Death in Captivity",
-"toc-ch3": "Chapter 3: Wombats in Culture",
-"toc-tradition": "Lore & Stories",
-"toc-fan-culture": "Fans & Human Culture",
-"toc-works": "Wombats in Creative Works",
-"toc-objects": "Wombats in Objects & Towns",
-"toc-ch4": "Chapter 4: Learning from Wombats",
-"toc-lens": "Gateways to Fields of Study",
-"toc-education": "Education in Practice",
-"ch1-h2": "Wombats as Animals",
-"ch1-intro": "The three species in their homeland today, and a map of the wombats that crossed the world. We begin with the animal itself.",
-"ch2-h2": "People Who Live with Wombats",
-"ch3-h2": "Wombats in Culture",
-"ch4-h2": "Learning from Wombats",
-"ch2-intro": "Individuals known by name, and the people who protect them. A look at the lives of wombats and humans, lived side by side.",
+"lead": "From the pocket to the world — one path that starts with the animal itself and runs through the wild, the world's zoos, wombats known by name, and the culture people have built around them. Tables and catalogues wait on the reference shelves at the end.",
 "aus-h": "The Three Species at Home & the Northern Hairy-nosed Recovery",
 "aus-sub": "There are only three species of wombat — and their fortunes have now diverged sharply.",
 "sp1-h": "Common Wombat",
@@ -1647,15 +1523,15 @@
 "world-sub": "Only two species are kept outside Australia — the common and the southern hairy-nosed. The northern hairy-nosed is found nowhere outside Australia.",
 "world-intro": "There is no official world total, but wombats kept outside Australia amount to <strong>a few dozen animals in all</strong>. Unlike the individual-by-individual counts kept in Japan, elsewhere small populations, scattered as isolated points on the map, are linked by a network of planned breeding.",
 "eu-h": "Europe",
-"eu-p": "Europe has more zoos keeping wombats than any other region. Wombats here are managed under the <strong>EEP</strong> (European Endangered Species Programme; the coordinating zoo is Duisburg). Germany has four zoos (Duisburg, Hanover, Wilhelma, Halle), and there are also Budapest, Prague, Copenhagen, Beauval, BestZoo, La Torbiera, Hamerton and Pairi Daiza in Belgium — twelve zoos keeping common wombats. Breeding continues: Duisburg welcomed a second joey in December 2024, and Prague a second joey (a female, <strong>Barunga</strong>) in June 2025. Prague's first joey, <strong>Mersey</strong>, moved to Beauval in March 2026. Europe's only southern hairy-nosed wombat is a single animal: <strong>Ellie</strong> at Longleat.",
+"eu-p": "Europe has more zoos keeping wombats than any other region. Wombats here are managed under the <strong>EEP</strong> (European Endangered Species Programme; the coordinating zoo is Duisburg). Germany has four zoos (Duisburg, Hanover, Wilhelma, Halle), and there are also Budapest, Prague, Copenhagen, Beauval, BestZoo, La Torbiera, Hamerton and Pairi Daiza in Belgium — twelve zoos keeping common wombats, and breeding continues. Europe's only southern hairy-nosed wombat is a single animal at Longleat.",
 "eu-src1": "Source: Duisburg Zoo (EEP coordinator)",
 "eu-src2": "Source: Longleat",
 "na-h": "North America",
-"na-p": "About <strong>10 southern hairy-nosed wombats</strong> are kept in North America, managed around Brookfield Zoo Chicago, which holds the species' North American studbook; the animals are spread across Toronto, Zoo Miami, Los Angeles, Columbus and others. Brookfield itself currently keeps just one animal, a female named <strong>Mia</strong>. <strong>In 2026 there were births in Toronto and Miami.</strong> The Miami joey — a female estimated to have been born on 19 January 2026, to Gordon and Adelaid — was named <strong>Kirra</strong>.",
+"na-p": "About <strong>10 southern hairy-nosed wombats</strong> are kept in North America, managed around Brookfield Zoo Chicago, which holds the species' North American studbook; the animals are spread across Toronto, Zoo Miami, Los Angeles, Columbus and others. Brookfield itself currently keeps just one animal. <strong>In 2026 there were births in Toronto and Miami.</strong>",
 "na-src1": "Source: Toronto Zoo",
 "na-src2": "Source: Zoo Miami",
 "asia-h": "Asia",
-"asia-p": "Besides Japan's six wombats at two zoos, there is <strong>Aisa</strong> at Khao Kheow in Thailand, and Taman Safari Prigen in Indonesia. In Asia, a zoo's wombat is often close to being the only one in its country.",
+"asia-p": "Besides Japan's six wombats at two zoos, there is one at Khao Kheow in Thailand, and Taman Safari Prigen in Indonesia. In Asia, a zoo's wombat is often close to being the only one in its country.",
 "asia-src1": "Source: The Pattaya News (Khao Kheow)",
 "asia-src2": "Source: Taman Safari Prigen",
 "sa-h": "South America",
@@ -1668,7 +1544,7 @@
 "eco1-h": "The Mange Mite",
 "eco1-latin": "<i>Sarcoptes scabiei</i> / The mite that causes sarcoptic mange",
 "eco1-rel": "Parasitism — the deepest relationship of all",
-"eco1-p": "The most serious opponent a wombat faces. The main route of infection is not body-to-body contact but the <strong>burrow</strong>. Wombats switch the burrow they sleep in every 1–9 days, and the mites stay behind in the bedding chamber, waiting for the next occupant. The very habit that makes the wombat a landlord is its weakness. In central Tasmania a population <strong>fell by 80%</strong> over seven years and its range shrank by 55%; at Narawntapu National Park a decline of <strong>94%</strong> was recorded. The mite is thought to have been brought in with European settlers and their domestic animals, but phylogenetic sampling is still sparse and the origin is not fully resolved.",
+"eco1-p": "The most serious opponent a wombat faces. The main route of infection is not body-to-body contact but the <strong>burrow</strong>. Wombats switch the burrow they sleep in every 1–9 days, and the mites stay behind in the bedding chamber, waiting for the next occupant. The very habit that makes the wombat a landlord is its weakness. In central Tasmania a population <strong>fell by 80%</strong> over seven years and its range shrank by 55%. The scale of the damage is set out in numbers under “Causes of Death in the Wild”, next. The mite is thought to have been brought in with European settlers and their domestic animals, but phylogenetic sampling is still sparse and the origin is not fully resolved.",
 "eco1-src1": "Source: Carver et al. 2023 (Biology Letters)",
 "eco1-src2": "Source: Fraser et al. 2016 (review of origins)",
 "eco2-h": "Dingo",
@@ -1726,7 +1602,6 @@
 "wd-other-h": "Other Records",
 "wd-other-p": "Also on record are fatal cases of <strong>toxoplasmosis</strong>, a major outbreak of liver disease caused by poisonous plants, <strong>predation by dingoes</strong> (recorded as a devastating blow to the northern hairy-nosed), and <strong>permitted culling</strong> by humans (in Victoria, permits are issued on the scale of several thousand animals a year).",
 "wd-other-src": "Source: Donahoe et al. 2015 (Toxoplasmosis, Parasitology International)",
-"pager1-next": "Next chapter →<span class=\"to\">Chapter 2: People Who Live with Wombats</span>",
 "fam-h": "Famous Wombats",
 "fam-sub": "Individuals known by name. A lineage of long lives, and the faces the world came to know on video.",
 "patrick-who": "<h3>Patrick</h3><span class=\"where\">Ballarat, Australia</span>",
@@ -1780,13 +1655,6 @@
 "cod-elderly-p": "On the other hand, many zoos announce the deaths of elderly individuals without naming a condition, saying only that the animal “passed away peacefully” (<strong>Patrick</strong> of Ballarat, <strong>Winnie</strong> of Canberra, and others). Whether a cause of death can be known depends also on the individual's age and the zoo's policy on disclosure.",
 "cod-callout": "<b>Japan looks different.</b> Causes are known for 13 of the 47 wombats recorded as having died in Japan: ten from zoos, municipalities or other official sources, and three from newspaper reports. They include old age and natural death, kidney, liver and other organ failure, and intestinal torsion. None of the cases traced involved a publicly announced euthanasia, a marked contrast with overseas obituaries that name kidney disease and euthanasia outright.",
 "cod-morelinks": "An overview of the health problems known in captivity (parasites, infections, foot trouble and more) is also compiled in the husbandry manual: <a href=\"https://chloelikeswombats.weebly.com/uploads/2/4/2/1/24213535/wombat_husbandry_manual.pdf\" target=\"_blank\" rel=\"noopener\">Wombat Husbandry Manual (Treby 2005)</a>",
-"pager2-prev": "← Previous chapter<span class=\"to\">Chapter 1: Wombats as Animals</span>",
-"pager2-next": "Next chapter →<span class=\"to\">Chapter 3: Wombats in Culture</span>",
-"pager3-prev": "← Previous chapter<span class=\"to\">Chapter 2: People Who Live with Wombats</span>",
-"pager3-next": "Next chapter →<span class=\"to\">Chapter 4: Learning from Wombats</span>",
-"pager4-prev": "← Previous chapter<span class=\"to\">Chapter 3: Wombats in Culture</span>",
-"ch3-intro": "From lore and the life of fans to books, film, music and things — tracing the wombat as it lives on within human culture.",
-"ch4-intro": "Learning that spreads outward from gateways into many fields, and education at work in classrooms and in the field.",
 "trad-h": "Lore & Stories",
 "trad-sub": "The wombat's connection with Aboriginal peoples survives in its very English name.",
 "trad-name-h": "Etymology — wambad",
@@ -1798,7 +1666,7 @@
 "trad-rock-h": "Rock Art, and the History after Settlement",
 "trad-rock-p": "Wombats in rock art are exceptional; there is a white-outlined wombat at <strong>Eagle's Reach</strong> in Wollemi National Park. Aboriginal people used wombats as food and made string from their fur. After settlement, though, the wombat was treated as vermin: Victoria <strong>declared it vermin in 1906</strong>, and a <strong>bounty scheme ran from 1925 to 1966</strong>. A creature people had lived alongside for so long was, within a short span of time, rebranded as vermin.",
 "trad-callout": "<b>The words live on today.</b> In palawa kani, the revived language, the wombat is called <strong>prupilathina</strong>. In 2025 a children's ward at a Tasmanian hospital was renamed the <strong>“Wombat Ward / prupilathina”</strong>. The words of the lore have become the name of a place in everyday modern life.",
-"trad-note": "<b>Collaboration today.</b> At the northern hairy-nosed wombat's third site, the <strong>Gunggari</strong> Traditional Owners work on conservation together with the state government and The Wombat Foundation. The site was named <strong>“Dhuny Yumba (Wombat's Home)”</strong> (see Chapter 1, “The Three Species at Home & the Northern Hairy-nosed Recovery”). Aboriginal words and knowledge are returning to the foundations of conservation today.",
+"trad-note": "<b>Collaboration today.</b> At the northern hairy-nosed wombat's third site, the <strong>Gunggari</strong> Traditional Owners work on conservation together with the state government and The Wombat Foundation. The site was named <strong>“Dhuny Yumba (Wombat's Home)”</strong> (see “The Three Species at Home & the Northern Hairy-nosed Recovery”). Aboriginal words and knowledge are returning to the foundations of conservation today.",
 "fan-h": "Fans & Human Culture",
 "fan-sub": "The lineage of the “wombatter” begins in the studio of a Victorian painter.",
 "rossetti-h": "The Painter Enchanted by Wombats — Rossetti",
@@ -1903,7 +1771,7 @@
 "book-bulldozers-meta": "1992",
 "book-bulldozers-p": "Often introduced as a BBC work, but actually a documentary of the ABC (Australian Broadcasting Corporation).",
 "film-bulldozers-src": "Source: ACMI",
-"works-fatso-note": "<b>On Fatso.</b> Fatso of the television drama, and the unofficial mascot of the Sydney Olympics, overlap with <a href=\"#famous\">Chapter 2, “Famous Wombats”</a>, so here they are left as a cross-reference only.",
+"works-fatso-note": "<b>On Fatso.</b> Fatso of the television drama, and the unofficial mascot of the Sydney Olympics, are named here and left at that; this catalogue does not tell their story.",
 "works-cat-music": "Music",
 "book-keeper-h": "“Wombat no Uta” (Song of the Wombat)",
 "book-keeper-meta": "Keeper Girls / 2015, debut song",
@@ -1981,7 +1849,6 @@
 "lens-h": "Gateways to Fields of Study",
 "lens-sub": "From a single species as a gateway, scholarship spreads sideways.",
 "lens-intro": "Even from the single species of the wombat, the fields spread sideways. The cards show the gateway into each field.",
-"lens-physics-h": "Physics & Mechanics",
 "lens-physics-p1": "The square droppings are formed in the last 17% of the intestine, their corners shaped by the uneven stiffness of the intestinal wall (Yang, Hu and others, <i>Soft Matter</i>, 2021). It won the Ig Nobel Prize in Physics in 2019.",
 "lens-physics-p2": "A shape that does not roll away serves to pile the droppings up as a mark of territory.",
 "lens-physics-src1": "Source: <i>Soft Matter</i> paper",
@@ -2072,7 +1939,7 @@
 "global-history-1": "<h4>Paris, 1803</h4><p>The San Diego Zoo library, citing Jackson (2003), places the first zoo-kept wombats on record in Paris in 1803: three common wombats brought to France by Nicolas Baudin's expedition and kept in the natural history museum's zoological gardens. Europe did not first meet the wombat as a zoo attraction chosen from a catalogue. It arrived as part of an attempt to survey, collect and carry home an unfamiliar continent.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://ielc.libguides.com/sdzg/factsheets/wombats/managedcare\" target=\"_blank\" rel=\"noopener\">Source: San Diego Zoo library (citing Jackson 2003)</a></p>",
 "global-history-2": "<h4>A wombat in a Royal Society paper</h4><p>A male sent to Britain from the Bass Strait islands lived in a domesticated state for two years. In 1808 the surgeon and naturalist Everard Home described an animal quiet by day and constantly in motion at night, quick to burrow, fond of eating new hay stalk by stalk, and willing to put its fore paws on a familiar person's knee and sleep in their lap. The paper is anatomy, but the wombat is unmistakable.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://royalsocietypublishing.org/rstl/article/doi/10.1098/rstl.1808.0020/121361/XIX-An-account-of-some-peculiarities-in-the\" target=\"_blank\" rel=\"noopener\">Source: Home 1808 (Philosophical Transactions)</a></p>",
 "global-history-3": "<h4>Acclimatisation — and the release that never happened</h4><p>In the mid-nineteenth century, acclimatisation societies tried to establish useful or ornamental species in new lands. Zoo supply and release into the wild belonged to the same network. Early reports of the Acclimatisation Society of Victoria record an echidna sent to London, a wombat to Paris and kangaroos to Mauritius.</p><p>Edward Wilson even wondered whether a wombat might be the right size to supply meat for a middle-class British family. No such introduction followed. Unlike possums and wallabies in New Zealand, wombats never founded a wild population outside Australia. They reached zoos and private keepers, but not another country's countryside.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://blog.biodiversitylibrary.org/2018/01/if-it-lives-we-want-it-exploring-the-acclimatisation-society-of-victorias-role-in-australias-ecological-history\" target=\"_blank\" rel=\"noopener\">Source: Biodiversity Heritage Library</a><a class=\"extlink\" href=\"https://teara.govt.nz/en/acclimatisation/page-1\" target=\"_blank\" rel=\"noopener\">Source: Te Ara Encyclopedia of New Zealand</a></p>",
-"global-history-4": "<h4>1869: when an artist could buy one</h4><p>Dante Gabriel Rossetti acquired Top in London in 1869, in a world of dealers, private menageries and thin husbandry knowledge. The full Pre-Raphaelite story belongs in the culture chapter. In this history, Top marks a vanished regime: a time when fascination and money could still move a wombat across the world.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://publicdomainreview.org/essay/o-uommibatto-how-the-pre-raphaelites-became-obsessed-with-the-wombat/\" target=\"_blank\" rel=\"noopener\">Source: Public Domain Review</a></p>",
+"global-history-4": "<h4>1869: when an artist could buy one</h4><p>Dante Gabriel Rossetti acquired Top in London in 1869, in a world of dealers, private menageries and thin husbandry knowledge. The full Pre-Raphaelite story comes later, in “How people came to love them”. In this history, Top marks a vanished regime: a time when fascination and money could still move a wombat across the world.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://publicdomainreview.org/essay/o-uommibatto-how-the-pre-raphaelites-became-obsessed-with-the-wombat/\" target=\"_blank\" rel=\"noopener\">Source: Public Domain Review</a></p>",
 "global-history-5": "<h4>Arriving was not the same as breeding</h4><p>Halle Zoo reports the breeding of a mainland common wombat in 1914. Claims of an 1850s London birth have not been closed from primary ZSL records, so “first outside Australia” needs careful limits.</p><p>For southern hairy-nosed wombats, Brookfield Zoo says it received three animals in 1969 and in 1974 became the first zoo outside Australia to breed the species. North American management grew from Brookfield not simply because animals arrived there, but because young were born and pedigrees were kept.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://www.facebook.com/zoohalle/posts/pfbid05mzw29rdr3DzNWCxLyp8GMHQsUtC9SH9ecsZyNncvRxbxjwWHgsQwy9rw3SfrSgwl\" target=\"_blank\" rel=\"noopener\">Source: Halle Zoo</a><a class=\"extlink\" href=\"https://publicdomainreview.org/essay/o-uommibatto-how-the-pre-raphaelites-became-obsessed-with-the-wombat/\" target=\"_blank\" rel=\"noopener\">Source: The London claim examined</a><a class=\"extlink\" href=\"https://online.flipbuilder.com/qlxm/hbzm/files/basic-html/page7.html\" target=\"_blank\" rel=\"noopener\">Source: Brookfield Zoo magazine</a><a class=\"extlink\" href=\"http://online.flipbuilder.com/qlxm/pnzi/files/basic-html/page19.html\" target=\"_blank\" rel=\"noopener\">Source: Brookfield Zoo magazine (the zoo on 1974)</a></p>",
 "global-history-6": "<h4>Australia narrows the gate</h4><p>A 1976 Australian parliamentary report traced fauna export rules to 1911, with later revisions and a strengthening in 1959. By 1976, exports of native fauna other than koalas and certain other animals were in principle confined to legitimate zoo-to-zoo purposes, with non-profit public receiving zoos, inspection, state approval and Commonwealth recommendation and approval. The 1982 wildlife protection law, in force from 1 May 1984, gave the permit system its modern frame.</p><p>Under the EPBC Act, a live wombat is still not an ordinary purchase. The Australian Government's 2008 wombat transfer conditions consider only common and southern hairy-nosed wombats, and require an export permit, assessment of the receiving facility and an Ambassador Agreement among exporter, importer and government. The preferred age is 18 months to ten years; captive-bred, socialised animals are preferred, while non-releasable hand-raised and socialised orphans may also be suitable. The absence of northern hairy-nosed wombats overseas is therefore biological and institutional at once.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://www.aph.gov.au/parliamentary_business/committees/house_of_representatives_committees?url=reports/1976/1976_pp301.pdf\" target=\"_blank\" rel=\"noopener\">Source: Australian parliamentary report (1976)</a><a class=\"extlink\" href=\"https://www.dcceew.gov.au/sites/default/files/documents/wombat-export-conditions.pdf\" target=\"_blank\" rel=\"noopener\">Source: DCCEEW, Conditions for the overseas transfer of wombats (2008)</a><a class=\"extlink\" href=\"https://www.dcceew.gov.au/environment/wildlife-trade/publications/guide-import-export-wildlife-specimens-non-commercial-purposes\" target=\"_blank\" rel=\"noopener\">Source: DCCEEW non-commercial purposes guide</a></p>",
 "global-history-7": "<h4>Managed as one population, held in many places</h4><p>When new founders rarely arrive, the animals already present have to be managed together. In Europe, EAZA Ex situ Programmes use a coordinator and species committee to recommend breeding and transfers; EAZA's November 2022 programme overview lists Zoo Duisburg for the common wombat EEP.</p><p>Prague's Winkleigh shows how thin the line can be. The zoo reports that she was born at Trowunna in Tasmania in February 2019 and travelled via Copenhagen before forming a breeding pair with Cooper in Prague. One new breeding pair required both a rare line out of Australia and a later move within Europe.</p><p>In North America, Brookfield keeps the southern hairy-nosed wombat studbook for AZA institutions. In 2012 two non-releasable orphans travelled through Brookfield to Toronto in what Toronto Zoo called the first importation of the species to North America in several decades. Australian government material says the import took five years to arrange and included 30 days' quarantine in Chicago. Behind a single arrival photograph lie years of negotiation, quarantine and pedigree planning.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://www.eaza.net/population-management/\" target=\"_blank\" rel=\"noopener\">Source: EAZA</a><a class=\"extlink\" href=\"https://b5d7ac.staticwbm.com/20230416152930/https://www.eaza.net/assets/Uploads/CCC/Other/November2022.pdf\" target=\"_blank\" rel=\"noopener\">Source: EAZA programme overview (November 2022)</a><a class=\"extlink\" href=\"https://www.zoopraha.cz/en/about-zoo/news/14090-female-wombat-on-her-way-to-prague-zoo\" target=\"_blank\" rel=\"noopener\">Source: Prague Zoo</a><a class=\"extlink\" href=\"https://online.flipbuilder.com/qlxm/hbzm/files/basic-html/page7.html\" target=\"_blank\" rel=\"noopener\">Source: Brookfield Zoo magazine</a><a class=\"extlink\" href=\"https://www.torontozoo.com/pdfs/Press%20Release%20-%20Toronto%20Zoo%20Welcomes%20Orphaned%20Wombats%20Millie%20and%20Arthur%20FINAL.pdf\" target=\"_blank\" rel=\"noopener\">Source: Toronto Zoo (2012)</a><a class=\"extlink\" href=\"https://www.dfat.gov.au/people-to-people/public-diplomacy/programs-activities/Pages/orphaned-wombats-heading-for-a-breeding-program-at-toronto-zoo\" target=\"_blank\" rel=\"noopener\">Source: Australian Department of Foreign Affairs and Trade</a></p>",
@@ -2081,7 +1948,7 @@
 "global-history-timeline": "<ul class=\"compact-timeline\"><li>1803 — Early zoo keeping on record in Paris (San Diego Zoo library).</li><li>1808 — The behaviour and anatomy of a wombat kept in Britain enter a Royal Society paper.</li><li>1860s — Acclimatisation networks send wombats to Paris and elsewhere; the proposed meat introduction into wild Britain never happens.</li><li>1869 — Rossetti and Top, in an age when private keeping was still possible.</li><li>1914 — Halle Zoo reports the breeding of a mainland common wombat; any “first” needs careful limits.</li><li>1969 / 1974 — Brookfield receives southern hairy-nosed wombats and, the zoo says, breeds the species for the first time outside Australia.</li><li>1984 — Australia's 1982 law comes into force, giving the permit system its modern frame.</li><li>2008 — Overseas transfer conditions for wombats: two species, facility assessment and an Ambassador Agreement.</li><li>2012 — The first importation of southern hairy-nosed wombats to North America in several decades (Toronto Zoo).</li><li>2023 — Trowunna-born Winkleigh reaches Prague via Copenhagen.</li></ul>",
 "world-individuals-h": "The wombats of the world, by name",
 "world-individuals-sub": "Animals whose names and whereabouts can be followed in public sources, each with the date last traced.",
-"world-individuals-intro": "<p>Put names on the map and the picture changes. Captive wombats outside Australia are not isolated exhibits; they are a small set of families, branching across borders and, in a few cases, across oceans.</p><p>This is not a world census. Some zoos publish every name and birth year; others do not publish even a headcount. The tables below list the animals whose names and whereabouts can be followed in public sources from zoos and public bodies. “Last traced” means the latest public record we could find placing that animal at that zoo — old confirmations are shown as old. Animals whose names are not published, or whose whereabouts cannot yet be pinned down, are kept in separate notes rather than quietly dropped.</p><p>Only two species are kept in captivity: the common wombat and the southern hairy-nosed wombat. There are no northern hairy-nosed wombats in captivity, and no zoo-based breeding programme for the species.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://www.wombatfoundation.com.au/wombats/\" target=\"_blank\" rel=\"noopener\">Source: The Wombat Foundation (no northern hairy-nosed wombats in captivity)</a></p>",
+"world-individuals-intro": "<p>Put names on the map and the picture changes. Captive wombats outside Australia are not isolated exhibits; they are a small set of families, branching across borders and, in a few cases, across oceans.</p><p>Only two species are kept in captivity: the common wombat and the southern hairy-nosed wombat. There are no northern hairy-nosed wombats in captivity, and no zoo-based breeding programme for the species.</p><p class=\"source-row\"><a class=\"extlink\" href=\"https://www.wombatfoundation.com.au/wombats/\" target=\"_blank\" rel=\"noopener\">Source: The Wombat Foundation (no northern hairy-nosed wombats in captivity)</a></p>",
 "world-lineage-h": "Fewer family threads than you might expect",
 "world-lineage-1": "<h4>Europe runs largely through Budapest and Hanover.</h4><p>Molly and Wally, both from Tasmania, raised a series of joeys in Budapest. Their daughter Maya moved to Hanover, where her young with the Copenhagen-born Kelly now live in Prague (Cooper), Halle (Ethan) and Beauval (Sandy). Cooper's daughters, Mersey and Barunga, are the next generation. Zoos in five countries fit into one family tree.</p>",
 "world-lineage-2": "<h4>One Tasmanian sanctuary anchors several branches.</h4><p>Winkleigh, born at Trowunna, reached Prague via Copenhagen and became its breeding female. Four of the five wombats at Satsukiyama in Japan also came from Trowunna. A single Tasmanian facility has helped sustain the captive populations of both Europe and Japan.</p>",
@@ -2097,10 +1964,75 @@
 "world-register-4-h": "Table D — Australia, a selection",
 "world-register-4": "<table class=\"register-table\"><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Facility</th><th scope=\"col\">Sex</th><th scope=\"col\">Born / origin and kin</th><th scope=\"col\">Last traced</th></tr></thead><tbody><tr><td data-label=\"Name\">Jedda</td><td data-label=\"Facility\">Taronga Zoo, NSW</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed breeding female; official birth details unconfirmed</td><td data-label=\"Last traced\">2026, zoo and press<span class=\"row-sources\"><a class=\"extlink\" href=\"https://www.taronga.org.au/about/newsroom/media-releases/wombat-birth-continues-tarongas-breeding-success-story\" target=\"_blank\" rel=\"noopener\">Source</a></span></td></tr><tr><td data-label=\"Name\">Yadu</td><td data-label=\"Facility\">Taronga Zoo</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed; 2023; daughter of Jedda</td><td data-label=\"Last traced\">2026, zoo<span class=\"row-sources\"><a class=\"extlink\" href=\"https://www.taronga.org.au/about/newsroom/media-releases/wombat-joey-announcement\" target=\"_blank\" rel=\"noopener\">Source</a></span></td></tr><tr><td data-label=\"Name\">Bira</td><td data-label=\"Facility\">Taronga Zoo</td><td data-label=\"Sex\">M</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed; c.2025; Jedda's fifth joey</td><td data-label=\"Last traced\">Oct 2026, zoo social media<span class=\"row-sources\"><a class=\"extlink\" href=\"https://www.instagram.com/reel/DXIm1ZBAcvK/\" target=\"_blank\" rel=\"noopener\">Source</a></span></td></tr><tr><td data-label=\"Name\">Poppy</td><td data-label=\"Facility\">National Zoo &amp; Aquarium, ACT</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed</td><td data-label=\"Last traced\">Oct 2026, official social media</td></tr><tr><td data-label=\"Name\">Milo</td><td data-label=\"Facility\">Healesville Sanctuary, VIC</td><td data-label=\"Sex\">M</td><td data-label=\"Born / origin and kin\">Common; c.2011</td><td data-label=\"Last traced\">Oct 2025, official social media</td></tr><tr><td data-label=\"Name\">Gem</td><td data-label=\"Facility\">Healesville Sanctuary</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Common; c.2015</td><td data-label=\"Last traced\">Oct 2025, official social media</td></tr><tr><td data-label=\"Name\">Harriet</td><td data-label=\"Facility\">Adelaide Zoo, SA</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed; at the zoo since 2017</td><td data-label=\"Last traced\">Oct 2025, official social media<span class=\"row-sources\"><a class=\"extlink\" href=\"https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/\" target=\"_blank\" rel=\"noopener\">Zoo page</a></span></td></tr><tr><td data-label=\"Name\">Lillie</td><td data-label=\"Facility\">Adelaide Zoo</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed; c.2013–2014; arrived from another zoo in 2026</td><td data-label=\"Last traced\">Jun 2026, official social media<span class=\"row-sources\"><a class=\"extlink\" href=\"https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/\" target=\"_blank\" rel=\"noopener\">Zoo page</a></span></td></tr><tr><td data-label=\"Name\">Juno</td><td data-label=\"Facility\">Adelaide Zoo</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed; wild orphan, c.2025</td><td data-label=\"Last traced\">Aug 2026, official social media<span class=\"row-sources\"><a class=\"extlink\" href=\"https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/\" target=\"_blank\" rel=\"noopener\">Zoo page</a></span></td></tr><tr><td data-label=\"Name\">Elara</td><td data-label=\"Facility\">Adelaide Zoo</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed; orphan of a similar age to Juno</td><td data-label=\"Last traced\">Aug 2026, official social media<span class=\"row-sources\"><a class=\"extlink\" href=\"https://www.adelaidezoo.com.au/animals/southern-hairy-nosed-wombat/\" target=\"_blank\" rel=\"noopener\">Zoo page</a></span></td></tr><tr><td data-label=\"Name\">Sabine</td><td data-label=\"Facility\">Currumbin Wildlife Sanctuary, QLD</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed; described as the sanctuary's only resident</td><td data-label=\"Last traced\">Oct 2026, official social media</td></tr><tr><td data-label=\"Name\">Kinta</td><td data-label=\"Facility\">Dreamworld, QLD</td><td data-label=\"Sex\">M</td><td data-label=\"Born / origin and kin\">Southern hairy-nosed</td><td data-label=\"Last traced\">Oct 2026, official stream</td></tr><tr><td data-label=\"Name\">Edna</td><td data-label=\"Facility\">Trowunna, Tasmania</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Tasmanian common wombat; joey left the pouch in 2026</td><td data-label=\"Last traced\">Aug 2026, official social media</td></tr><tr><td data-label=\"Name\">(unnamed joey)</td><td data-label=\"Facility\">Trowunna</td><td data-label=\"Sex\">not published</td><td data-label=\"Born / origin and kin\">2026; Edna's joey</td><td data-label=\"Last traced\">Aug 2026, official social media</td></tr><tr><td data-label=\"Name\">Pepper</td><td data-label=\"Facility\">Trowunna</td><td data-label=\"Sex\">not published</td><td data-label=\"Born / origin and kin\">Tasmanian common wombat</td><td data-label=\"Last traced\">Sep 2026, official social media</td></tr><tr><td data-label=\"Name\">Mish</td><td data-label=\"Facility\">Trowunna</td><td data-label=\"Sex\">not published</td><td data-label=\"Born / origin and kin\">Tasmanian common wombat</td><td data-label=\"Last traced\">Sep 2026, official social media</td></tr><tr><td data-label=\"Name\">Pancake</td><td data-label=\"Facility\">Devils@Cradle, Tasmania</td><td data-label=\"Sex\">F</td><td data-label=\"Born / origin and kin\">Wild orphan, est. 16 Jul 2017; not releasable, in lifelong care</td><td data-label=\"Last traced\">7 Dec 2026, official social media</td></tr><tr><td data-label=\"Name\">Grace</td><td data-label=\"Facility\">East Coast Natureworld, Tasmania</td><td data-label=\"Sex\">not published</td><td data-label=\"Born / origin and kin\">Tasmanian common wombat</td><td data-label=\"Last traced\">Mar 2026, official social media</td></tr></tbody></table><p class=\"register-note\">Few Tasmanian facilities publish a headcount at all; Devils@Cradle, which states plainly that it keeps one resident wombat, is a rare exception. Joeys being raised for release are not counted here as captive animals.</p>",
 "world-register-limits": "<h4>The limits of this register</h4><p>A name and a birth year could both be traced for only a little over half of these animals. Managed breeding in Europe and North America leaves the thickest paper trail; in Australia the usual pattern is a name without a birth year. We have not consulted ZIMS or other studbook systems, so “not published” describes the limits of public sources, not the absence of records. This is not a finished world register. It is a register with dates on it, meant to be kept growing.</p>",
-"toc-body-life": "Built to Dig",
-"toc-wild-places": "Where Wombats Are Still Wild",
-"toc-global-history": "How Wombats Reached the World",
-"toc-world-individuals": "The Wombats of the World, by Name"
+"nav-aria": "Where you are",
+"map-aria": "Map of the whole page",
+"closing-aria": "Closing",
+"nav-animal": "<span class=\"nav-short\">Animal</span><span class=\"nav-full\">The animal itself</span>",
+"nav-wild": "<span class=\"nav-short\">Wild</span><span class=\"nav-full\">Life in the wild</span>",
+"nav-world": "<span class=\"nav-short\">World</span><span class=\"nav-full\">Why so few zoos have one</span>",
+"nav-names": "<span class=\"nav-short\">Names</span><span class=\"nav-full\">Names, and the people beside them</span>",
+"nav-culture": "<span class=\"nav-short\">Culture</span><span class=\"nav-full\">How people came to love them</span>",
+"nav-shelf": "<span class=\"nav-short\">Shelves</span><span class=\"nav-full\">Reference shelves</span>",
+"map-path-h": "One path",
+"map-path-lead": "Laid out to be read from the top. Joining at any marker along the way is fine too.",
+"map-shelf-h": "Reference shelves",
+"map-shelf-lead": "Nothing here needs reading through. Shelves to consult when you need them.",
+"scene-animal-h": "The animal itself",
+"scene-animal-p": "Start with the animal. Three living species, with very different fortunes; then back along the family tree, and down into the design of the body.",
+"map-path-1": "<span class=\"way-dot\" aria-hidden=\"true\">1</span><span class=\"way-text\"><strong>The animal itself</strong><span>Three species today, distant relatives, and a body built for digging and saving energy.</span></span>",
+"scene-wild-h": "Life in the wild",
+"scene-wild-p": "Once the body makes sense, follow it home. A burrow is a private house, but it is also a crossroads where many other lives meet.",
+"map-path-2": "<span class=\"way-dot\" aria-hidden=\"true\">2</span><span class=\"way-text\"><strong>Life in the wild</strong><span>The lives connected through the burrow, and what takes life away.</span></span>",
+"scene-world-h": "Why so few zoos have one",
+"scene-world-p": "Now leave Australia. The world's zoos hold surprisingly few wombats — first the smallness of the map, then the two hundred years that made it that way.",
+"map-path-3": "<span class=\"way-dot\" aria-hidden=\"true\">3</span><span class=\"way-text\"><strong>Why so few zoos have one</strong><span>A small map, and the two hundred years behind it.</span></span>",
+"scene-names-h": "Wombats with names, and the people beside them",
+"scene-names-p": "Put names on the dots and the temperature changes. From here on it is individuals, and the people who stand next to them.",
+"map-path-4": "<span class=\"way-dot\" aria-hidden=\"true\">4</span><span class=\"way-text\"><strong>Wombats with names, and the people beside them</strong><span>Family threads, familiar faces, carers, and final records.</span></span>",
+"scene-culture-h": "How people came to love them",
+"scene-culture-p": "After the records of endings, turn time around. People and wombats go back much further than zoos do.",
+"map-path-5": "<span class=\"way-dot\" aria-hidden=\"true\">5</span><span class=\"way-text\"><strong>How people came to love them</strong><span>From Aboriginal words and lore to painters and fans.</span></span>",
+"map-shelf-wild-places": "<strong>Where wombats are still wild</strong><span>Eight places, and the manners of approaching</span>",
+"map-shelf-register": "<strong>The register, name by name</strong><span>By region, with the date each animal was last traced</span>",
+"map-shelf-timeline": "<strong>Timeline of the journey out</strong><span>1803 to 2023</span>",
+"map-shelf-works": "<strong>Wombats in Creative Works</strong><span>Books, film and music, catalogued</span>",
+"map-shelf-objects": "<strong>Wombats in Objects &amp; Towns</strong><span>Craft, museums, goods and signs</span>",
+"map-shelf-lens": "<strong>Gateways to Fields of Study</strong><span>An index into the disciplines</span>",
+"map-shelf-education": "<strong>Education in Practice</strong><span>Classrooms, museums and zoos</span>",
+"threads": "Two threads run through everything that follows, and it is worth naming them now. The <strong>northern hairy-nosed wombat</strong>, and <strong>Japan — Satsukiyama and Ikeda above all</strong> — keep coming back, in the wild, in the world's zoos and in the culture. That is not clutter; it is the weave of this page. The detailed history of each wombat in Japan belongs to the Chronicle.",
+"bridge-evolution": "With the three living species in view, stretch the ruler of time. The relatives turn out to be larger than expected, and more of them are gone.",
+"bridge-body": "Bring the family tree back to the body in front of us. Digging with a large body, living on poor grass — how do the sums ever work?",
+"bridge-wild-death": "Some of those connections kill. Now put numbers on how much.",
+"bridge-history": "The dots are small for accumulated reasons — from the age of expedition ships to the age of permits and studbooks.",
+"bridge-famous": "At the end of every family thread is a face. Here are the names people know best.",
+"bridge-protectors": "Wherever an animal is called by name, someone is doing the caring. Now the other side of that relationship.",
+"bridge-causes": "A life with a name also leaves a record of its end — seen here through published obituaries and case reports, a different lens from the wild.",
+"bridge-fan": "From the words and lore of the land itself, to the affection that crossed oceans — a Victorian studio first, then the fans of today.",
+"bridge-shelves": "Affection leaves objects behind as well. They sit on two shelves, catalogued so they can be looked up.",
+"entrance-wild-places": "<span class=\"se-kicker\">Reference shelves</span><strong>Where wombats are still wild</strong><span class=\"se-text\">Eight places that official sources name as habitat or watching country, the manners of approaching, and who to contact if an animal looks mangy. The shelf to consult when planning a trip.</span><span class=\"se-go\">Open it on the shelves →</span>",
+"entrance-timeline": "<span class=\"se-kicker\">Reference shelves</span><strong>Timeline of the journey out</strong><span class=\"se-text\">The two hundred years just read, folded into one line at a time from 1803 to 2023 — for looking things up by date.</span><span class=\"se-go\">Open it on the shelves →</span>",
+"entrance-works": "<span class=\"se-kicker\">Reference shelves</span><strong>Wombats in Creative Works</strong><span class=\"se-text\">From the books research stands on to beloved picture books, film and music — a catalogue you can search by title.</span><span class=\"se-go\">Open it on the shelves →</span>",
+"entrance-objects": "<span class=\"se-kicker\">Reference shelves</span><strong>Wombats in Objects &amp; Towns</strong><span class=\"se-text\">Hair spun into cord, specimens kept, wombats set into streets. Craft and museums, goods and signs — the animal in the everyday landscape.</span><span class=\"se-go\">Open it on the shelves →</span>",
+"shelf-pointer-world": "The names, birth years and moves behind each dot are gathered in <a href=\"#register\">the register</a> on the reference shelves. Here, just take in how small the dots are.",
+"shelf-pointer-register": "The regional tables, following each animal by name and whereabouts, are in <a href=\"#register\">the register</a> on the reference shelves. If you are reading straight through, carry on to the faces.",
+"square-h": "Square droppings",
+"lens-index-decl": "This is an <strong>index</strong>, not a retelling. One shelf for seeing which fields a wombat can lead you into; the stories themselves live along the path and on the other shelves. The square droppings of physics and mechanics, for instance, are in <a href=\"#body-life\">“Built to dig, run on almost nothing”</a>.",
+"closing-1": "A story that began with an animal asleep underground, its metabolism turned down low, has somehow reached studbook ledgers, a painter's studio and a manhole cover in a Japanese city. That is the strange thing about wombats: there are so few that each one carries a history, and they are so quiet that people are the ones who come closer.",
+"closing-2": "The path ends here. The shelves behind it are for looking up a name, a place or a title whenever one catches at you.",
+"shelf-h": "The reference shelves",
+"shelf-p": "Not a place to read through. Places to watch, the register, a timeline, catalogues and an index — open only the shelf you need, when you need it. Each one leads back to the part of the path it belongs to.",
+"register-h": "The register, name by name",
+"register-sub": "Animals whose names and whereabouts can be followed in public sources, each with the date last traced.",
+"shelf-timeline-h": "Timeline of the journey out",
+"shelf-timeline-sub": "The two hundred years of “How wombats reached the world”, folded so it can be looked up by date.",
+"back-wild-places": "<a href=\"#scene-wild\">↑ Back to “Life in the wild”</a><a href=\"#map\">Map of the whole page</a>",
+"back-register": "<a href=\"#scene-names\">↑ Back to the named wombats</a><a href=\"#map\">Map of the whole page</a>",
+"back-timeline": "<a href=\"#scene-world\">↑ Back to “Why so few zoos have one”</a><a href=\"#map\">Map of the whole page</a>",
+"back-works": "<a href=\"#scene-culture\">↑ Back to “How people came to love them”</a><a href=\"#map\">Map of the whole page</a>",
+"back-objects": "<a href=\"#scene-culture\">↑ Back to “How people came to love them”</a><a href=\"#map\">Map of the whole page</a>",
+"back-lens": "<a href=\"#map\">↑ Back to the map of the whole page</a>",
+"back-education": "<a href=\"#map\">↑ Back to the map of the whole page</a>",
+"register-intro": "This is not a world census. Some zoos publish every name and birth year; others do not publish even a headcount. The tables below list the animals whose names and whereabouts can be followed in public sources from zoos and public bodies. “Last traced” means the latest public record we could find placing that animal at that zoo — old confirmations are shown as old. Animals whose names are not published, or whose whereabouts cannot yet be pinned down, are kept in separate notes rather than quietly dropped."
 };
         var JA_HTML = {};
         function swapAttr(el, attr, key){
