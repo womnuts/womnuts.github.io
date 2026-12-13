@@ -1,0 +1,208 @@
+/* 現行クロニクル（2026-12-12公開自己完結HTML）の土と砂のデザインを土台にする。
+   色・書体・茶色の目次帯・記念日の巣穴型・あくびイラスト・明朝見出しと下線、
+   丸い操作部品、統計の帯は現行値。ユニヴァースの紺 #1d3a5f と金 #c99a3f は
+   読みもの側の小さな差し色だけに使う。 */
+:root{
+--bg:#f4ecda;--bg-raise:#fbf6e9;--bg-sink:#ede2c8;--ink:#42301c;--ink-soft:#655032;--ink-faint:#77644a;
+--line:#ddd0b2;--line-strong:#c8ab7c;--rim:#c8ab7c;--cream:#fdf6e3;--wine:#8a7154;--wine-deep:#5d4930;
+--wine-bright:#a08664;--wine-wash:#f1e7cf;--lime:#c8ab7c;--lime-deep:#8a7154;--lime-wash:#efe5cb;--lime-wash-2:#e9dcbc;
+--accent-ink:#5d4930;--conf-line:#3d7a3a;--conf-ink:#2c5c2a;--deriv-ink:#6d5514;
+--grid:rgba(93,73,48,.10);--shadow:0 10px 30px rgba(93,73,48,.16);--edge:rgba(59,48,32,.38);
+--c-T:#0072B2;--sex-m:#35708f;--sex-f:#b03a4b;--sex-u:#9b968b;--navy:#1d3a5f;--gold:#c99a3f;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{
+--bg:#241b10;--bg-raise:#322619;--bg-sink:#1a130b;--ink:#f3ead3;--ink-soft:#d8c9a8;--ink-faint:#b3a17e;
+--line:#4a3a24;--line-strong:#77603c;--wine:#c8ab7c;--wine-deep:#e4cd9e;--wine-bright:#d9be8a;--wine-wash:#3a2d1b;
+--lime:#8a7154;--lime-deep:#c8ab7c;--lime-wash:#3a2d1b;--lime-wash-2:#463723;--accent-ink:#e4cd9e;
+--conf-line:#7cb877;--conf-ink:#a9d6a2;--deriv-ink:#e3cd8f;--grid:rgba(240,230,200,.10);
+--shadow:0 10px 30px rgba(0,0,0,.45);--edge:rgba(255,246,230,.38);--sex-m:#6fa8c4;--sex-f:#e07a89;--sex-u:#a39d92;
+--navy:#9db8d8;--gold:#e3b862}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.65}
+button,[role="button"],select,summary{min-height:2.25rem}
+a{color:var(--accent-ink);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
+a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+img{max-width:100%;height:auto}
+/* 現行の茶色の目次帯 */
+header.site{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px max(16px,calc((100% - 1080px)/2 + 16px));background:#8a7154;box-shadow:0 2px 8px rgba(66,48,28,.25)}
+header.site a{color:var(--cream);text-decoration:none}
+.brand{font-weight:900;letter-spacing:.08em;padding:3px 6px;white-space:nowrap}
+nav.site{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+nav.site-main{margin-left:auto}
+nav.site a{display:inline-flex;align-items:center;min-height:2rem;font-size:.83rem;font-weight:700;padding:3px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+nav.site a:hover{border-color:rgba(253,246,227,.65)}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+main p,main li{overflow-wrap:anywhere}
+h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6px 0 14px;text-align:center;word-break:keep-all}
+.hero-detective{display:block;margin:0 auto 2px;width:min(300px,72%);height:auto}
+.site-subtitle{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1rem;font-weight:800;letter-spacing:.08em;color:var(--ink-soft);text-align:center;margin:-6px 0 6px}
+.lead{color:var(--ink-soft);text-align:center;margin:0 0 10px}
+/* トップだけの巣穴アコーディオンの開き方（実物アイコンつき、小さく1行） */
+.burrow-hint{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;margin:0 0 14px}
+.burrow-hint-icon{flex:none;width:32px;height:32px;background:url("accordion-closed.webp") center / cover no-repeat}
+h2,.zoo-subhead{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.12rem;font-weight:800;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line-strong)}
+h3{font-size:1rem;font-weight:900}
+.muted,.hint,.psrc,.photo-note,.stat-note,.sec-note,.none-note,.meta,.place-meta,.register-note,.expansion-note{color:var(--ink-soft);font-size:.87rem}
+section{margin-top:22px}
+table{border-collapse:collapse;font-size:.88rem;display:block;overflow-x:auto;background:var(--bg-raise);border:1px solid var(--line);border-radius:10px}
+th,td{border-bottom:1px solid var(--grid);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--ink-soft)}
+/* 入口はカードを並べず、現行パネルの罫と砂色の上線で一続きに */
+.doors{margin:16px 0;background:var(--bg-raise);border:1px solid var(--line);border-top:4px solid var(--lime);border-radius:10px;overflow:hidden}
+.door{display:flex;align-items:center;gap:16px;padding:10px 18px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.door img{flex:none;width:104px;height:104px;object-fit:contain}
+.door-text{min-width:0}
+.door:first-child{border-top:0}.door:hover{background:var(--wine-wash)}
+.door b{font-family:"Shippori Mincho B1",serif;font-size:1.12rem;font-weight:800}
+.door:hover b{color:var(--wine-deep)}.door span{display:block;color:var(--ink-soft);font-size:.88rem}
+/* 記念日：土の縁取りに濃い土色、クリームの文字（現行の巣穴型） */
+.anniv{margin:0 0 16px;padding:14px 22px 15px;background:#5d4930;border:6px solid var(--rim);border-radius:28px;color:var(--cream);text-align:center}
+@media(prefers-color-scheme:dark){.anniv{background:#3a2b18}}
+.anniv-head{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.anniv-label{font-size:.8rem;font-weight:900;letter-spacing:.14em;color:#d9c391;margin:0}
+.anniv-date{font-size:.8rem;color:#d9c391;margin:0;white-space:nowrap}
+.anniv-line{font-size:1.02rem;font-weight:700;margin:2px 0 0;line-height:1.6}
+.anniv-line::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rim);margin-right:8px}
+.anniv-line.anniv-birth::before{background:#a9c97c}.anniv-line.anniv-death::before{background:#b9c4cc}
+.anniv-line .anniv-full{font-size:.82rem;font-weight:500;color:#e8dcc0;margin-left:6px}
+.anniv a,.anniv-name{font-weight:900;color:var(--cream)}
+.anniv-note{font-size:.76rem;color:#e0d3b4;margin:7px 0 0;line-height:1.55}
+.current-count{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 16px;padding:12px 18px;background:var(--bg-raise);border:1px solid var(--line-strong);border-radius:10px;box-shadow:inset 0 -3px 0 var(--lime)}
+.cc-num-wrap{display:flex;align-items:baseline;gap:4px;flex:none}
+.cc-num{font-family:"Shippori Mincho B1",serif;font-size:2.3rem;font-weight:800;line-height:1;color:var(--wine-deep)}
+.cc-unit{font-weight:700;color:var(--wine-deep)}.cc-text{flex:1 1 16em;min-width:0}
+.cc-label{font-size:.8rem;font-weight:900;letter-spacing:.08em;color:var(--wine);margin:0}
+.cc-breakdown,.cc-peak{font-size:.92rem;color:var(--ink-soft);margin:2px 0 0;line-height:1.6}
+.wombat-tv{margin:0 0 16px;background:var(--bg-raise);border:1px solid var(--line-strong);border-top:4px solid var(--wine);border-radius:10px;padding:14px 18px 16px}
+.wtv-title{font-family:"Shippori Mincho B1",serif;font-size:1.08rem;font-weight:800;color:var(--wine-deep);margin:0 0 4px}
+.wombat-tv p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.wtv-link,.poster-save{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.92rem;font-weight:700;padding:8px 16px;border-radius:999px;text-decoration:none;background:var(--wine);color:#fff;border:1px solid var(--wine-deep);box-shadow:inset 0 -3px 0 var(--lime)}
+@media(prefers-color-scheme:dark){.wtv-link,.poster-save{color:#1d0d11}}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:14px 0}
+input,select{font:inherit;font-size:.92rem;min-height:2.5rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg-raise);color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:64px 1.2fr 1.4fr 1.4fr;gap:12px;padding:9px 10px;border-bottom:1px solid var(--grid);background:var(--bg-raise)}
+.row:hover{background:var(--wine-wash)}.row a{font-weight:700;text-decoration:none}.row a:hover{text-decoration:underline}
+details{border-top:1px solid var(--line)}summary{cursor:pointer}
+.zoo-entry,.ftree,.stat-card,.howto{background:var(--bg-raise);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0}
+.ftree,.howto{border-top:4px solid var(--lime)}.ftree-b{border-top-color:var(--wine)}
+.zoo-acc-head,.ft-acc-head,.stat-acc-head,.howto-acc-head,.sources-acc-head,.ft-note-acc-head{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:11px 16px;min-height:2.75rem}
+.zoo-acc-head::-webkit-details-marker,.ft-acc-head::-webkit-details-marker,.stat-acc-head::-webkit-details-marker,.howto-acc-head::-webkit-details-marker,.sources-acc-head::-webkit-details-marker,.ft-note-acc-head::-webkit-details-marker{display:none}
+.zoo-acc-title,.howto-acc-title,.ft-note-acc-title{flex:1;font-size:.98rem;font-weight:900;line-height:1.45}
+.zoo-acc-icon{flex:none;width:38px;height:38px;background:var(--bg) url("accordion-closed.webp") center / cover no-repeat}
+details[open]>summary>.zoo-acc-icon{background-image:url("accordion-open.webp")}
+.ft-acc-head h3,.stat-acc-head h3{flex:1;margin:0}
+details[open]>.zoo-acc-head,details[open]>.ft-acc-head,details[open]>.stat-acc-head,details[open]>.howto-acc-head{border-bottom:1px solid var(--line)}
+.zoo-acc-body,.ft-acc-body,.stat-acc-body,.howto-acc-body{padding:12px 16px 14px}
+.zoo-entry p{font-size:.93rem;line-height:1.75}.zoo-sources,.ft-sources{font-size:.85rem;color:var(--ink-soft);line-height:1.7}
+.zs-label{font-weight:700;color:var(--ink-faint);margin-right:6px}
+/* 個体詳細 */
+.detail-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+.detail-num{font-size:.85rem;font-weight:900;color:var(--ink-faint);letter-spacing:.08em}
+.detail-name{font-family:"Shippori Mincho B1",serif;font-size:1.8rem;font-weight:800;margin:0;text-align:left}
+.detail-meta{color:var(--ink-soft);font-size:.92rem}.detail-tenure{margin:10px 0 0}
+.yrs{color:var(--ink-faint);font-size:.85rem;margin-left:6px}.supp-flag{color:var(--ink-faint);font-size:.78rem;margin-left:6px}
+.psrc{display:block;margin-top:3px;font-size:.8rem;color:var(--ink-faint)}
+.layer{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.layer>h2,main details>summary{font-family:inherit;font-size:.82rem;font-weight:900;letter-spacing:.1em;border:0;padding:0;display:flex;align-items:center;gap:8px}
+.step{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;background:var(--wine);color:#fff}
+.layer .step{background:var(--conf-line)}
+@media(prefers-color-scheme:dark){.step{color:#1d0d11}}
+.lbl{font-size:.78rem;font-weight:700;color:var(--conf-ink);margin-right:6px}
+dl.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 26px;margin:10px 0}
+dl.kv dt{font-size:.76rem;font-weight:700;color:var(--ink-faint);letter-spacing:.06em}dl.kv dd{margin:2px 0 0;font-size:.93rem}
+dl.kv .wide{grid-column:1/-1}
+/* 統計・年表・家系（現行の帯と丸印） */
+.stats-lead{display:grid;gap:10px;margin-bottom:10px}
+.lead-box{background:var(--bg-raise);border:1px solid var(--line-strong);border-top:5px solid var(--lime);border-radius:10px;padding:16px 18px}
+.lead-label{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--wine);margin:0 0 4px}
+.lead-num{font-family:"Shippori Mincho B1",serif;font-size:2.1rem;font-weight:800;line-height:1.1;margin:0}
+.lead-desc{font-size:.86rem;color:var(--ink-soft);margin:6px 0 0;line-height:1.55}
+.trend-row{display:grid;grid-template-columns:3.4em 1fr 2.6em;align-items:center;gap:10px;margin:5px 0;font-size:.88rem}
+.wave-row{display:grid;grid-template-columns:5.2em 1fr 2.6em;align-items:center;gap:10px;margin:5px 0;font-size:.88rem}
+.origin-row{display:grid;grid-template-columns:7.2em 1fr 2.4em;align-items:center;gap:10px;margin:5px 0;font-size:.87rem}
+.yr{font-weight:700;color:var(--ink-soft)}.ct,.ocount{font-weight:700;text-align:right}
+.trend-track{height:14px;background:var(--bg-sink);border-radius:4px;overflow:hidden}
+.origin-track{height:11px;background:var(--bg-sink);border-radius:4px;overflow:hidden}
+.trend-fill{height:100%;background:var(--lime-deep);border-radius:4px}.trend-fill.peak{background:var(--wine)}
+.origin-fill{height:100%;border-radius:4px;box-shadow:inset 0 0 0 1px var(--edge)}
+.sex-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.seg-m{background:var(--sex-m)}.seg-f{background:var(--sex-f)}.seg-u{background:var(--sex-u)}
+.sex-legend,.plain-list,.rank-list,.wave-highlights{list-style:none;padding:0}
+.sex-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem}.sex-legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rank-list li{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid var(--grid);font-size:.9rem}
+.rank{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--lime-wash);border:1px solid var(--lime-deep);color:var(--wine-deep);display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900}
+.age-median .big{font-family:"Shippori Mincho B1",serif;font-size:1.9rem;font-weight:800}
+.demo-solid,.demo-open,.demo-supp,.demo-hatch{display:inline-block;width:42px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 3px;background:var(--c-T)}
+.demo-open{background:linear-gradient(to right,var(--c-T) 30%,transparent);outline:1px dashed var(--line-strong);outline-offset:-1px}
+.demo-supp{background:linear-gradient(to right,var(--c-T) calc(100% - 10px),transparent)}
+.demo-hatch{background:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,rgba(255,255,255,0) 3px 8px),var(--c-T)}
+.conf-sample{color:var(--conf-ink);font-weight:700}
+.poster-fig{margin:0;text-align:center}.poster-fig img{border:1px solid var(--line);border-radius:10px;background:var(--bg-raise)}
+.poster-fig figcaption,.poster-save-note{font-size:.83rem;color:var(--ink-soft)}
+.ft-parents{display:flex;justify-content:center;align-items:stretch}.ft-parents .ft-node{flex:0 1 230px}
+.ft-x{align-self:center;padding:0 10px;font-weight:900;color:var(--wine)}
+.ft-drop{width:0;margin:0 auto;height:20px;border-left:2px solid var(--line-strong)}
+.ft-children{display:flex}.ft-child{flex:1 1 0;min-width:0;position:relative;padding:16px 5px 0;display:flex}
+.ft-child::before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid var(--line-strong)}
+.ft-child:first-child::before{left:50%}.ft-child:last-child::before{right:50%}
+.ft-node{display:block;flex:1;background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit;text-align:center}
+a.ft-node:hover{border-color:var(--wine);box-shadow:var(--shadow)}
+.ft-name{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:1.08rem}
+.ft-meta{font-size:.8rem;color:var(--ink-soft);margin-top:3px;line-height:1.55}.ft-link{font-size:.74rem;font-weight:700;margin-top:5px}
+.ft-note,.ft-sub{font-size:.84rem;color:var(--ink-soft)}
+/* 読みものも同じ土と砂へ。紺と金は番号と細い線だけ */
+body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(--gold)}
+.way-list,.shelf-list{list-style:none;padding:0;margin:0;background:var(--bg-raise);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.way-list li,.shelf-list li{border-top:1px solid var(--line)}.way-list li:first-child,.shelf-list li:first-child{border-top:0}
+.way-list a,.shelf-list a{display:flex;gap:12px;align-items:baseline;padding:13px 16px;text-decoration:none;color:inherit}
+.way-list a:hover,.shelf-list a:hover{background:var(--wine-wash)}
+.way-dot,.scene-dot{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:var(--cream);border:1px solid var(--gold);font-size:.78rem;font-weight:900}
+.way-text strong,.shelf-list strong{font-family:"Shippori Mincho B1",serif}
+.way-text span,.shelf-list span{display:block;color:var(--ink-soft);font-size:.86rem}
+.scene-head,.shelf-head,.sub-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.callout,.box,.conclusion,.closing{background:var(--bg-raise);border:1px solid var(--line);border-top:4px solid var(--lime);border-radius:10px;padding:14px 18px;margin:14px 0}
+.tag,.badge{display:inline-block;padding:1px 9px;border:1px solid var(--line-strong);border-radius:999px;background:var(--lime-wash);color:var(--wine-deep);font-size:.72rem;font-weight:700;white-space:nowrap}
+.eco-grid,.expansion-grid,.lens-grid,.books,.orgs,.regions,.bases{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 22px}
+.eco,.book,.org,.region,.lens,.history-card,.person{border-top:1px solid var(--line);padding:10px 2px}
+.quote{border-left:4px solid var(--gold);padding-left:14px;color:var(--ink-soft)}
+.latin{font-style:italic}.extlink{font-weight:700}
+footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine);box-shadow:0 -3px 0 var(--lime);padding:14px 16px 36px;font-size:.83rem;color:var(--ink-soft)}
+@media(max-width:640px){
+ main{padding:14px 12px 36px}header.site{padding:6px 12px;gap:2px 8px}
+ nav.site a{font-size:.8rem;padding:3px 9px}h1{word-break:normal}
+ /* 狭い画面の帯は3段（2026-12-13たくや承認）: 1段目トップにもどる＋言語・投稿（右）／
+    2段目主な入口4つ／3段目シェア5つ（右寄せ）。広い画面では自然な折り返しのまま */
+ header.site .brand{order:1}
+ nav.site-sub{order:2;margin-left:auto}
+ nav.site-main{order:3;flex:0 0 100%;margin-left:0;gap:2px}
+ nav.site-main a{font-size:clamp(.66rem,3.4vw,.8rem);padding:3px 6px}
+ header.site .share-row{order:4;flex:0 0 100%;justify-content:flex-end;margin:0}
+ .filters{grid-template-columns:1fr}.row{grid-template-columns:52px 1fr}
+ .origin-row{grid-template-columns:6.4em 1fr 2.2em}
+ .ft-acc-body{padding:12px 10px}.ft-child{padding:16px 3px 0}.ft-node{padding:8px 5px}
+ .ft-name{font-size:.92rem}.ft-meta{font-size:.72rem}.ft-x{padding:0 5px}
+ .anniv{padding:13px 14px;border-width:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 切り替え準備: シェア（マークのみ32px・上部帯の右側）と情報提供フォーム。
+   広い画面ではmargin-left:auto、狭い画面では生成器CSSで帯3段目の右寄せ */
+.share-row{display:flex;gap:8px;align-items:center;margin:0 0 0 auto}
+header.site .share-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-height:32px;border:1px solid rgba(66,48,28,.25);border-radius:999px;background:var(--cream);cursor:pointer;padding:0}
+header.site .share-btn:hover{border-color:#42301c}
+.share-btn svg{fill:currentColor}
+/* 茶色の帯の上でも読めるよう丸はクリーム地、マークは各ブランド色
+   （ダークモードでもクリーム地は変わらないため色は固定値） */
+header.site .share-btn-x{color:#000}
+header.site .share-btn-line{color:#06c755}
+header.site .share-btn-fb{color:#1877f2}
+header.site .share-btn-wa{color:#128c7e}
+header.site .share-btn-copy{color:#5d4930}
+.share-btn-copy svg{fill:none}
+.dyn-section{max-width:640px;margin:28px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px}
+.dyn-section h3{margin:0 0 10px;font-size:1rem;text-align:center}
+.dyn-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin:6px 0 12px}
+.dyn-privacy{font-size:.72rem;color:var(--ink-faint);margin:0 0 4px}
+.dyn-hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.dyn-form{display:grid;gap:8px;margin-top:12px}
+.dyn-form input,.dyn-form textarea{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+.dyn-form button{font:inherit;font-size:.9rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:inherit}
+.dyn-status{font-size:.8rem;color:var(--ink-faint);text-align:center;min-height:1em}
