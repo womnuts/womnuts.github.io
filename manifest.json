@@ -1,0 +1,26 @@
+{
+  "name": "ウォンバット探偵舎 ― ポケットから世界へ",
+  "short_name": "ウォンバット探偵舎",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "ja",
+  "background_color": "#f4ecda",
+  "theme_color": "#42301c",
+  "description": "1900年から現在まで、日本の動物園で暮らしたウォンバット全56頭の記録と、ウォンバットそのものをたどる読みもの。非公式ファンサイトです。",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
