@@ -11,9 +11,9 @@
    版数は生成器が生成物全体のハッシュから決める。手で替えず、この
    ファイルも消さない（消すと既存端末が旧キャッシュに張り付く）。 */
 const CACHE_PREFIX = 'wombat-detective-';
-const CACHE = 'wombat-detective-71e1ed96b60c';
+const CACHE = 'wombat-detective-449c48884b34';
 const EXCLUDED = ['/chronicle/', '/universe/', '/connect/', '/nurture/'];
-const CORE = ["/", "/en/", "/individuals/", "/en/individuals/", "/assets/style.css?v=d7e421b3c268", "/assets/hero.webp?v=c33d85ad705e", "/assets/door-individuals.webp?v=a14010e67e29", "/assets/door-tracks.webp?v=b0638f26e5e5", "/assets/door-know.webp?v=68bd2bcf1abc", "/assets/accordion-closed.webp?v=3a99666fb2c4", "/assets/accordion-open.webp?v=33a3332363ec", "/manifest.json", "/assets/icon-192.png?v=85f9d8fb62f1", "/assets/icon-512.png?v=095877d6d4e5"];
+const CORE = ["/", "/en/", "/individuals/", "/en/individuals/", "/assets/style.css?v=22d11cd21174", "/assets/hero.webp?v=c33d85ad705e", "/assets/door-individuals.webp?v=a14010e67e29", "/assets/door-tracks.webp?v=b0638f26e5e5", "/assets/door-know.webp?v=68bd2bcf1abc", "/assets/accordion-closed.webp?v=3a99666fb2c4", "/assets/accordion-open.webp?v=33a3332363ec", "/manifest.json", "/assets/icon-192.png?v=85f9d8fb62f1", "/assets/icon-512.png?v=095877d6d4e5"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, {cache: 'no-cache'})))).then(() => self.skipWaiting()));
 });

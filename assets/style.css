@@ -186,6 +186,11 @@ body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(
 .eco,.book,.org,.region,.lens,.history-card,.person{border-top:1px solid var(--line);padding:10px 2px}
 .quote{border-left:4px solid var(--gold);padding-left:14px;color:var(--ink-soft)}
 .latin{font-style:italic}.extlink{font-weight:700}
+.field{font-size:.72rem;font-weight:900;letter-spacing:.12em;color:var(--ink-faint);margin:0 0 2px}
+.lens h3{margin:2px 0 6px}.lens-q{margin:0 0 10px;line-height:1.65}
+.lens-label{font-size:.78rem;font-weight:900;letter-spacing:.06em;color:var(--ink-faint);margin:10px 0 3px}
+.lens-links{margin:0;padding-left:1.15em}.lens-links li{margin:2px 0}
+.lens-outside{margin:0;font-size:.9rem}
 footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine);box-shadow:0 -3px 0 var(--lime);padding:14px 16px 36px;font-size:.83rem;color:var(--ink-soft)}
 @media(max-width:640px){
  main{padding:14px 12px 36px}header.site{padding:6px 12px;gap:2px 8px}
