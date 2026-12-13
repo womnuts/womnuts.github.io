@@ -35,6 +35,17 @@ main p,main li{overflow-wrap:anywhere}
 h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6px 0 14px;text-align:center;word-break:keep-all}
 .hero-detective{display:block;margin:0 auto 2px;width:min(300px,72%);height:auto}
 .site-subtitle{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1rem;font-weight:800;letter-spacing:.08em;color:var(--ink-soft);text-align:center;margin:-6px 0 6px}
+/* トップのタイトル看板（2026-12-13たくや選択のB案「獣舎の表札」）。文字はテキストのまま、
+   クリームの陶板・真鍮の縁・四隅のねじ・題と副題のあいだの細い罫と菱形はCSSだけ。 */
+.site-sign{position:relative;max-width:640px;margin:10px auto 14px;padding:22px 20px 18px;text-align:center;border-radius:14px;color:#42301c;border:3px solid #b08a4a;background:linear-gradient(180deg,#fdf9ec,#f6ecd2);box-shadow:inset 0 0 0 2px #fdf9ec,inset 0 0 0 4px #c99a3f,inset 0 0 0 5px rgba(93,73,48,.25),0 6px 14px rgba(66,48,28,.20)}
+.site-sign::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 6px at 16px 16px,#e4cd9e 0 2px,#a37c3c 3px 5px,transparent 6px),radial-gradient(circle 6px at calc(100% - 16px) 16px,#e4cd9e 0 2px,#a37c3c 3px 5px,transparent 6px),radial-gradient(circle 6px at 16px calc(100% - 16px),#e4cd9e 0 2px,#a37c3c 3px 5px,transparent 6px),radial-gradient(circle 6px at calc(100% - 16px) calc(100% - 16px),#e4cd9e 0 2px,#a37c3c 3px 5px,transparent 6px)}
+.site-sign h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:clamp(1.7rem,8.2vw,2.5rem);line-height:1.25;letter-spacing:.04em;margin:0;word-break:keep-all;color:#42301c}
+.site-sign .site-subtitle{margin:8px 0 0;font-size:.98rem;letter-spacing:.22em;text-indent:.22em;color:#655032}
+.site-sign .site-subtitle::before{content:"";display:block;width:120px;height:7px;margin:0 auto 9px;background:linear-gradient(45deg,transparent 42%,#c99a3f 42% 58%,transparent 58%) center/7px 7px no-repeat,linear-gradient(90deg,transparent,#c8ab7c 18% 42%,transparent 42% 58%,#c8ab7c 58% 82%,transparent) center/100% 1px no-repeat}
+:lang(en) .site-sign h1{font-size:clamp(1.35rem,6vw,2.05rem);letter-spacing:.01em;text-wrap:balance;word-break:normal}
+:lang(en) .site-sign .site-subtitle{letter-spacing:.14em;text-indent:.14em;font-size:.88rem}
+@media(max-width:360px){.site-sign h1{font-size:clamp(1.45rem,7.8vw,1.7rem)}:lang(en) .site-sign h1{font-size:clamp(1.25rem,6vw,1.35rem)}}
+@media(prefers-color-scheme:dark){.site-sign{background:linear-gradient(180deg,#e7d9b8,#d9c69c);box-shadow:inset 0 0 0 2px #e7d9b8,inset 0 0 0 4px #c99a3f,0 6px 14px rgba(0,0,0,.45)}}
 .lead{color:var(--ink-soft);text-align:center;margin:0 0 10px}
 /* トップだけの巣穴アコーディオンの開き方（実物アイコンつき、小さく1行） */
 .burrow-hint{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;margin:0 0 14px}
