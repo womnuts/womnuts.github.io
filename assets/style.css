@@ -54,7 +54,7 @@ h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6
 .lead{color:var(--ink-soft);text-align:center;margin:0 0 10px}
 /* トップだけの巣穴アコーディオンの開き方（実物アイコンつき、小さく1行） */
 .burrow-hint{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;margin:0 0 14px}
-.burrow-hint-icon{flex:none;width:32px;height:32px;background:url("accordion-closed.webp") center / cover no-repeat}
+.burrow-hint-icon{flex:none;width:32px;height:32px;background:url("accordion-closed.webp?v=3a99666fb2c4") center / cover no-repeat}
 /* しばらくの間の統合のお知らせ（トップだけ、小さな枠） */
 .top-notice{max-width:720px;margin:0 auto 14px;padding:9px 14px;background:var(--bg-raise);border:1px solid var(--line-strong);border-radius:10px;color:var(--ink-soft);font-size:.86rem;text-align:center}
 h2,.zoo-subhead{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.12rem;font-weight:800;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line-strong)}
@@ -105,8 +105,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer}
 .zoo-acc-head,.ft-acc-head,.stat-acc-head,.howto-acc-head,.sources-acc-head,.ft-note-acc-head{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:11px 16px;min-height:2.75rem}
 .zoo-acc-head::-webkit-details-marker,.ft-acc-head::-webkit-details-marker,.stat-acc-head::-webkit-details-marker,.howto-acc-head::-webkit-details-marker,.sources-acc-head::-webkit-details-marker,.ft-note-acc-head::-webkit-details-marker{display:none}
 .zoo-acc-title,.howto-acc-title,.ft-note-acc-title{flex:1;font-size:.98rem;font-weight:900;line-height:1.45}
-.zoo-acc-icon{flex:none;width:38px;height:38px;background:var(--bg) url("accordion-closed.webp") center / cover no-repeat}
-details[open]>summary>.zoo-acc-icon{background-image:url("accordion-open.webp")}
+.zoo-acc-icon{flex:none;width:38px;height:38px;background:var(--bg) url("accordion-closed.webp?v=3a99666fb2c4") center / cover no-repeat}
+details[open]>summary>.zoo-acc-icon{background-image:url("accordion-open.webp?v=33a3332363ec")}
 .ft-acc-head h3,.stat-acc-head h3{flex:1;margin:0}
 details[open]>.zoo-acc-head,details[open]>.ft-acc-head,details[open]>.stat-acc-head,details[open]>.howto-acc-head{border-bottom:1px solid var(--line)}
 .zoo-acc-body,.ft-acc-body,.stat-acc-body,.howto-acc-body{padding:12px 16px 14px}
