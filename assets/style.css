@@ -248,6 +248,13 @@ body main .lens>h2{margin:2px 0 6px}
 body main .ledger-shelf-title{flex:1;min-width:0;font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.02rem;font-weight:800;line-height:1.4;margin:0;border:0;box-shadow:none}
 body main .ledger-entry>h3{font-size:.98rem;font-weight:900;margin:0;line-height:1.5;overflow-wrap:anywhere}
 body main .ft-acc-head>h2,body main .stat-acc-head>h2{flex:1;margin:0}
+/* 資料棚3ページは最初から読める節（2026-12-15）。見出しは本文と同じ
+   大きさで太くし、個体表だけ地域リンクを折り返す丸印で置く。 */
+.shelf-open-section{border-top:1px solid var(--line);margin-top:18px}
+body main .shelf-open-heading{font-family:inherit;font-size:1rem;font-weight:900;line-height:1.55;letter-spacing:normal;margin:14px 0 8px;padding:0;border:0;box-shadow:none;overflow-wrap:anywhere}
+.register-region-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.register-region-links a{display:inline-flex;align-items:center;min-height:2.25rem;padding:4px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg-raise);color:var(--wine-deep);font-size:.88rem;font-weight:700;text-decoration:none}
+.register-region-links a:hover{background:var(--wine-wash)}
 .page-back,.page-next{margin:22px 0 0}
 footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine);box-shadow:0 -3px 0 var(--lime);padding:14px 16px 36px;font-size:.83rem;color:var(--ink-soft)}
 @media(max-width:640px){
