@@ -3,26 +3,28 @@
    紺 #1d3a5f の帯と記念日、金 #c99a3f の罫。2026-12-15たくや承認の試作4で
    背景の紺点も外し、文字は墨色（本文 #30302e・soft #52524f・faint #5a5a56・
    見出し #292927）。リンクと紺の差し色（--accent-ink／--wine-deep #142a47）は現行のまま。
+   同日試作Bで枠内を #f5ead0 とし、大きな面だけ背景の約1/3の色むら・粒を入れた。
    背景は外部素材なしのCSSグラデーションとSVGデータURIだけ。書体・配置・
    記念日の巣穴型・丸い操作部品・データの意味色は従来どおり。
    ダークモードは今回変えず、従来の土色の値と背景を明示して守る。
    出身地カラーは旧クロニクルの承認済み値（Okabe-Ito基調）を全変数そろえ、
    ダーク上書きも旧版どおり --c-L と --c-S だけ。帯の輪郭は --edge。 */
 :root{
---bg:#eadbbd;--bg-raise:#faf3df;--bg-sink:#e0cfa8;--ink:#30302e;--ink-soft:#52524f;--ink-faint:#5a5a56;
---line:#d8c69e;--line-strong:#b99a62;--rim:#c99a3f;--cream:#fdf6e3;--wine:#1d3a5f;--wine-deep:#142a47;
---wine-bright:#2c4f7c;--wine-wash:#e8dfc6;--lime:#c99a3f;--lime-deep:#8f6c24;--lime-wash:#f0e3c0;--lime-wash-2:#e6d3a4;
+--bg:#eadbbd;--bg-raise:#f5ead0;--bg-sink:#decaa1;--ink:#30302e;--ink-soft:#52524f;--ink-faint:#5a5a56;
+--line:#c9b07e;--line-strong:#a9884f;--rim:#c99a3f;--cream:#fdf6e3;--wine:#1d3a5f;--wine-deep:#142a47;
+--wine-bright:#2c4f7c;--wine-wash:#ecdfc0;--lime:#c99a3f;--lime-deep:#8f6c24;--lime-wash:#ecdcb8;--lime-wash-2:#e6d3a4;
 --accent-ink:#142a47;--conf-line:#3d7a3a;--conf-ink:#2c5c2a;--deriv-ink:#6d5514;
 --grid:rgba(60,50,35,.12);--shadow:0 10px 30px rgba(60,45,25,.16);--edge:rgba(59,48,32,.38);
 --c-T:#0072B2;--c-M:#E69F00;--c-W:#009E73;--c-H:#CC79A7;--c-A:#D55E00;--c-D:#56B4E9;--c-J:#F0E442;--c-S:#CD8A4A;--c-L:#54687f;--c-unknown:#999999;
---sex-m:#35708f;--sex-f:#b03a4b;--sex-u:#9b968b;--navy:#1d3a5f;--gold:#c99a3f;color-scheme:light dark}
+--sex-m:#35708f;--sex-f:#b03a4b;--sex-u:#9b968b;--navy:#1d3a5f;--gold:#c99a3f;
+--paper-raise:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='760'%20height='760'%20viewBox='0%200%20760%20760'%3E%3Cdefs%3E%3Cfilter%20id='m'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.011%200.017'%20numOctaves='4'%20seed='23'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%200.45%200%200%200%200%200.32%200%200%200%200%200.15%200.55%200.35%200%200%20-0.34'/%3E%3C/filter%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.75'%20numOctaves='2'%20seed='11'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%200.42%200%200%200%200%200.30%200%200%200%200%200.14%200.5%200.5%200%200%20-0.46'/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width='760'%20height='760'%20filter='url%28%23m%29'%20opacity='.18'/%3E%3Crect%20width='760'%20height='760'%20filter='url%28%23g%29'%20opacity='.05'/%3E%3C/svg%3E");color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{
 --bg:#241b10;--bg-raise:#322619;--bg-sink:#1a130b;--ink:#f3ead3;--ink-soft:#d8c9a8;--ink-faint:#b3a17e;
 --line:#4a3a24;--line-strong:#77603c;--rim:#c8ab7c;--wine:#c8ab7c;--wine-deep:#e4cd9e;--wine-bright:#d9be8a;--wine-wash:#3a2d1b;
 --lime:#8a7154;--lime-deep:#c8ab7c;--lime-wash:#3a2d1b;--lime-wash-2:#463723;--accent-ink:#e4cd9e;
 --conf-line:#7cb877;--conf-ink:#a9d6a2;--deriv-ink:#e3cd8f;--grid:rgba(240,230,200,.10);
 --shadow:0 10px 30px rgba(0,0,0,.45);--edge:rgba(255,246,230,.38);--c-L:#93a9c2;--c-S:#ECB87E;--sex-m:#6fa8c4;--sex-f:#e07a89;--sex-u:#a39d92;
---navy:#9db8d8;--gold:#e3b862}}
+--navy:#9db8d8;--gold:#e3b862;--paper-raise:none}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.65}
 /* 日本語版は看板の中だけShippori Mincho B1、それ以外はキウイ丸。
@@ -290,6 +292,14 @@ footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine)
    太さは現行のページ題名・小見出し・強調と同じく700・800・900指定を保つ
    （実フォントは500までで、太字合成の有無は端末依存）。 */
 html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-num,.age-median .big,.ft-name,.way-text strong,.shelf-list strong,.hd-vis-h2,.ledger-shelf-title){font-family:"Kiwi Maru","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+/* 試作Bの薄い紙は大きな --bg-raise の面だけ（お知らせ・表・入口・頭数・
+   てれび・個体一覧・園／家系／統計／案内カード・統計導入・目次／資料棚・
+   囲み・世界台帳の棚。情報提供フォームの外枠は cutover.py）。
+   入力・選択・ボタン・地域リンク・タグ／バッジ／順位／台帳内リンク・
+   ポスター画像地・hover・統計トラック・家系図ノードは単色のまま。
+   個体一覧は行ごとに質感を繰り返さず、入れ物に1枚だけ置く。影は足さない。 */
+:is(.top-notice,table,.doors,.current-count,.wombat-tv,#list,.zoo-entry,.ftree,.stat-card,.howto,.lead-box,.way-list,.shelf-list,.callout,.box,.conclusion,.closing,.ledger-shelf){background-image:var(--paper-raise);background-size:760px 760px}
+#list{background-color:var(--bg-raise)}.row{background-color:transparent}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* 切り替え準備: シェア（マークのみ32px・上部帯の右側）と情報提供フォーム。
@@ -306,13 +316,14 @@ header.site .share-btn-fb{color:#1877f2}
 header.site .share-btn-wa{color:#128c7e}
 header.site .share-btn-copy{color:#5d4930}
 .share-btn-copy svg{fill:none}
-.dyn-section{max-width:640px;margin:28px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-raise)}
+.dyn-section{max-width:640px;margin:28px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px}
 @media(prefers-color-scheme:dark){.dyn-section{background:transparent}}
 .dyn-section h3{margin:0 0 10px;font-size:1rem;text-align:center}
 .dyn-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin:6px 0 12px}
 .dyn-privacy{font-size:.72rem;color:var(--ink-faint);margin:0 0 4px}
 .dyn-hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .dyn-form{display:grid;gap:8px;margin-top:12px}
-.dyn-form input,.dyn-form textarea{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+.dyn-form input,.dyn-form textarea{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-raise);color:inherit}
+@media(prefers-color-scheme:dark){.dyn-form input,.dyn-form textarea{background:transparent}}
 .dyn-form button{font:inherit;font-size:.9rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:inherit}
 .dyn-status{font-size:.8rem;color:var(--ink-faint);text-align:center;min-height:1em}
