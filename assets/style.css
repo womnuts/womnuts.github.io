@@ -118,7 +118,8 @@ th{color:var(--ink-soft)}
 @media(prefers-color-scheme:dark){.wtv-link,.poster-save{color:#1d0d11}}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:14px 0}
 input,select{font:inherit;font-size:.92rem;min-height:2.5rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg-raise);color:var(--ink);width:100%}
-.row{display:grid;grid-template-columns:64px 1.2fr 1.4fr 1.4fr;gap:12px;padding:9px 10px;border-bottom:1px solid var(--grid);background:var(--bg-raise)}
+.row{display:grid;grid-template-columns:64px minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1.4fr);gap:12px;padding:9px 10px;border-bottom:1px solid var(--grid);background:var(--bg-raise)}
+.row>*{min-width:0;overflow-wrap:break-word}
 .row:hover{background:var(--wine-wash)}.row a{font-weight:700;text-decoration:none}.row a:hover{text-decoration:underline}
 details{border-top:1px solid var(--line)}summary{cursor:pointer}
 .zoo-entry,.ftree,.stat-card,.howto{background:var(--bg-raise);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0}
@@ -259,7 +260,11 @@ footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine)
  nav.site-main{order:3;flex:0 0 100%;margin-left:0;gap:2px}
  nav.site-main a{font-size:clamp(.66rem,3.4vw,.8rem);padding:3px 6px}
  header.site .share-row{order:4;flex:0 0 100%;justify-content:flex-end;margin:0}
- .filters{grid-template-columns:1fr}.row{grid-template-columns:52px 1fr}
+ .filters{grid-template-columns:1fr}
+ /* 狭い画面の台帳は番号＋名前／園／出身の3段。園と出身を番号の細い列へ
+    回さない（Satsukiyama DAYZOO が出身へ重なった2026-12-15の修正） */
+ .row{grid-template-columns:52px minmax(0,1fr);gap:2px 12px}
+ .row>:nth-child(3),.row>:nth-child(4){grid-column:2}
  .origin-row{grid-template-columns:6.4em 1fr 2.2em}
  .ft-acc-body{padding:12px 10px}.ft-child{padding:16px 3px 0}.ft-node{padding:8px 5px}
  .ft-name{font-size:.92rem}.ft-meta{font-size:.72rem}.ft-x{padding:0 5px}
