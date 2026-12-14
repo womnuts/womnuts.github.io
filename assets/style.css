@@ -231,7 +231,7 @@ body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(
 .ledger-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 0;font-size:.82rem}
 .ledger-inlink{display:inline-block;padding:2px 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--lime-wash);font-weight:700;text-decoration:none}
 .ledger-inlink:hover{background:var(--wine-wash)}
-.ledger-src{color:var(--ink-faint)}
+.ledger-src{color:var(--ink-faint);min-width:0;overflow-wrap:anywhere}
 .ledger-empty{color:var(--ink-soft);text-align:center;padding:28px 0}
 .ledger-note{color:var(--ink-faint);font-size:.82rem;margin:20px 2px 0}
 @media(prefers-color-scheme:dark){.ledger-num{color:#1d1408}}
