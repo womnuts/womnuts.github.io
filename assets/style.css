@@ -194,6 +194,30 @@ body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(
 .lens-label{font-size:.78rem;font-weight:900;letter-spacing:.06em;color:var(--ink-faint);margin:10px 0 3px}
 .lens-links{margin:0;padding-left:1.15em}.lens-links li{margin:2px 0}
 .lens-outside{margin:0;font-size:.9rem}
+/* ウォンバットの世界台帳（2026-12-14） */
+.ledger-lead{color:var(--ink-soft)}
+.ledger-count-row{display:flex;align-items:center;gap:12px;margin:4px 2px 12px}
+.ledger-count-row #count{color:var(--ink-soft);font-size:.88rem;margin:0}
+.ledger-count-row #clear{margin-left:auto;font:inherit;font-size:.82rem;font-weight:700;min-height:2.25rem;padding:4px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg-raise);color:var(--wine-deep);cursor:pointer}
+.ledger-shelf{background:var(--bg-raise);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.ledger-shelf>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:9px 14px;min-height:2.75rem}
+.ledger-shelf>summary::-webkit-details-marker{display:none}
+.ledger-shelf[open]>summary{border-bottom:1px solid var(--line)}
+.ledger-num{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:var(--cream);border:1px solid var(--gold);font-size:.74rem;font-weight:900}
+.ledger-shelf-count{flex:none;color:var(--ink-faint);font-size:.8rem;font-weight:700}
+.ledger-entry{padding:12px 16px 13px;border-top:1px solid var(--line)}
+.ledger-entry:first-child{border-top:0}
+.ledger-meta{color:var(--ink-faint);font-size:.8rem;font-weight:700;margin:2px 0 5px}
+.ledger-sep{margin:0 4px;color:var(--line-strong)}
+.ledger-desc{font-size:.93rem;line-height:1.75;margin:0}
+.ledger-maker{color:var(--ink-soft);font-size:.83rem;margin:4px 0 0}
+.ledger-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 0;font-size:.82rem}
+.ledger-inlink{display:inline-block;padding:2px 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--lime-wash);font-weight:700;text-decoration:none}
+.ledger-inlink:hover{background:var(--wine-wash)}
+.ledger-src{color:var(--ink-faint)}
+.ledger-empty{color:var(--ink-soft);text-align:center;padding:28px 0}
+.ledger-note{color:var(--ink-faint);font-size:.82rem;margin:20px 2px 0}
+@media(prefers-color-scheme:dark){.ledger-num{color:#1d1408}}
 /* 見出しの意味づけ（scripts/headings.py）でタグだけ替えた見出しの、旧見出しの見た目。
    値は上の h1/h2/h3 とブラウザ既定の h4、.lens h3、.ft-acc-head h3 等の現行値そのまま。
    素の h1（中央寄せで大きい）と body.know h2 の金の線に引っ張られないよう明示する。 */
@@ -204,6 +228,8 @@ body main .hd-vis-h4{font-family:inherit;font-size:1em;font-weight:700;line-heig
 body main .hd-acc-title{font-family:inherit;letter-spacing:inherit;margin:0;padding:0;border:0;box-shadow:none;text-align:inherit;word-break:normal}
 body main .hd-vis-summary{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;margin:0;padding:0;border:0;box-shadow:none;text-align:inherit;word-break:normal}
 body main .lens>h2{margin:2px 0 6px}
+body main .ledger-shelf-title{flex:1;min-width:0;font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.02rem;font-weight:800;line-height:1.4;margin:0;border:0;box-shadow:none}
+body main .ledger-entry>h3{font-size:.98rem;font-weight:900;margin:0;line-height:1.5;overflow-wrap:anywhere}
 body main .ft-acc-head>h2,body main .stat-acc-head>h2{flex:1;margin:0}
 .page-back,.page-next{margin:22px 0 0}
 footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine);box-shadow:0 -3px 0 var(--lime);padding:14px 16px 36px;font-size:.83rem;color:var(--ink-soft)}
