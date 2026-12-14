@@ -202,13 +202,12 @@ a.ft-node:hover{border-color:var(--wine);box-shadow:var(--shadow)}
 /* 320pxの4頭並びではキウイ丸の英字が個体枠を越えるため、小字だけ折り返す。 */
 html:lang(ja) .ft-meta{overflow-wrap:anywhere}
 .ft-note,.ft-sub{font-size:.84rem;color:var(--ink-soft)}
-/* 読みものも同じ古地図へ。番号は紺、線は金 */
+/* 読みものも同じ古地図へ。線は金（本編・台帳の表示番号は2026-12-15に外した） */
 body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(--gold)}
 .way-list,.shelf-list{list-style:none;padding:0;margin:0;background:var(--bg-raise);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .way-list li,.shelf-list li{border-top:1px solid var(--line)}.way-list li:first-child,.shelf-list li:first-child{border-top:0}
 .way-list a,.shelf-list a{display:flex;gap:12px;align-items:baseline;padding:13px 16px;text-decoration:none;color:inherit}
 .way-list a:hover,.shelf-list a:hover{background:var(--wine-wash)}
-.way-dot,.scene-dot{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:var(--cream);border:1px solid var(--gold);font-size:.78rem;font-weight:900}
 .way-text strong,.shelf-list strong{font-family:"Shippori Mincho B1",serif}
 .way-text span,.shelf-list span{display:block;color:var(--ink-soft);font-size:.86rem}
 .scene-head,.shelf-head,.sub-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
@@ -232,7 +231,6 @@ body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(
 .ledger-shelf>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:9px 14px;min-height:2.75rem}
 .ledger-shelf>summary::-webkit-details-marker{display:none}
 .ledger-shelf[open]>summary{border-bottom:1px solid var(--line)}
-.ledger-num{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:var(--cream);border:1px solid var(--gold);font-size:.74rem;font-weight:900}
 .ledger-shelf-count{flex:none;color:var(--ink-faint);font-size:.8rem;font-weight:700}
 .ledger-entry{padding:12px 16px 13px;border-top:1px solid var(--line)}
 .ledger-entry:first-child{border-top:0}
@@ -246,7 +244,6 @@ body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(
 .ledger-src{color:var(--ink-faint);min-width:0;overflow-wrap:anywhere}
 .ledger-empty{color:var(--ink-soft);text-align:center;padding:28px 0}
 .ledger-note{color:var(--ink-faint);font-size:.82rem;margin:20px 2px 0}
-@media(prefers-color-scheme:dark){.ledger-num{color:#1d1408}}
 /* 見出しの意味づけ（scripts/headings.py）でタグだけ替えた見出しの、旧見出しの見た目。
    値は上の h1/h2/h3 とブラウザ既定の h4、.lens h3、.ft-acc-head h3 等の現行値そのまま。
    素の h1（中央寄せで大きい）と body.know h2 の金の線に引っ張られないよう明示する。 */
