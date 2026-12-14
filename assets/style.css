@@ -4,7 +4,7 @@
    背景の紺点も外し、文字は墨色（本文 #30302e・soft #52524f・faint #5a5a56・
    見出し #292927）。リンクと紺の差し色（--accent-ink／--wine-deep #142a47）は現行のまま。
    背景は外部素材なしのCSSグラデーションとSVGデータURIだけ。書体・配置・
-   記念日の巣穴型・明朝見出し・丸い操作部品・データの意味色は従来どおり。
+   記念日の巣穴型・丸い操作部品・データの意味色は従来どおり。
    ダークモードは今回変えず、従来の土色の値と背景を明示して守る。
    出身地カラーは旧クロニクルの承認済み値（Okabe-Ito基調）を全変数そろえ、
    ダーク上書きも旧版どおり --c-L と --c-S だけ。帯の輪郭は --edge。 */
@@ -25,9 +25,9 @@
 --navy:#9db8d8;--gold:#e3b862}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.65}
-/* 日本語版だけ本文をキウイ丸へ。Shippori Mincho B1を明示した表札・入口・
-   章見出し・個体名などの骨格と、英語版全体は従来どおり。収録外の文字は
-   端末の日本語ゴシックへ落とす。404・stubは従来どおりWebフォントなし。 */
+/* 日本語版は看板の中だけShippori Mincho B1、それ以外はキウイ丸。
+   英語版全体は従来どおり。収録外の文字は端末の日本語ゴシックへ落とす。
+   404・stubは従来どおりWebフォントなし。 */
 html:lang(ja) body{font-family:"Kiwi Maru","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 /* 古地図の紙（左右端の焼け・色むらと粒と薄いシミ。点は入れない）。
    地図の線は入れない。ダークでは従来の単色へ戻す。 */
@@ -289,6 +289,10 @@ footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine)
  .ft-acc-body{padding:12px 10px}.ft-child{padding:16px 3px 0}.ft-node{padding:8px 5px}
  .ft-name{font-size:.92rem}.ft-meta{font-size:.72rem}.ft-x{padding:0 5px}
  .anniv{padding:13px 14px;border-width:5px}}
+/* 日本語版で明朝を明示していた看板以外の全役割をキウイ丸へそろえる。
+   太さは現行のページ題名・小見出し・強調と同じく700・800・900指定を保つ
+   （実フォントは500までで、太字合成の有無は端末依存）。 */
+html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-num,.age-median .big,.ft-name,.way-text strong,.shelf-list strong,.hd-vis-h2,.ledger-shelf-title){font-family:"Kiwi Maru","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* 切り替え準備: シェア（マークのみ32px・上部帯の右側）と情報提供フォーム。
