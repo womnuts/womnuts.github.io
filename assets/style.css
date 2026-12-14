@@ -194,6 +194,18 @@ body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(
 .lens-label{font-size:.78rem;font-weight:900;letter-spacing:.06em;color:var(--ink-faint);margin:10px 0 3px}
 .lens-links{margin:0;padding-left:1.15em}.lens-links li{margin:2px 0}
 .lens-outside{margin:0;font-size:.9rem}
+/* 見出しの意味づけ（scripts/headings.py）でタグだけ替えた見出しの、旧見出しの見た目。
+   値は上の h1/h2/h3 とブラウザ既定の h4、.lens h3、.ft-acc-head h3 等の現行値そのまま。
+   素の h1（中央寄せで大きい）と body.know h2 の金の線に引っ張られないよう明示する。 */
+body main .hd-vis-h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.12rem;font-weight:800;line-height:inherit;letter-spacing:inherit;margin:26px 0 8px;padding:0 0 6px;border:0;border-bottom:2px solid var(--line-strong);box-shadow:none;text-align:inherit;word-break:normal}
+body.know main .hd-vis-h2{box-shadow:0 2px 0 -1px var(--gold)}
+body main .hd-vis-h3{font-family:inherit;font-size:1rem;font-weight:900;line-height:inherit;letter-spacing:inherit;margin:1em 0;padding:0;border:0;box-shadow:none;text-align:inherit;word-break:normal}
+body main .hd-vis-h4{font-family:inherit;font-size:1em;font-weight:700;line-height:inherit;letter-spacing:inherit;margin:1.33em 0;padding:0;border:0;box-shadow:none;text-align:inherit;word-break:normal}
+body main .hd-acc-title{font-family:inherit;letter-spacing:inherit;margin:0;padding:0;border:0;box-shadow:none;text-align:inherit;word-break:normal}
+body main .hd-vis-summary{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;margin:0;padding:0;border:0;box-shadow:none;text-align:inherit;word-break:normal}
+body main .lens>h2{margin:2px 0 6px}
+body main .ft-acc-head>h2,body main .stat-acc-head>h2{flex:1;margin:0}
+.page-back,.page-next{margin:22px 0 0}
 footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine);box-shadow:0 -3px 0 var(--lime);padding:14px 16px 36px;font-size:.83rem;color:var(--ink-soft)}
 @media(max-width:640px){
  main{padding:14px 12px 36px}header.site{padding:6px 12px;gap:2px 8px}
