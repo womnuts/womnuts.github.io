@@ -1,29 +1,35 @@
-/* 現行クロニクル（2026-12-12公開自己完結HTML）の土と砂のデザインを土台にする。
-   色・書体・茶色の目次帯・記念日の巣穴型・あくびイラスト・明朝見出しと下線、
-   丸い操作部品、統計の帯は現行値。ユニヴァースの紺 #1d3a5f と金 #c99a3f は
-   読みもの側の小さな差し色だけに使う。 */
+/* 2026-12-14たくや選択のテーマ1「古地図」。ライトは古い紙・薄い格子・
+   等高線・海岸線風の曲線に、紺 #1d3a5f の帯と記念日、金 #c99a3f の罫。
+   背景は外部素材なしのCSSグラデーションとSVGデータURIだけ。書体・配置・
+   記念日の巣穴型・明朝見出し・丸い操作部品・データの意味色は従来どおり。
+   ダークモードは今回変えず、従来の土色の値と背景を明示して守る。 */
 :root{
---bg:#f4ecda;--bg-raise:#fbf6e9;--bg-sink:#ede2c8;--ink:#42301c;--ink-soft:#655032;--ink-faint:#77644a;
---line:#ddd0b2;--line-strong:#c8ab7c;--rim:#c8ab7c;--cream:#fdf6e3;--wine:#8a7154;--wine-deep:#5d4930;
---wine-bright:#a08664;--wine-wash:#f1e7cf;--lime:#c8ab7c;--lime-deep:#8a7154;--lime-wash:#efe5cb;--lime-wash-2:#e9dcbc;
---accent-ink:#5d4930;--conf-line:#3d7a3a;--conf-ink:#2c5c2a;--deriv-ink:#6d5514;
---grid:rgba(93,73,48,.10);--shadow:0 10px 30px rgba(93,73,48,.16);--edge:rgba(59,48,32,.38);
+--bg:#eadbbd;--bg-raise:#faf3df;--bg-sink:#e0cfa8;--ink:#2b2e3a;--ink-soft:#4d5468;--ink-faint:#545c70;
+--line:#d8c69e;--line-strong:#b99a62;--rim:#c99a3f;--cream:#fdf6e3;--wine:#1d3a5f;--wine-deep:#142a47;
+--wine-bright:#2c4f7c;--wine-wash:#e8dfc6;--lime:#c99a3f;--lime-deep:#8f6c24;--lime-wash:#f0e3c0;--lime-wash-2:#e6d3a4;
+--accent-ink:#142a47;--conf-line:#3d7a3a;--conf-ink:#2c5c2a;--deriv-ink:#6d5514;
+--grid:rgba(60,50,35,.12);--shadow:0 10px 30px rgba(60,45,25,.16);--edge:rgba(59,48,32,.38);
 --c-T:#0072B2;--sex-m:#35708f;--sex-f:#b03a4b;--sex-u:#9b968b;--navy:#1d3a5f;--gold:#c99a3f;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{
 --bg:#241b10;--bg-raise:#322619;--bg-sink:#1a130b;--ink:#f3ead3;--ink-soft:#d8c9a8;--ink-faint:#b3a17e;
---line:#4a3a24;--line-strong:#77603c;--wine:#c8ab7c;--wine-deep:#e4cd9e;--wine-bright:#d9be8a;--wine-wash:#3a2d1b;
+--line:#4a3a24;--line-strong:#77603c;--rim:#c8ab7c;--wine:#c8ab7c;--wine-deep:#e4cd9e;--wine-bright:#d9be8a;--wine-wash:#3a2d1b;
 --lime:#8a7154;--lime-deep:#c8ab7c;--lime-wash:#3a2d1b;--lime-wash-2:#463723;--accent-ink:#e4cd9e;
 --conf-line:#7cb877;--conf-ink:#a9d6a2;--deriv-ink:#e3cd8f;--grid:rgba(240,230,200,.10);
 --shadow:0 10px 30px rgba(0,0,0,.45);--edge:rgba(255,246,230,.38);--sex-m:#6fa8c4;--sex-f:#e07a89;--sex-u:#a39d92;
 --navy:#9db8d8;--gold:#e3b862}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.65}
+/* 古地図の紙（左右端の焼け・等高線と海岸線・格子・紺点・色むらと粒）。
+   タイルの線は端でつながる形。ダークでは従来の単色へ戻す。 */
+body{background-color:#eadbbd;background-image:linear-gradient(90deg,rgba(110,76,34,.22),rgba(110,76,34,.07) 3.5%,transparent 9%,transparent 91%,rgba(110,76,34,.07) 96.5%,rgba(110,76,34,.22)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22780%22%20height%3D%22780%22%20viewBox%3D%220%200%20780%20780%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2335506e%22%20stroke-width%3D%221.1%22%20opacity%3D%22.20%22%3E%3Cpath%20d%3D%22M200%2C170%20C202%2C174%20194%2C181%20189%2C185%20C184%2C189%20176%2C191%20170%2C192%20C163%2C194%20157%2C194%20150%2C195%20C143%2C195%20135%2C197%20128%2C195%20C120%2C194%20108%2C191%20106%2C187%20C104%2C182%20114%2C175%20115%2C170%20C117%2C165%20113%2C161%20115%2C157%20C117%2C153%20121%2C147%20127%2C144%20C133%2C141%20143%2C139%20150%2C139%20C157%2C140%20165%2C144%20170%2C147%20C175%2C150%20175%2C155%20180%2C159%20C185%2C163%20199%2C166%20200%2C170%20Z%22%2F%3E%3Cpath%20d%3D%22M242%2C170%20C244%2C178%20230%2C190%20221%2C197%20C212%2C204%20198%2C208%20186%2C211%20C174%2C214%20163%2C214%20150%2C215%20C137%2C216%20123%2C219%20109%2C216%20C96%2C214%2073%2C208%2070%2C200%20C66%2C193%2084%2C179%2087%2C170%20C89%2C161%2083%2C154%2087%2C146%20C91%2C138%2098%2C128%20108%2C123%20C119%2C117%20137%2C113%20150%2C114%20C163%2C115%20178%2C122%20187%2C128%20C196%2C134%20195%2C143%20204%2C150%20C213%2C157%20239%2C162%20242%2C170%20Z%22%2F%3E%3Cpath%20d%3D%22M286%2C170%20C290%2C182%20269%2C200%20256%2C210%20C242%2C220%20221%2C226%20203%2C230%20C186%2C235%20169%2C236%20150%2C237%20C131%2C239%20109%2C242%2090%2C239%20C70%2C235%2036%2C227%2031%2C215%20C25%2C204%2052%2C183%2056%2C170%20C60%2C157%2051%2C146%2056%2C135%20C62%2C123%2073%2C108%2088%2C100%20C104%2C92%20131%2C85%20150%2C86%20C169%2C88%20191%2C99%20205%2C108%20C218%2C117%20216%2C129%20230%2C140%20C243%2C150%20282%2C158%20286%2C170%20Z%22%2F%3E%3Cpath%20d%3D%22M333%2C170%20C339%2C186%20311%2C210%20292%2C224%20C274%2C238%20245%2C245%20222%2C251%20C198%2C258%20176%2C259%20150%2C261%20C124%2C262%2095%2C268%2068%2C263%20C42%2C258%20-3%2C246%20-11%2C231%20C-18%2C215%2017%2C188%2023%2C170%20C29%2C152%2017%2C138%2024%2C122%20C31%2C106%2046%2C86%2067%2C75%20C88%2C64%20124%2C55%20150%2C57%20C176%2C59%20206%2C75%20223%2C87%20C241%2C99%20239%2C115%20258%2C129%20C276%2C143%20327%2C154%20333%2C170%20Z%22%2F%3E%3Cpath%20d%3D%22M637%2C590%20C636%2C594%20633%2C598%20629%2C601%20C625%2C604%20620%2C605%20615%2C607%20C610%2C609%20606%2C613%20600%2C614%20C594%2C615%20583%2C616%20579%2C614%20C575%2C612%20576%2C604%20575%2C600%20C573%2C596%20568%2C594%20567%2C590%20C566%2C586%20566%2C582%20568%2C578%20C571%2C574%20575%2C569%20580%2C567%20C585%2C566%20594%2C567%20600%2C568%20C606%2C569%20608%2C573%20614%2C574%20C620%2C576%20631%2C574%20635%2C577%20C639%2C579%20638%2C586%20637%2C590%20Z%22%2F%3E%3Cpath%20d%3D%22M672%2C590%20C670%2C598%20663%2C606%20656%2C611%20C649%2C617%20638%2C619%20629%2C623%20C620%2C627%20612%2C634%20600%2C636%20C588%2C638%20567%2C641%20559%2C636%20C551%2C632%20555%2C616%20551%2C609%20C547%2C601%20539%2C597%20537%2C590%20C535%2C583%20535%2C574%20539%2C567%20C543%2C560%20551%2C550%20562%2C546%20C572%2C543%20589%2C545%20600%2C548%20C611%2C550%20615%2C557%20627%2C560%20C638%2C562%20660%2C559%20668%2C564%20C675%2C569%20674%2C582%20672%2C590%20Z%22%2F%3E%3Cpath%20d%3D%22M712%2C590%20C709%2C602%20698%2C615%20687%2C623%20C676%2C632%20660%2C635%20645%2C641%20C631%2C648%20618%2C658%20600%2C662%20C582%2C665%20549%2C669%20537%2C662%20C524%2C655%20529%2C631%20524%2C619%20C518%2C607%20505%2C601%20502%2C590%20C499%2C579%20499%2C566%20505%2C554%20C512%2C543%20524%2C527%20540%2C522%20C556%2C517%20583%2C521%20600%2C524%20C617%2C527%20624%2C538%20642%2C543%20C659%2C547%20694%2C542%20706%2C550%20C717%2C558%20715%2C578%20712%2C590%20Z%22%2F%3E%3Cpath%20d%3D%22M755%2C590%20C751%2C607%20736%2C624%20721%2C636%20C705%2C647%20683%2C652%20662%2C661%20C642%2C670%20625%2C684%20600%2C689%20C575%2C694%20530%2C699%20512%2C689%20C495%2C680%20503%2C646%20495%2C630%20C487%2C613%20469%2C605%20465%2C590%20C461%2C575%20461%2C556%20469%2C541%20C478%2C525%20496%2C503%20517%2C496%20C539%2C489%20577%2C494%20600%2C499%20C623%2C504%20633%2C519%20657%2C525%20C682%2C531%20730%2C524%20746%2C535%20C762%2C546%20759%2C573%20755%2C590%20Z%22%2F%3E%3Cpath%20d%3D%22M669%2C130%20C668%2C133%20663%2C135%20661%2C138%20C659%2C141%20661%2C148%20658%2C150%20C654%2C152%20645%2C152%20640%2C152%20C635%2C151%20631%2C146%20627%2C144%20C623%2C142%20618%2C142%20615%2C139%20C612%2C137%20610%2C134%20609%2C130%20C608%2C126%20606%2C121%20609%2C118%20C613%2C116%20622%2C117%20628%2C116%20C633%2C115%20635%2C113%20640%2C112%20C645%2C111%20653%2C109%20657%2C110%20C662%2C112%20665%2C116%20667%2C120%20C669%2C123%20670%2C127%20669%2C130%20Z%22%2F%3E%3Cpath%20d%3D%22M697%2C130%20C696%2C136%20686%2C140%20683%2C146%20C679%2C153%20682%2C165%20675%2C170%20C668%2C174%20650%2C175%20640%2C173%20C630%2C171%20623%2C163%20615%2C159%20C606%2C155%20596%2C154%20590%2C149%20C584%2C144%20579%2C137%20577%2C130%20C576%2C123%20572%2C112%20579%2C107%20C585%2C102%20605%2C104%20615%2C102%20C625%2C100%20630%2C96%20640%2C94%20C650%2C92%20665%2C88%20675%2C91%20C684%2C93%20690%2C103%20694%2C109%20C698%2C116%20699%2C124%20697%2C130%20Z%22%2F%3E%3Cpath%20d%3D%22M731%2C130%20C728%2C140%20713%2C145%20708%2C156%20C702%2C166%20707%2C186%20696%2C193%20C684%2C200%20656%2C201%20640%2C198%20C624%2C195%20613%2C182%20600%2C176%20C587%2C169%20571%2C167%20561%2C160%20C551%2C152%20544%2C141%20541%2C130%20C538%2C119%20533%2C101%20543%2C93%20C553%2C86%20584%2C89%20601%2C85%20C617%2C82%20624%2C76%20640%2C73%20C656%2C71%20680%2C64%20695%2C68%20C709%2C72%20720%2C87%20726%2C98%20C732%2C108%20734%2C120%20731%2C130%20Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236b532f%22%20stroke-width%3D%221.2%22%20opacity%3D%22.23%22%3E%3Cpath%20d%3D%22M0%2C430%20C90%2C390%20150%2C470%20240%2C435%20C330%2C400%20390%2C360%20480%2C395%20C570%2C430%20630%2C475%20700%2C450%20C735%2C438%20760%2C435%20780%2C430%22%2F%3E%3Cpath%20d%3D%22M0%2C468%20C90%2C428%20150%2C508%20240%2C473%20C330%2C438%20390%2C398%20480%2C433%20C570%2C468%20630%2C513%20700%2C488%20C735%2C476%20760%2C473%20780%2C468%22%2F%3E%3Cpath%20d%3D%22M0%2C735%20C110%2C700%20180%2C765%20290%2C730%20C400%2C695%20470%2C665%20570%2C700%20C660%2C732%20720%2C748%20780%2C735%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),linear-gradient(90deg,rgba(43,72,105,.10) 1px,transparent 1px),linear-gradient(rgba(43,72,105,.10) 1px,transparent 1px),radial-gradient(rgba(29,58,95,.17) 1.1px,transparent 1.3px),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22760%22%20viewBox%3D%220%200%20760%20760%22%3E%0A%3Cdefs%3E%0A%3Cfilter%20id%3D%22m%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.011%200.017%22%20numOctaves%3D%224%22%20seed%3D%2217%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200.45%20%200%200%200%200%200.32%20%200%200%200%200%200.15%20%200.55%200.35%200%200%20-0.34%22%2F%3E%3C%2Ffilter%3E%0A%3Cfilter%20id%3D%22g%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.75%22%20numOctaves%3D%222%22%20seed%3D%228%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200.42%20%200%200%200%200%200.30%20%200%200%200%200%200.14%20%200.5%200.5%200%200%20-0.46%22%2F%3E%3C%2Ffilter%3E%0A%3CradialGradient%20id%3D%22s%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239a6c2f%22%20stop-opacity%3D%22.20%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%239a6c2f%22%20stop-opacity%3D%22.09%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239a6c2f%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22l%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff6dc%22%20stop-opacity%3D%22.23%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff6dc%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%22760%22%20height%3D%22760%22%20filter%3D%22url%28%23m%29%22%20opacity%3D%22.55%22%2F%3E%0A%3Cellipse%20cx%3D%22150%22%20cy%3D%22180%22%20rx%3D%22190%22%20ry%3D%22120%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Cellipse%20cx%3D%22610%22%20cy%3D%22470%22%20rx%3D%22220%22%20ry%3D%22145%22%20fill%3D%22url%28%23s%29%22%20opacity%3D%22.8%22%2F%3E%0A%3Cellipse%20cx%3D%22380%22%20cy%3D%22700%22%20rx%3D%22180%22%20ry%3D%22105%22%20fill%3D%22url%28%23s%29%22%20opacity%3D%22.65%22%2F%3E%0A%3Cellipse%20cx%3D%22380%22%20cy%3D%22-60%22%20rx%3D%22180%22%20ry%3D%22105%22%20fill%3D%22url%28%23s%29%22%20opacity%3D%22.65%22%2F%3E%0A%3Cellipse%20cx%3D%22470%22%20cy%3D%22150%22%20rx%3D%22230%22%20ry%3D%22140%22%20fill%3D%22url%28%23l%29%22%2F%3E%0A%3Cellipse%20cx%3D%2290%22%20cy%3D%22590%22%20rx%3D%22200%22%20ry%3D%22130%22%20fill%3D%22url%28%23l%29%22%20opacity%3D%22.8%22%2F%3E%0A%3Ccircle%20cx%3D%22255%22%20cy%3D%22405%22%20r%3D%2234%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22685%22%20cy%3D%22105%22%20r%3D%2226%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%2270%22%20cy%3D%22360%22%20r%3D%2220%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22650%22%20r%3D%2230%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Crect%20width%3D%22760%22%20height%3D%22760%22%20filter%3D%22url%28%23g%29%22%20opacity%3D%22.16%22%2F%3E%0A%3C%2Fsvg%3E");background-size:100% 100%,780px 780px,104px 104px,104px 104px,26px 26px,760px 760px;background-position:0 0,-30px 40px,0 0,0 0,0 0,0 0}
+@media(prefers-color-scheme:dark){body{background:var(--bg)}}
 button,[role="button"],select,summary{min-height:2.25rem}
 a{color:var(--accent-ink);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
 a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 img{max-width:100%;height:auto}
-/* 現行の茶色の目次帯 */
-header.site{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px max(16px,calc((100% - 1080px)/2 + 16px));background:#8a7154;box-shadow:0 2px 8px rgba(66,48,28,.25)}
+/* 紺の目次帯（ダークは従来の茶色） */
+header.site{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px max(16px,calc((100% - 1080px)/2 + 16px));background:#1d3a5f;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+@media(prefers-color-scheme:dark){header.site{background:#8a7154;box-shadow:0 2px 8px rgba(66,48,28,.25)}}
 header.site a{color:var(--cream);text-decoration:none}
 /* ハッシュ先は sticky の帯の下へ潜らせない。帯は画面幅で段数が変わるため、
    既定値は狭い画面の3段ぶん＋余白、JSが実測高さ＋16pxへ更新する（HASH_JS）。 */
@@ -45,25 +51,26 @@ h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6
    ねじはグラデーションの重ねではなく、円・光・中央を通る一文字溝を1枚に描いた
    小さなSVGを四隅へ置く（直径11px。内側の細い罫は縁の内側から7.5px・線幅1pxで
    中心線は8pxなので、同じ座標系で11pxの絵を2.5pxから置き、ねじ中心を罫の角へ一致させる）。 */
-.site-sign{position:relative;max-width:640px;margin:10px auto 14px;padding:18px 22px 15px;text-align:center;border-radius:12px;color:#42301c;border:5px solid transparent;background:linear-gradient(180deg,#fdf9ec,#f6ecd2) padding-box,linear-gradient(180deg,#c49a56,#96703a) border-box;box-shadow:0 0 0 1px #7a5a2c,0 5px 11px rgba(66,48,28,.22)}
+.site-sign{position:relative;max-width:640px;margin:10px auto 14px;padding:18px 22px 15px;text-align:center;border-radius:12px;color:#2b2e3a;border:5px solid transparent;background:linear-gradient(180deg,#fdf8e7,#f2e3c0) padding-box,linear-gradient(180deg,#c49a56,#8f6c24) border-box;box-shadow:0 0 0 1px #8f6c24,0 5px 11px rgba(0,0,0,.24)}
 .site-sign::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;--sign-screw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2022%2022%27%3E%3Cdefs%3E%3CclipPath%20id%3D%27c%27%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%2710%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%2710%27%20fill%3D%27%23a37c3c%27%20stroke%3D%27%235d4930%27%20stroke-width%3D%272%27%2F%3E%3Cellipse%20cx%3D%278%27%20cy%3D%278%27%20rx%3D%275%27%20ry%3D%275%27%20fill%3D%27%23e4cd9e%27%20clip-path%3D%27url%28%23c%29%27%2F%3E%3Cline%20x1%3D%274%27%20y1%3D%2714%27%20x2%3D%2718%27%20y2%3D%278%27%20stroke%3D%27%235d4930%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");background:var(--sign-screw) left 2.5px top 2.5px/11px 11px no-repeat,var(--sign-screw) right 2.5px top 2.5px/11px 11px no-repeat,var(--sign-screw) left 2.5px bottom 2.5px/11px 11px no-repeat,var(--sign-screw) right 2.5px bottom 2.5px/11px 11px no-repeat}
 .site-sign::after{content:"";position:absolute;inset:4px;border:1.5px solid #c99a3f;border-radius:7px;pointer-events:none}
-.site-sign h1::before{content:"";position:absolute;inset:7.5px;border:1px solid #c8ab7c;border-radius:5px;pointer-events:none}
-.site-sign h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:clamp(1.7rem,8.2vw,2.5rem);line-height:1.2;letter-spacing:.04em;margin:0;word-break:keep-all;color:#42301c}
-.site-sign .site-subtitle{position:relative;margin:6px 0 0;font-size:.98rem;line-height:1.4;letter-spacing:.36em;text-indent:.36em;color:#655032}
-.site-sign .site-subtitle::before{content:"";display:block;width:120px;height:9px;margin:0 auto 7px;background:linear-gradient(#c8ab7c,#c8ab7c) left center/49px 1.5px no-repeat,linear-gradient(#c8ab7c,#c8ab7c) right center/49px 1.5px no-repeat}
+.site-sign h1::before{content:"";position:absolute;inset:7.5px;border:1px solid #b99a62;border-radius:5px;pointer-events:none}
+.site-sign h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:clamp(1.7rem,8.2vw,2.5rem);line-height:1.2;letter-spacing:.04em;margin:0;word-break:keep-all;color:#142a47}
+.site-sign .site-subtitle{position:relative;margin:6px 0 0;font-size:.98rem;line-height:1.4;letter-spacing:.36em;text-indent:.36em;color:#4d5468}
+.site-sign .site-subtitle::before{content:"";display:block;width:120px;height:9px;margin:0 auto 7px;background:linear-gradient(#b99a62,#b99a62) left center/49px 1.5px no-repeat,linear-gradient(#b99a62,#b99a62) right center/49px 1.5px no-repeat}
 .site-sign .site-subtitle::after{content:"";position:absolute;left:50%;top:4.5px;width:7px;height:7px;background:#c99a3f;transform:translate(-50%,-50%) rotate(45deg)}
 :lang(en) .site-sign h1{font-size:clamp(1.35rem,6vw,2.05rem);letter-spacing:.01em;text-wrap:balance;word-break:normal}
 :lang(en) .site-sign .site-subtitle{letter-spacing:.14em;text-indent:.14em;font-size:.88rem}
 @media(max-width:360px){.site-sign h1{font-size:clamp(1.45rem,7.8vw,1.7rem)}:lang(en) .site-sign h1{font-size:clamp(1.25rem,6vw,1.35rem)}}
-@media(prefers-color-scheme:dark){.site-sign{background:linear-gradient(180deg,#e7d9b8,#d9c69c) padding-box,linear-gradient(180deg,#c49a56,#96703a) border-box;box-shadow:0 0 0 1px #7a5a2c,0 5px 11px rgba(0,0,0,.45)}}
+@media(prefers-color-scheme:dark){.site-sign{color:#42301c;background:linear-gradient(180deg,#e7d9b8,#d9c69c) padding-box,linear-gradient(180deg,#c49a56,#96703a) border-box;box-shadow:0 0 0 1px #7a5a2c,0 5px 11px rgba(0,0,0,.45)}.site-sign h1::before{border-color:#c8ab7c}.site-sign h1{color:#42301c}.site-sign .site-subtitle{color:#655032}.site-sign .site-subtitle::before{background:linear-gradient(#c8ab7c,#c8ab7c) left center/49px 1.5px no-repeat,linear-gradient(#c8ab7c,#c8ab7c) right center/49px 1.5px no-repeat}}
 .lead{color:var(--ink-soft);text-align:center;margin:0 0 10px}
 /* トップだけの巣穴アコーディオンの開き方（実物アイコンつき、小さく1行） */
 .burrow-hint{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;margin:0 0 14px}
 .burrow-hint-icon{flex:none;width:32px;height:32px;background:url("accordion-closed.webp?v=3a99666fb2c4") center / cover no-repeat}
 /* しばらくの間の統合のお知らせ（トップだけ、小さな枠） */
 .top-notice{max-width:720px;margin:0 auto 14px;padding:9px 14px;background:var(--bg-raise);border:1px solid var(--line-strong);border-radius:10px;color:var(--ink-soft);font-size:.86rem;text-align:center}
-h2,.zoo-subhead{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.12rem;font-weight:800;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line-strong)}
+h2,.zoo-subhead{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.12rem;font-weight:800;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line-strong);color:#142a47}
+@media(prefers-color-scheme:dark){h2,.zoo-subhead{color:var(--ink)}}
 h3{font-size:1rem;font-weight:900}
 .muted,.hint,.psrc,.photo-note,.stat-note,.sec-note,.none-note,.meta,.place-meta,.register-note,.expansion-note{color:var(--ink-soft);font-size:.87rem}
 section{margin-top:22px}
@@ -82,18 +89,18 @@ th{color:var(--ink-soft)}
    （2026-12-14試作v3。残り3件は通常の doors のまま） */
 .shelf-ledger{margin:18px 0 30px;border-top:4px solid var(--gold)}
 .shelf-ledger .door{padding:16px 18px}.shelf-ledger .door b{font-size:1.28rem}
-/* 記念日：土の縁取りに濃い土色、クリームの文字（現行の巣穴型） */
-.anniv{margin:0 0 16px;padding:14px 22px 15px;background:#5d4930;border:6px solid var(--rim);border-radius:28px;color:var(--cream);text-align:center}
-@media(prefers-color-scheme:dark){.anniv{background:#3a2b18}}
+/* 記念日：金の縁取りに濃い紺、クリームの文字（巣穴型。ダークは従来の土色） */
+.anniv{margin:0 0 16px;padding:14px 22px 15px;background:#142a47;border:6px solid var(--rim);border-radius:28px;color:var(--cream);text-align:center}
 .anniv-head{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
-.anniv-label{font-size:.8rem;font-weight:900;letter-spacing:.14em;color:#d9c391;margin:0}
-.anniv-date{font-size:.8rem;color:#d9c391;margin:0;white-space:nowrap}
+.anniv-label{font-size:.8rem;font-weight:900;letter-spacing:.14em;color:#e3c67e;margin:0}
+.anniv-date{font-size:.8rem;color:#e3c67e;margin:0;white-space:nowrap}
 .anniv-line{font-size:1.02rem;font-weight:700;margin:2px 0 0;line-height:1.6}
 .anniv-line::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rim);margin-right:8px}
 .anniv-line.anniv-birth::before{background:#a9c97c}.anniv-line.anniv-death::before{background:#b9c4cc}
-.anniv-line .anniv-full{font-size:.82rem;font-weight:500;color:#e8dcc0;margin-left:6px}
+.anniv-line .anniv-full{font-size:.82rem;font-weight:500;color:#fdf6e3;margin-left:6px}
 .anniv a,.anniv-name{font-weight:900;color:var(--cream)}
-.anniv-note{font-size:.76rem;color:#e0d3b4;margin:7px 0 0;line-height:1.55}
+.anniv-note{font-size:.76rem;color:#fdf6e3;margin:7px 0 0;line-height:1.55}
+@media(prefers-color-scheme:dark){.anniv{background:#3a2b18}.anniv-label,.anniv-date{color:#d9c391}.anniv-line .anniv-full{color:#e8dcc0}.anniv-note{color:#e0d3b4}}
 .current-count{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 16px;padding:12px 18px;background:var(--bg-raise);border:1px solid var(--line-strong);border-radius:10px;box-shadow:inset 0 -3px 0 var(--lime)}
 .cc-num-wrap{display:flex;align-items:baseline;gap:4px;flex:none}
 .cc-num{font-family:"Shippori Mincho B1",serif;font-size:2.3rem;font-weight:800;line-height:1;color:var(--wine-deep)}
@@ -115,7 +122,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer}
 .zoo-acc-head,.ft-acc-head,.stat-acc-head,.howto-acc-head,.sources-acc-head,.ft-note-acc-head{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:11px 16px;min-height:2.75rem}
 .zoo-acc-head::-webkit-details-marker,.ft-acc-head::-webkit-details-marker,.stat-acc-head::-webkit-details-marker,.howto-acc-head::-webkit-details-marker,.sources-acc-head::-webkit-details-marker,.ft-note-acc-head::-webkit-details-marker{display:none}
 .zoo-acc-title,.howto-acc-title,.ft-note-acc-title{flex:1;font-size:.98rem;font-weight:900;line-height:1.45}
-.zoo-acc-icon{flex:none;width:38px;height:38px;background:var(--bg) url("accordion-closed.webp?v=3a99666fb2c4") center / cover no-repeat}
+.zoo-acc-icon{flex:none;width:38px;height:38px;background:url("accordion-closed.webp?v=3a99666fb2c4") center / cover no-repeat}
+@media(prefers-color-scheme:dark){.zoo-acc-icon{background-color:var(--bg)}}
 details[open]>summary>.zoo-acc-icon{background-image:url("accordion-open.webp?v=33a3332363ec")}
 .ft-acc-head h3,.stat-acc-head h3{flex:1;margin:0}
 details[open]>.zoo-acc-head,details[open]>.ft-acc-head,details[open]>.stat-acc-head,details[open]>.howto-acc-head{border-bottom:1px solid var(--line)}
@@ -177,7 +185,7 @@ a.ft-node:hover{border-color:var(--wine);box-shadow:var(--shadow)}
 .ft-name{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:1.08rem}
 .ft-meta{font-size:.8rem;color:var(--ink-soft);margin-top:3px;line-height:1.55}.ft-link{font-size:.74rem;font-weight:700;margin-top:5px}
 .ft-note,.ft-sub{font-size:.84rem;color:var(--ink-soft)}
-/* 読みものも同じ土と砂へ。紺と金は番号と細い線だけ */
+/* 読みものも同じ古地図へ。番号は紺、線は金 */
 body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(--gold)}
 .way-list,.shelf-list{list-style:none;padding:0;margin:0;background:var(--bg-raise);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .way-list li,.shelf-list li{border-top:1px solid var(--line)}.way-list li:first-child,.shelf-list li:first-child{border-top:0}
@@ -260,7 +268,7 @@ footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine)
 header.site .share-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-height:32px;border:1px solid rgba(66,48,28,.25);border-radius:999px;background:var(--cream);cursor:pointer;padding:0}
 header.site .share-btn:hover{border-color:#42301c}
 .share-btn svg{fill:currentColor}
-/* 茶色の帯の上でも読めるよう丸はクリーム地、マークは各ブランド色
+/* 紺の帯（ダークは茶色）の上でも読めるよう丸はクリーム地、マークは各ブランド色
    （ダークモードでもクリーム地は変わらないため色は固定値） */
 header.site .share-btn-x{color:#000}
 header.site .share-btn-line{color:#06c755}
@@ -268,7 +276,8 @@ header.site .share-btn-fb{color:#1877f2}
 header.site .share-btn-wa{color:#128c7e}
 header.site .share-btn-copy{color:#5d4930}
 .share-btn-copy svg{fill:none}
-.dyn-section{max-width:640px;margin:28px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px}
+.dyn-section{max-width:640px;margin:28px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-raise)}
+@media(prefers-color-scheme:dark){.dyn-section{background:transparent}}
 .dyn-section h3{margin:0 0 10px;font-size:1rem;text-align:center}
 .dyn-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin:6px 0 12px}
 .dyn-privacy{font-size:.72rem;color:var(--ink-faint);margin:0 0 4px}
