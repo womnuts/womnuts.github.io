@@ -23,6 +23,10 @@
 --navy:#9db8d8;--gold:#e3b862}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.65}
+/* 日本語版だけ本文をキウイ丸へ。Shippori Mincho B1を明示した表札・入口・
+   章見出し・個体名などの骨格と、英語版全体は従来どおり。収録外の文字は
+   端末の日本語ゴシックへ落とす。404・stubは従来どおりWebフォントなし。 */
+html:lang(ja) body{font-family:"Kiwi Maru","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 /* 古地図の紙（左右端の焼け・紺点・色むらと粒と薄いシミ）。
    地図の線は入れない。ダークでは従来の単色へ戻す。 */
 body{background-color:#eadbbd;background-image:linear-gradient(90deg,rgba(110,76,34,.22),rgba(110,76,34,.07) 3.5%,transparent 9%,transparent 91%,rgba(110,76,34,.07) 96.5%,rgba(110,76,34,.22)),radial-gradient(rgba(29,58,95,.17) 1.1px,transparent 1.3px),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22760%22%20viewBox%3D%220%200%20760%20760%22%3E%0A%3Cdefs%3E%0A%3Cfilter%20id%3D%22m%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.011%200.017%22%20numOctaves%3D%224%22%20seed%3D%2217%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200.45%20%200%200%200%200%200.32%20%200%200%200%200%200.15%20%200.55%200.35%200%200%20-0.34%22%2F%3E%3C%2Ffilter%3E%0A%3Cfilter%20id%3D%22g%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.75%22%20numOctaves%3D%222%22%20seed%3D%228%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200.42%20%200%200%200%200%200.30%20%200%200%200%200%200.14%20%200.5%200.5%200%200%20-0.46%22%2F%3E%3C%2Ffilter%3E%0A%3CradialGradient%20id%3D%22s%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239a6c2f%22%20stop-opacity%3D%22.20%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%239a6c2f%22%20stop-opacity%3D%22.09%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239a6c2f%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22l%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff6dc%22%20stop-opacity%3D%22.23%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff6dc%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%22760%22%20height%3D%22760%22%20filter%3D%22url%28%23m%29%22%20opacity%3D%22.55%22%2F%3E%0A%3Cellipse%20cx%3D%22150%22%20cy%3D%22180%22%20rx%3D%22190%22%20ry%3D%22120%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Cellipse%20cx%3D%22610%22%20cy%3D%22470%22%20rx%3D%22220%22%20ry%3D%22145%22%20fill%3D%22url%28%23s%29%22%20opacity%3D%22.8%22%2F%3E%0A%3Cellipse%20cx%3D%22380%22%20cy%3D%22700%22%20rx%3D%22180%22%20ry%3D%22105%22%20fill%3D%22url%28%23s%29%22%20opacity%3D%22.65%22%2F%3E%0A%3Cellipse%20cx%3D%22380%22%20cy%3D%22-60%22%20rx%3D%22180%22%20ry%3D%22105%22%20fill%3D%22url%28%23s%29%22%20opacity%3D%22.65%22%2F%3E%0A%3Cellipse%20cx%3D%22470%22%20cy%3D%22150%22%20rx%3D%22230%22%20ry%3D%22140%22%20fill%3D%22url%28%23l%29%22%2F%3E%0A%3Cellipse%20cx%3D%2290%22%20cy%3D%22590%22%20rx%3D%22200%22%20ry%3D%22130%22%20fill%3D%22url%28%23l%29%22%20opacity%3D%22.8%22%2F%3E%0A%3Ccircle%20cx%3D%22255%22%20cy%3D%22405%22%20r%3D%2234%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22685%22%20cy%3D%22105%22%20r%3D%2226%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%2270%22%20cy%3D%22360%22%20r%3D%2220%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22650%22%20r%3D%2230%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Crect%20width%3D%22760%22%20height%3D%22760%22%20filter%3D%22url%28%23g%29%22%20opacity%3D%22.16%22%2F%3E%0A%3C%2Fsvg%3E");background-size:100% 100%,26px 26px,760px 760px;background-position:0 0,0 0,0 0}
@@ -160,6 +164,10 @@ dl.kv .wide{grid-column:1/-1}
 .trend-row{display:grid;grid-template-columns:3.4em 1fr 2.6em;align-items:center;gap:10px;margin:5px 0;font-size:.88rem}
 .wave-row{display:grid;grid-template-columns:5.2em 1fr 2.6em;align-items:center;gap:10px;margin:5px 0;font-size:.88rem}
 .origin-row{display:grid;grid-template-columns:7.2em 1fr 2.4em;align-items:center;gap:10px;margin:5px 0;font-size:.87rem}
+/* キウイ丸の数字は従来書体より広いため、日本語の統計だけ年と頭数が
+   途中で割れない最小幅にする。文字寸法・色・英語版の列は変えない。 */
+html:lang(ja) .trend-row{grid-template-columns:3.8em 1fr 2.6em}
+html:lang(ja) .origin-row{grid-template-columns:7.2em 1fr 2.5em}
 .yr{font-weight:700;color:var(--ink-soft)}.ct,.ocount{font-weight:700;text-align:right}
 .trend-track{height:14px;background:var(--bg-sink);border-radius:4px;overflow:hidden}
 .origin-track{height:11px;background:var(--bg-sink);border-radius:4px;overflow:hidden}
@@ -189,6 +197,8 @@ dl.kv .wide{grid-column:1/-1}
 a.ft-node:hover{border-color:var(--wine);box-shadow:var(--shadow)}
 .ft-name{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:1.08rem}
 .ft-meta{font-size:.8rem;color:var(--ink-soft);margin-top:3px;line-height:1.55}.ft-link{font-size:.74rem;font-weight:700;margin-top:5px}
+/* 320pxの4頭並びではキウイ丸の英字が個体枠を越えるため、小字だけ折り返す。 */
+html:lang(ja) .ft-meta{overflow-wrap:anywhere}
 .ft-note,.ft-sub{font-size:.84rem;color:var(--ink-soft)}
 /* 読みものも同じ古地図へ。番号は紺、線は金 */
 body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(--gold)}
@@ -273,6 +283,7 @@ footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine)
  .row{grid-template-columns:52px minmax(0,1fr);gap:2px 12px}
  .row>:nth-child(3),.row>:nth-child(4){grid-column:2}
  .origin-row{grid-template-columns:6.4em 1fr 2.2em}
+ html:lang(ja) .origin-row{grid-template-columns:6.4em 1fr 2.5em}
  .ft-acc-body{padding:12px 10px}.ft-child{padding:16px 3px 0}.ft-node{padding:8px 5px}
  .ft-name{font-size:.92rem}.ft-meta{font-size:.72rem}.ft-x{padding:0 5px}
  .anniv{padding:13px 14px;border-width:5px}}
