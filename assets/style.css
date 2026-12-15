@@ -278,13 +278,17 @@ footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine)
 @media(max-width:640px){
  main{padding:14px 12px 36px}header.site{padding:6px 12px;gap:2px 8px}
  nav.site a{font-size:.8rem;padding:3px 9px}h1{word-break:normal}
- /* 狭い画面の帯は3段（2026-12-13たくや承認）: 1段目トップにもどる＋言語・投稿（右）／
-    2段目主な入口4つ／3段目シェア5つ（右寄せ）。広い画面では自然な折り返しのまま */
+ /* 狭い画面の帯は3段（2026-12-15たくや指示）: 1段目トップにもどる＋言語（一番右）／
+    2段目主な入口4つ／3段目投稿（個体を探すの下の左）＋シェア5つ（右）。
+    狭い画面だけ言語・投稿の入れ物を帯の項目として並べ、DOM順序と
+    広い画面の自然な折り返しは変えない */
  header.site .brand{order:1}
- nav.site-sub{order:2;margin-left:auto}
+ nav.site-sub{display:contents}
+ nav.site-sub .lang-link{order:2;margin-left:auto}
  nav.site-main{order:3;flex:0 0 100%;margin-left:0;gap:2px}
  nav.site-main a{font-size:clamp(.66rem,3.4vw,.8rem);padding:3px 6px}
- header.site .share-row{order:4;flex:0 0 100%;justify-content:flex-end;margin:0}
+ nav.site-sub .contact-link{order:4}
+ header.site .share-row{order:5;margin:0 0 0 auto}
  .filters{grid-template-columns:1fr}
  /* 狭い画面の台帳は番号＋名前／園／出身の3段。園と出身を番号の細い列へ
     回さない（Satsukiyama DAYZOO が出身へ重なった2026-12-15の修正） */
@@ -334,7 +338,7 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* 切り替え準備: シェア（マークのみ32px・上部帯の右側）と情報提供フォーム。
-   広い画面ではmargin-left:auto、狭い画面では生成器CSSで帯3段目の右寄せ */
+   広い画面ではmargin-left:auto、狭い画面では生成器CSSで投稿と同じ3段目の右側 */
 .share-row{display:flex;gap:8px;align-items:center;margin:0 0 0 auto}
 header.site .share-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-height:32px;border:1px solid rgba(66,48,28,.25);border-radius:999px;background:var(--cream);cursor:pointer;padding:0}
 header.site .share-btn:hover{border-color:#42301c}
