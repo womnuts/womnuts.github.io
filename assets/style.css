@@ -197,10 +197,12 @@ dl.kv .wide{grid-column:1/-1}
    ほぼ一定のまま、頁の上下端で穴が半分に切れることがない。
    穴は疑似要素の背景だけで読み上げには出ない。紙質感は本番の
    --paper-raise（ダークはnoneで土色の紙）。本文の構造・順序は不変で、
-   枠の追加とこのCSSだけ。印刷では穴と影を消し左余白も通常に戻す。 */
-.detail-sheet{--hole-shade:rgba(80,64,40,.18);position:relative;max-width:840px;margin:0 auto;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow);padding:26px 15px 20px 40px}
-@media(prefers-color-scheme:dark){.detail-sheet{--hole-shade:rgba(0,0,0,.55)}}
-.detail-sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:36px;pointer-events:none;background:radial-gradient(circle 8px at 18px 129px,var(--hole-shade) 0 3px,transparent 7px),radial-gradient(circle 9px at 18px 132px,var(--bg) 0 6.5px,var(--line-strong) 7px 8.5px,transparent 9.5px);background-size:36px 264px;background-repeat:no-repeat space}
+   枠の追加とこのCSSだけ。穴は2026-12-16にたくやの指摘でストーリー実物
+   （記念日・手記共通：影なし・外側の色の円に罫色の細い輪郭だけ）へ
+   合わせ、試作で足した内側の影と太いぼかし輪郭は外した。印刷では穴と
+   影を消し左余白も通常に戻す。 */
+.detail-sheet{position:relative;max-width:840px;margin:0 auto;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow);padding:26px 15px 20px 40px}
+.detail-sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:36px;pointer-events:none;background:radial-gradient(circle 7.5px at 18px 132px,var(--bg) 0 6.5px,var(--line-strong) 6.5px 7.5px,transparent 7.5px);background-size:36px 264px;background-repeat:no-repeat space}
 .detail-sheet .detail-head{display:block;position:relative;border-bottom:2px solid var(--ink);padding-bottom:14px;margin:0 0 10px}
 .detail-sheet .detail-head::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-top:1px solid var(--line)}
 .detail-sheet .detail-num{display:block;font-size:.82rem;font-weight:400;letter-spacing:.18em;color:var(--ink-soft)}
@@ -220,7 +222,7 @@ dl.kv .wide{grid-column:1/-1}
 @media(min-width:700px){
  .detail-sheet{border-radius:12px;padding:40px 40px 30px 68px}
  .detail-sheet .detail-name{font-size:2.3rem}
- .detail-sheet::before{width:54px;background:radial-gradient(circle 9px at 27px 129px,var(--hole-shade) 0 3px,transparent 8px),radial-gradient(circle 10px at 27px 132px,var(--bg) 0 7.5px,var(--line-strong) 8px 9.5px,transparent 10.5px);background-size:54px 264px;background-repeat:no-repeat space}}
+ .detail-sheet::before{width:54px;background:radial-gradient(circle 8.5px at 27px 132px,var(--bg) 0 7.5px,var(--line-strong) 7.5px 8.5px,transparent 8.5px);background-size:54px 264px;background-repeat:no-repeat space}}
 @media print{
  .detail-sheet{box-shadow:none;border:0;padding:0;max-width:none;background:none}
  .detail-sheet::before{display:none!important}}
