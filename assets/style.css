@@ -83,9 +83,33 @@ h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6
 @media(prefers-color-scheme:dark){.site-sign{color:#42301c;background:var(--paper-texture) 0 0/760px 760px padding-box,linear-gradient(180deg,#e9dcbc,#d9c69c) padding-box,linear-gradient(180deg,#a98a58,#7d6234) border-box;box-shadow:0 0 0 1px #6d5527,0 5px 11px rgba(0,0,0,.45)}.site-sign h1::before{border-color:#c8ab7c}.site-sign h1{color:#42301c}.site-sign .site-subtitle{color:#655032}}
 html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:"Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400}
 .lead{color:var(--ink-soft);text-align:center;margin:0 0 10px}
-/* トップだけの巣穴アコーディオンの開き方（実物アイコンつき、小さく1行） */
-.burrow-hint{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;margin:0 0 14px}
-.burrow-hint-icon{flex:none;width:32px;height:32px;background:url("accordion-closed.webp?v=3a99666fb2c4") center / cover no-repeat}
+/* トップだけの巣穴アコーディオンの開き方（2026-12-16たくや選択のA
+   「練習の巣穴」。説明行自体がdetailsで、実物アイコン2枚だけを使う。
+   JSなしでも開閉し、JSありではおしりが少し揺れて潜ってから顔と前足が出る。
+   音・自動演出なし。既存アコーディオンの規則には触れない） */
+.burrow-hint{border:0;margin:0 0 14px}
+.burrow-hint-summary{list-style:none;width:100%;min-height:48px;padding:4px 2px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;font-weight:400;letter-spacing:normal;line-height:1.65;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:10px}
+.burrow-hint-summary::-webkit-details-marker{display:none}
+.burrow-hint-summary:active{background:rgba(255,250,235,.38)}
+@media(prefers-color-scheme:dark){.burrow-hint-summary:active{background:rgba(255,246,220,.07)}}
+.burrow-hint-icon-wrap{position:relative;flex:none;width:38px;height:38px}
+.burrow-hint-icon{position:absolute;inset:0;background:url("accordion-closed.webp?v=3a99666fb2c4") center / cover no-repeat;transform-origin:50% 82%;will-change:transform,opacity}
+.burrow-hint[open] .burrow-hint-icon{background-image:url("accordion-open.webp?v=33a3332363ec")}
+.burrow-hint-text{text-align:left}
+.burrow-hint-panel{overflow:hidden}
+.burrow-hint[open] .burrow-hint-panel{animation:burrow-hint-panel-in .34s ease both}
+@keyframes burrow-hint-panel-in{from{max-height:0;opacity:0}to{max-height:64px;opacity:1}}
+.burrow-hint-phrase{margin:0 auto;padding:2px 8px 5px;text-align:center;font-size:.9rem;color:var(--ink)}
+.burrow-hint-phrase::before{content:"";display:block;width:34px;height:1px;background:var(--line-strong);margin:1px auto 6px}
+@keyframes burrow-hint-sink{0%{transform:none}22%{transform:rotate(-4deg) translateY(1px)}45%{transform:rotate(4deg) translateY(2px)}100%{transform:translateY(7px) scale(.9,.78);opacity:.25}}
+@keyframes burrow-hint-pop{0%{transform:translateY(7px) scale(.92);opacity:.25}62%{transform:translateY(-2px) scale(1.05);opacity:1}100%{transform:none;opacity:1}}
+@keyframes burrow-hint-duck{0%{transform:none}35%{transform:translateY(-1px)}100%{transform:translateY(7px) scale(.92);opacity:.25}}
+@keyframes burrow-hint-return{0%{transform:translateY(6px) scale(.92,.82);opacity:.3}65%{transform:rotate(-3deg);opacity:1}100%{transform:none;opacity:1}}
+.burrow-hint-anim-sink{animation:burrow-hint-sink .34s ease-in both}
+.burrow-hint-anim-pop{animation:burrow-hint-pop .34s ease-out both}
+.burrow-hint-anim-duck{animation:burrow-hint-duck .26s ease-in both}
+.burrow-hint-anim-return{animation:burrow-hint-return .3s ease-out both}
+@media(prefers-reduced-motion:reduce){.burrow-hint-panel,.burrow-hint-icon{animation:none!important}}
 /* しばらくの間の統合のお知らせ（トップだけ、小さな枠） */
 .top-notice{max-width:720px;margin:0 auto 14px;padding:9px 14px;background:var(--bg-raise);border:1px solid var(--line-strong);border-radius:10px;color:var(--ink-soft);font-size:.86rem;text-align:center}
 h2,.zoo-subhead{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.12rem;font-weight:800;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line-strong);color:#292927}
