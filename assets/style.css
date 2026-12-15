@@ -189,6 +189,13 @@ html:lang(ja) .origin-row{grid-template-columns:7.2em 1fr 2.5em}
 .sex-legend,.plain-list,.rank-list,.wave-highlights{list-style:none;padding:0}
 .sex-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem}.sex-legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .rank-list li{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid var(--grid);font-size:.9rem}
+/* 死因の名前リンクは家系図と同じ ft-node だが、ここでは箱にせず、
+   名前・園名・年齢と死因の間に必ず余白を置く（日英の統計ページだけ）。 */
+#stats-cause .plain-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--grid);font-size:.92rem}
+#stats-cause .plain-list li>span:first-child{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+#stats-cause .plain-list .ft-node{display:inline;flex:none;background:none;border:0;border-radius:0;padding:2px 0;color:var(--accent-ink);text-align:left;font-weight:700;text-decoration:underline}
+#stats-cause .plain-list a.ft-node:hover{box-shadow:none}
+#stats-cause .plain-list .val{min-width:0}
 .rank{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--lime-wash);border:1px solid var(--lime-deep);color:var(--wine-deep);display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900}
 .age-median .big{font-family:"Shippori Mincho B1",serif;font-size:1.9rem;font-weight:800}
 .demo-solid,.demo-open,.demo-supp,.demo-hatch{display:inline-block;width:42px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 3px;background:var(--c-T)}
