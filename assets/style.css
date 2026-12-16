@@ -465,5 +465,6 @@ header.site .share-btn-copy{color:#5d4930}
 .dyn-form{display:grid;gap:8px;margin-top:12px}
 .dyn-form input,.dyn-form textarea{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-raise);color:inherit}
 @media(prefers-color-scheme:dark){.dyn-form input,.dyn-form textarea{background:transparent}}
-.dyn-form button{font:inherit;font-size:.9rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:inherit}
+.dyn-form button{font:inherit;font-size:.9rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg-raise);cursor:pointer;color:inherit}
+@media(prefers-color-scheme:dark){.dyn-form button{background:transparent}}
 .dyn-status{font-size:.8rem;color:var(--ink-faint);text-align:center;min-height:1em}
