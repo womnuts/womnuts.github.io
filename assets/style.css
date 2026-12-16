@@ -219,6 +219,28 @@ dl.kv .wide{grid-column:1/-1}
 .detail-sheet details:not([open])>summary::after{content:"▸"}
 .detail-sheet .step{vertical-align:middle;margin-right:8px}
 .detail-sheet dl.kv{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+/* 個体詳細の整理（案A「出来事ごとに束ねる」、2026-12-16）。
+   節は「記録」「個体の記録」の2つだけで節番号は付けない。出典は
+   その行／段落群の直下の小字で、確度は日付と同じ <b> の中に入れる
+   （枠や背景は付けず、折り返しで日付と離れて見えないようにする）。
+   英語のラベルは長いため広い幅では列を広くする。560px以下は日英とも
+   ラベルを本文の上に置く一段にし、本文を紙の幅いっぱいに読めるようにする
+   （2026-12-16、たくやが日本語360pxの2カラム本文176.2pxを
+   「かなり細長くなる」と指摘。360pxでは日英とも本文279px。
+   561pxの2カラムは日本語366px・英語334pxで実描画して読みやすさを確認し、
+   切り替えは560pxのままにした）。 */
+.detail-sheet .detail-section{border-top:1px solid var(--line);margin-top:18px;padding-top:13px}
+.detail-sheet .detail-section>h2{font-size:.9rem;font-weight:700;letter-spacing:.04em;border:0;padding:0;margin:0 0 8px;color:var(--ink)}
+.detail-sheet .events{margin:0}
+.detail-sheet .events>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.detail-sheet .events dt{font-weight:700}
+.detail-sheet .events dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.detail-sheet .src{display:block;font-size:.84rem;color:var(--ink-faint);margin-top:6px;overflow-wrap:anywhere}
+.detail-sheet .detail-photos{margin-top:14px}
+.detail-sheet .photo-note{display:block}
+html:lang(en) .detail-sheet .events>div{grid-template-columns:8.5em minmax(0,1fr)}
+@media(max-width:560px){
+ .detail-sheet .events>div,html:lang(en) .detail-sheet .events>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(min-width:700px){
  .detail-sheet{border-radius:12px;padding:40px 40px 30px 68px}
  .detail-sheet .detail-name{font-size:2.3rem}
