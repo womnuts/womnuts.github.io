@@ -384,8 +384,8 @@ footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine)
  main{padding:14px 12px 36px}header.site{padding:6px 12px;gap:2px 8px}
  nav.site a{font-size:.8rem;padding:3px 9px}h1{word-break:normal}
  /* 狭い画面の帯は3段（2026-12-15たくや指示）: 1段目トップにもどる＋言語（一番右）／
-    2段目主な入口4つ／3段目投稿（個体を探すの下の左）＋シェア5つ（右）。
-    狭い画面だけ言語・投稿の入れ物を帯の項目として並べ、DOM順序と
+    2段目主な入口4つ／3段目連絡（個体を探すの下の左）＋シェア5つ（右）。
+    狭い画面だけ言語・連絡の入れ物を帯の項目として並べ、DOM順序と
     広い画面の自然な折り返しは変えない */
  header.site .brand{order:1}
  nav.site-sub{display:contents}
@@ -410,7 +410,7 @@ footer.site{max-width:1080px;margin:28px auto 0;border-top:3px solid var(--wine)
 html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-num,.age-median .big,.ft-name,.way-text strong,.shelf-list strong,.hd-vis-h2,.ledger-shelf-title){font-family:"Kiwi Maru","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 /* 試作Bの薄い紙は大きな --bg-raise の面だけ（お知らせ・表・入口・頭数・
    てれび・個体一覧・園／家系／統計／案内カード・統計導入・目次／資料棚・
-   囲み・世界台帳の棚。情報提供フォームの外枠は cutover.py）。
+   囲み・世界台帳の棚。公開アドレスの外枠は cutover.py）。
    入力・選択・ボタン・地域リンク・タグ／バッジ／順位／台帳内リンク・
    ポスター画像地・hover・統計トラック・家系図ノードは単色のまま。
    個体一覧は行ごとに質感を繰り返さず、入れ物に1枚だけ置く。影は足さない。 */
@@ -442,8 +442,8 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 @media(max-width:640px){.journal-list a{flex-direction:column;gap:2px}.journal-body{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* 切り替え準備: シェア（マークのみ32px・上部帯の右側）と情報提供フォーム。
-   広い画面ではmargin-left:auto、狭い画面では生成器CSSで投稿と同じ3段目の右側 */
+/* 切り替え準備: シェア（マークのみ32px・上部帯の右側）と公開アドレス。
+   広い画面ではmargin-left:auto、狭い画面では生成器CSSで連絡と同じ3段目の右側 */
 .share-row{display:flex;gap:8px;align-items:center;margin:0 0 0 auto}
 header.site .share-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-height:32px;border:1px solid rgba(66,48,28,.25);border-radius:999px;background:var(--cream);cursor:pointer;padding:0}
 header.site .share-btn:hover{border-color:#42301c}
@@ -461,10 +461,4 @@ header.site .share-btn-copy{color:#5d4930}
 .dyn-section h3{margin:0 0 10px;font-size:1rem;text-align:center}
 .dyn-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin:6px 0 12px}
 .dyn-privacy{font-size:.72rem;color:var(--ink-faint);margin:0 0 4px}
-.dyn-hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.dyn-form{display:grid;gap:8px;margin-top:12px}
-.dyn-form input,.dyn-form textarea{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-raise);color:inherit}
-@media(prefers-color-scheme:dark){.dyn-form input,.dyn-form textarea{background:transparent}}
-.dyn-form button{font:inherit;font-size:.9rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg-raise);cursor:pointer;color:inherit}
-@media(prefers-color-scheme:dark){.dyn-form button{background:transparent}}
-.dyn-status{font-size:.8rem;color:var(--ink-faint);text-align:center;min-height:1em}
+.dyn-email{text-align:center;margin:12px 0;font-size:1rem;font-weight:900;overflow-wrap:anywhere}
