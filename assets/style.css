@@ -474,6 +474,17 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 .updates-list{list-style:none;padding:0;margin:0;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .updates-list li{display:flex;gap:16px;align-items:baseline;padding:12px 16px;border-top:1px solid var(--line)}
 .updates-list li:first-child{border-top:0}
+/* データの持ち出し（2026-12-22追加）。台帳・紙の意匠に合わせる。 */
+.data-files{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.data-files li{background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line);border-left:5px solid var(--wine);border-radius:10px;padding:12px 16px}
+.data-files a{font-weight:700}
+.data-fields{margin:10px 0;padding-left:1.2em}
+.data-fields li{margin:4px 0}
+.data-key{font-weight:700}
+.data-src{border-collapse:collapse;margin:10px 0}
+.data-src th,.data-src td{border:1px solid var(--line);padding:6px 12px;text-align:left;vertical-align:top}
+.data-src th{white-space:nowrap;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px}
+.data-cite{font-weight:700}
 .map-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .map-bar button{border:1px solid var(--line-strong);background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-family:inherit}
 .map-bar button.on{background:var(--wine);color:var(--cream);border-color:var(--wine)}
