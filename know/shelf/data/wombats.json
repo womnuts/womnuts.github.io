@@ -59,8 +59,8 @@
    "en": "Whether the individual is still living"
   },
   "moves_ja / moves_en": {
-   "ja": "国内の移動（記録にある個体だけ）",
-   "en": "Moves within Japan (only where recorded)"
+   "ja": "移動（記録にある個体だけ。国内の園のあいだの移動と、繁殖貸与など国外への移動を含む）",
+   "en": "Moves (only where recorded; includes moves between zoos in Japan and moves abroad such as breeding loans)"
   },
   "notes_ja / notes_en": {
    "ja": "注記（命日が「より以前」の個体、消息が分からない個体など）",
