@@ -440,6 +440,35 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 .journal-inscription{text-align:center;letter-spacing:.08em;margin:1.4em 0!important}
 .journal-nav{max-width:680px;margin:30px auto 0;padding-top:14px;border-top:1px solid var(--line-strong);font-size:.92rem;line-height:2}
 @media(max-width:640px){.journal-list a{flex-direction:column;gap:2px}.journal-body{font-size:1rem}}
+/* 移動の地図と更新の記録（2026-12-22追加）。台帳・紙の意匠に合わせ、
+   新しい素材・書体は足さない。地図は自己完結SVGで、陸の色と地名は
+   試作（たくや確認済み）のまま固定色にする（地図という物の色）。 */
+.updates-teaser{margin:18px 0 0;padding:14px 18px 12px;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line-strong);border-left:5px solid var(--wine);border-radius:10px}
+.updates-label{margin:0 0 6px;font-size:.78rem;font-weight:900;letter-spacing:.12em;color:var(--wine)}
+.updates-items{list-style:none;margin:0;padding:0}
+.updates-items li{display:flex;gap:12px;align-items:baseline;padding:3px 0;font-size:.95rem}
+.updates-items time,.updates-list time{flex:none;color:var(--ink-soft);font-size:.85rem;white-space:nowrap}
+.updates-more{margin:8px 0 0;font-size:.88rem;font-weight:700}
+.updates-list{list-style:none;padding:0;margin:0;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.updates-list li{display:flex;gap:16px;align-items:baseline;padding:12px 16px;border-top:1px solid var(--line)}
+.updates-list li:first-child{border-top:0}
+.map-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.map-bar button{border:1px solid var(--line-strong);background:var(--cream);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-family:inherit}
+.map-bar button.on{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+.map-wrap{border:1px solid var(--line-strong);border-radius:10px;background:#e9dfc6;overflow:hidden}
+.map-wrap svg{display:block;width:100%;height:auto}
+.map-land{fill:#d8c9a3;stroke:#b09b6d;stroke-width:.5}
+.map-lbl{font-size:9px;fill:#5c4f35}
+.map-card{margin:12px 0;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px}
+.map-card-main{margin:0;font-size:.95rem;line-height:1.7}
+.map-card-main b{font-size:1.05rem}
+.map-card-link{margin:8px 0 0;font-size:.9rem;font-weight:700}
+.map-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin:0 0 8px}
+.map-ind{text-align:left;border:1px solid var(--line);background:var(--cream);border-radius:8px;padding:7px 9px;font-size:.85rem;color:var(--ink);cursor:pointer;line-height:1.5;font-family:inherit}
+.map-ind.on{background:var(--wine-wash);border-color:var(--wine)}
+.map-ind-meta{color:var(--ink-soft);font-size:.78rem}
+.map-note{color:var(--ink-soft);font-size:.85rem;line-height:1.7}
+@media(max-width:640px){.updates-items li{flex-direction:column;gap:0}.updates-list li{flex-direction:column;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* 切り替え準備: シェア（マークのみ32px・上部帯の右側）と公開アドレス。
