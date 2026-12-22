@@ -238,6 +238,25 @@ dl.kv .wide{grid-column:1/-1}
 .detail-sheet .src{display:block;font-size:.84rem;color:var(--ink-faint);margin-top:6px;overflow-wrap:anywhere}
 .detail-sheet .detail-photos{margin-top:14px}
 .detail-sheet .photo-note{display:block}
+/* 同時代の重なり（2026-12-22追加）: 同じ園で時期が重なった個体だけ帯を
+   付け、そのほかは名前・園・重なった年の範囲の簡略表示にして、個体に
+   よってページが際限なく伸びないようにする。帯の軸は自分＋同じ園の
+   個体の期間の和集合。自分の帯は地図と同じ赤茶、同じ園の帯は紺。 */
+.detail-sheet .ct-lead{margin:.2em 0 .6em}
+.detail-sheet .ct-group{font-weight:700;font-size:.88rem;margin:14px 0 6px;color:var(--ink)}
+.detail-sheet .ct-row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:start;padding:5px 0;border-bottom:1px dotted var(--line)}
+.detail-sheet .ct-name{font-weight:700;overflow-wrap:anywhere}
+.detail-sheet .ct-main{display:block;min-width:0}
+.detail-sheet .ct-bar{position:relative;display:block;height:12px;background:var(--lime-wash);border-radius:6px}
+.detail-sheet .ct-fill{position:absolute;top:2px;height:8px;border-radius:4px;background:var(--wine);min-width:3px}
+.detail-sheet .ct-fill-self{background:#b3543f}
+.detail-sheet .ct-period{display:block;font-size:.8rem;color:var(--ink-faint);margin-top:3px;overflow-wrap:anywhere}
+.detail-sheet .ct-compact{list-style:none;margin:6px 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.detail-sheet .ct-compact li{font-size:.88rem}
+.detail-sheet .ct-compact-meta{color:var(--ink-faint);font-size:.8rem;margin-left:6px}
+.detail-sheet .ct-note{font-size:.84rem;color:var(--ink-faint);margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:560px){
+ .detail-sheet .ct-row{grid-template-columns:minmax(0,1fr);gap:2px}}
 html:lang(en) .detail-sheet .events>div{grid-template-columns:8.5em minmax(0,1fr)}
 @media(max-width:560px){
  .detail-sheet .events>div,html:lang(en) .detail-sheet .events>div{grid-template-columns:minmax(0,1fr);gap:2px}}
