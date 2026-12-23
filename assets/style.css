@@ -504,12 +504,14 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 /* 動く統計（2026-12-23追加）。芝と土は地図と同じく物の色として固定色。 */
 .dyn-stats{border-top:1px dashed var(--line-strong);margin-top:14px;padding-top:12px}
 .dyn-stats-h{font-size:.95rem;font-weight:700;margin:0 0 2px;color:var(--navy)}
-.dyn-chart{display:block;width:100%;height:140px;margin-top:6px;cursor:pointer}
+.dyn-chartwrap{position:relative;margin-top:6px}
+.dyn-chart{display:block;width:100%;height:140px;cursor:pointer}
+.dyn-marker{position:absolute;top:0;bottom:0;left:0;width:calc(100%/127);box-sizing:border-box;border-left:2px solid var(--gold);border-right:2px solid var(--gold);background:rgba(201,154,63,.16);pointer-events:none}
 .dyn-years{display:flex;justify-content:space-between;font-size:.66rem;color:var(--ink-soft);margin-top:3px}
 .dyn-slider{position:relative;height:60px;margin-top:8px}
 .dyn-slider:focus-within{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
 .dyn-track{position:absolute;left:0;right:0;bottom:9px;height:13px;border-radius:7px;background:radial-gradient(rgba(62,44,25,.28) 1px,transparent 1.5px) 0 0/7px 7px,radial-gradient(rgba(255,240,210,.16) 1px,transparent 1.5px) 3px 4px/9px 9px,repeating-linear-gradient(93deg,rgba(62,44,25,.06) 0 3px,transparent 3px 7px),linear-gradient(#9a7c58,#7e6444);box-shadow:inset 0 1px 3px rgba(62,44,25,.45),inset 0 -1px 1px rgba(255,240,210,.20)}
-.dyn-grass{position:absolute;left:0;bottom:9px;height:13px;width:50%;border-radius:7px;background:repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px),repeating-linear-gradient(82deg,rgba(46,58,30,.10) 0 2px,transparent 2px 6px),linear-gradient(#8b9a5c,#75834b);box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.dyn-grass{position:absolute;left:0;bottom:9px;height:13px;width:100%;border-radius:7px;background:repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px),repeating-linear-gradient(82deg,rgba(46,58,30,.10) 0 2px,transparent 2px 6px),linear-gradient(#8b9a5c,#75834b);box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
 .dyn-grass::before{content:"";position:absolute;top:-5px;left:1px;right:0;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M1 6 L3 0 L5 6 Z' fill='%2375834b'/%3E%3Cpath d='M6 6 L8.5 1 L11 6 Z' fill='%238b9a5c'/%3E%3C/svg%3E") repeat-x left top;background-size:12px 6px}
 .dyn-wombat{position:absolute;bottom:20px;left:50%;width:46px;margin-left:-23px;pointer-events:none}
 .dyn-flip{transition:transform .18s ease}
