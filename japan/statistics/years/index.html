@@ -82,7 +82,7 @@ const dzone=document.getElementById('dynSliderZone'),dgrass=document.getElementB
       dwombat=document.getElementById('dynWombat'),
       dmarker=document.getElementById('dynMarker');
 const DFRAC0=(1995-1900)/126;
-let dzw=0,dshown=1995,dpos=1995,dframe=0,dpend=null;
+let dzw=0,dshown=1995,dpos=1995;
 function dmeasure(){ dzw=dzone.clientWidth; }
 function dapplyPos(y){
   dpos=y;
@@ -93,32 +93,16 @@ function dapplyPos(y){
   dwombat.style.transform='translateX('+((frac-DFRAC0)*Math.max(0,dzw-46)).toFixed(1)+'px)';
 }
 function dapplyText(y){
-  if(y!==dshown){ dshown=y; dshow(y); }
+  if(y!==dshown){ dshow(y); dshown=y; }
   dnamesShow(y);
 }
-function dgo(y){
-  dpend=y;
-  if(!dframe) dframe=requestAnimationFrame(()=>{
-    dframe=0; const v=dpend; dpend=null;
-    if(v!==null){ dapplyPos(v); dapplyText(v); }
-  });
-}
-function dgoNow(y){
-  if(dframe){ cancelAnimationFrame(dframe); dframe=0; dpend=null; }
+function dsetYear(y){
+  if(+dslider.value!==y) dslider.value=y;
   dapplyPos(y);
+  dapplyText(y);
 }
-let dsettle=0;
-function dcommit(){
-  clearTimeout(dsettle);
-  const y=+dslider.value;
-  dgoNow(y); dapplyText(y);
-}
-dslider.addEventListener('input',()=>{
-  dgo(+dslider.value);
-  clearTimeout(dsettle);
-  dsettle=setTimeout(dcommit,250);
-});
-dslider.addEventListener('change',dcommit);
+dslider.addEventListener('input',()=>{ dsetYear(+dslider.value); });
+dslider.addEventListener('change',()=>{ dsetYear(+dslider.value); });
 let ddrag=false;
 function dyearAt(e){
   const r=dzone.getBoundingClientRect();
@@ -127,11 +111,7 @@ function dyearAt(e){
   return Math.round(1900+126*(x/span));
 }
 function dpoint(e){
-  const y=dyearAt(e);
-  if(+dslider.value!==y) dslider.value=y;
-  dgo(y);
-  clearTimeout(dsettle);
-  dsettle=setTimeout(dcommit,250);
+  dsetYear(dyearAt(e));
 }
 dzone.addEventListener('pointerdown',e=>{
   ddrag=true;
@@ -140,9 +120,17 @@ dzone.addEventListener('pointerdown',e=>{
   e.preventDefault();
 });
 dzone.addEventListener('pointermove',e=>{ if(ddrag) dpoint(e); });
-function dend(){ if(ddrag){ ddrag=false; dcommit(); } }
+window.addEventListener('pointermove',e=>{ if(ddrag) dpoint(e); });
+function dend(e){
+  if(!ddrag) return;
+  ddrag=false;
+  if(e&&typeof e.clientX==='number') dpoint(e);
+  else dsetYear(+dslider.value);
+}
 dzone.addEventListener('pointerup',dend);
 dzone.addEventListener('pointercancel',dend);
+window.addEventListener('pointerup',dend);
+window.addEventListener('pointercancel',dend);
 window.addEventListener('resize',()=>{ dcolCache=null; dmeasure(); dapplyPos(dpos); ddraw(); });
 ddraw();
 dmeasure();
