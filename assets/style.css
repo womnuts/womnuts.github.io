@@ -504,10 +504,7 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 /* 動く統計（2026-12-23追加）。芝と土は地図と同じく物の色として固定色。 */
 .dyn-stats{border-top:1px dashed var(--line-strong);margin-top:14px;padding-top:12px}
 .dyn-stats-h{font-size:.95rem;font-weight:700;margin:0 0 2px;color:var(--navy)}
-.dyn-chart{display:flex;align-items:flex-end;gap:1px;height:140px;border-bottom:2px solid var(--navy);padding:0 1px;margin-top:6px}
-.dyn-bar{flex:1 1 0;min-width:0;background:var(--navy);border-radius:2px 2px 0 0;height:0;transition:height .6s ease,background .2s;cursor:pointer;padding:0;border:0}
-.dyn-bar.dyn-peakyr{background:var(--sex-f)}
-.dyn-bar.dyn-sel{background:var(--gold)}
+.dyn-chart{display:block;width:100%;height:140px;margin-top:6px;cursor:pointer}
 .dyn-years{display:flex;justify-content:space-between;font-size:.66rem;color:var(--ink-soft);margin-top:3px}
 .dyn-slider{position:relative;height:60px;margin-top:8px}
 .dyn-slider:focus-within{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
@@ -529,7 +526,7 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 .dyn-names .dyn-nm{display:inline-block;margin:0 2px 4px 0}
 .dyn-names a{color:var(--navy);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:0 8px;background:var(--bg-raise);display:inline-block;line-height:1.7}
 .dyn-names a:hover{background:var(--gold);color:#fff}
-@media(prefers-reduced-motion:reduce){.dyn-bar{transition:none}}
+@media(prefers-reduced-motion:reduce){.dyn-flip{transition:none}}
 @media(max-width:640px){.updates-items li{flex-direction:column;gap:0}.updates-list li{flex-direction:column;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
