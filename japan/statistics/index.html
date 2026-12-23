@@ -154,7 +154,7 @@ dchart.addEventListener('click',e=>{
   const r=dchart.getBoundingClientRect();
   const i=Math.min(126,Math.max(0,Math.floor((e.clientX-r.left)/(r.width/127))));
   const y=1900+i;
-  dslider.value=y; dshow(y); dnamesShow(y); dsync(y);
+  dslider.value=y; dgo(y,true); dnamesShow(y);
 });
 if(window.matchMedia){
   const dmq=matchMedia('(prefers-color-scheme: dark)');
@@ -204,41 +204,52 @@ const dzone=document.getElementById('dynSliderZone'),dgrass=document.getElementB
       dwombat=document.getElementById('dynWombat'),dflip=document.getElementById('dynFlip'),
       dmarker=document.getElementById('dynMarker');
 const DFRAC0=(1995-1900)/126;
-let dlast=1995,dzw=0;
+const dinstant=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dzw=0,dpos=1995,dgoal=1995,dposPrev=1995,dshown=1995,dloop=0;
 function dmeasure(){ dzw=dzone.clientWidth; }
-function dsync(y){
-  if(y<dlast) dflip.classList.add('dyn-flipped');
-  else if(y>dlast) dflip.classList.remove('dyn-flipped');
-  dlast=y;
+function dapply(){
+  if(dpos>dposPrev+0.001) dflip.classList.remove('dyn-flipped');
+  else if(dpos<dposPrev-0.001) dflip.classList.add('dyn-flipped');
+  dposPrev=dpos;
   if(!dzw) dmeasure();
-  const frac=(y-1900)/126;
+  const frac=(dpos-1900)/126;
   dgrass.style.clipPath='inset(-6px '+((1-frac)*100).toFixed(2)+'% 0 0)';
-  dmarker.style.transform='translateX('+((y-1900)*100)+'%';
+  dmarker.style.transform='translateX('+((dpos-1900)*100).toFixed(2)+'%';
   dwombat.style.transform='translateX('+((frac-DFRAC0)*Math.max(0,dzw-46)).toFixed(1)+'px)';
+  const y=Math.round(dpos);
+  if(y!==dshown){ dshown=y; dshow(y); }
 }
-let dpending=null,draf=0,dnamesTimer=null;
-function dframe(){
-  draf=0;
-  if(dpending===null) return;
-  const y=dpending; dpending=null;
-  dshow(y); dsync(y);
+function dstep(){
+  const diff=dgoal-dpos;
+  if(Math.abs(diff)<=0.02){ dpos=dgoal; dloop=0; dapply(); return; }
+  dpos+=diff*0.22;
+  dapply();
+  dloop=requestAnimationFrame(dstep);
 }
+function dgo(y,now){
+  dgoal=y;
+  if(now||dinstant){
+    if(dloop){ cancelAnimationFrame(dloop); dloop=0; }
+    dpos=y; dapply(); return;
+  }
+  if(!dloop) dloop=requestAnimationFrame(dstep);
+}
+let dnamesTimer=null;
 dslider.addEventListener('input',()=>{
-  dpending=+dslider.value;
-  if(!draf) draf=requestAnimationFrame(dframe);
+  dgo(+dslider.value,false);
   clearTimeout(dnamesTimer);
   dnamesTimer=setTimeout(()=>dnamesShow(+dslider.value),160);
 });
 dslider.addEventListener('change',()=>{
   clearTimeout(dnamesTimer);
   const y=+dslider.value;
-  dshow(y); dsync(y); dnamesShow(y);
+  dgo(y,false); dnamesShow(y);
 });
-window.addEventListener('resize',()=>{ dcolCache=null; dmeasure(); dsync(+dslider.value); ddraw(); });
+window.addEventListener('resize',()=>{ dcolCache=null; dmeasure(); dapply(); ddraw(); });
 ddraw();
 dmeasure();
 dshow(1995);
-dsync(1995);
+dapply();
 </script><script>(()=>{const setAnchorOffset=()=>{const h=document.querySelector('header.site');if(h)document.documentElement.style.setProperty('--anchor-offset',(h.getBoundingClientRect().height+16)+'px');};const openHash=()=>{setAnchorOffset();if(!location.hash)return;let t;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){return;}if(!t)return;for(let n=t;n;n=n.parentElement){if(n.tagName==='DETAILS')n.open=true;}t.scrollIntoView();};addEventListener('hashchange',openHash);addEventListener('resize',setAnchorOffset);addEventListener('load',openHash);openHash();})();</script><script>(function(){var b=document.getElementById('share-copy');if(!b)return;
 b.addEventListener('click',function(){var u=b.dataset.url,done=function(){var t=b.title;b.title=b.dataset.copied;setTimeout(function(){b.title=t},1600)};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){})}else{var i=document.createElement('textarea');i.value=u;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){}i.remove()}});})();</script><script>if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname==='womnuts.com'){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function(){});}</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dfcf54ef75ff4685abf78c174f75b0d1"}'></script><!-- End Cloudflare Web Analytics --></body></html>
