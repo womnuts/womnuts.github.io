@@ -229,13 +229,20 @@ function dgoNow(y){
   if(dframe){ cancelAnimationFrame(dframe); dframe=0; dpend=null; }
   dapplyPos(y);
 }
-dslider.addEventListener('input',()=>{
-  dgo(+dslider.value);
-});
-dslider.addEventListener('change',()=>{
+let dsettle=0;
+function dcommit(){
+  clearTimeout(dsettle);
   const y=+dslider.value;
   dgoNow(y); dapplyText(y);
+}
+dslider.addEventListener('input',()=>{
+  dgo(+dslider.value);
+  clearTimeout(dsettle);
+  dsettle=setTimeout(dcommit,250);
 });
+dslider.addEventListener('change',dcommit);
+dslider.addEventListener('pointerup',dcommit);
+dslider.addEventListener('touchend',dcommit);
 window.addEventListener('resize',()=>{ dcolCache=null; dmeasure(); dapplyPos(dpos); ddraw(); });
 ddraw();
 dmeasure();
