@@ -118,6 +118,11 @@ h3{font-size:1rem;font-weight:900}
 .muted,.hint,.psrc,.photo-note,.stat-note,.sec-note,.none-note,.meta,.place-meta,.register-note,.expansion-note{color:var(--ink-soft);font-size:.87rem}
 section{margin-top:22px}
 table{border-collapse:collapse;font-size:.88rem;display:block;overflow-x:auto;background:var(--bg-raise);border:1px solid var(--line);border-radius:10px}
+/* 世界の個体台帳の表は横スクロールできることを両端の影で示す（2026-12-24）。
+   影は表示側に固定（scroll）し、端まで来たら同色の覆い（local）が重なって消す。
+   紙質感の :is() ルール（#list を含み詳細度が高い）より優先させるため image と size だけ
+   !important にし、最下層に紙質感を重ねて従来の見た目を保つ */
+.register-table{background-image:linear-gradient(to right,var(--bg-raise) 30%,color-mix(in srgb,var(--bg-raise) 0%,transparent)),linear-gradient(to left,var(--bg-raise) 30%,color-mix(in srgb,var(--bg-raise) 0%,transparent)),radial-gradient(farthest-side at 0 50%,rgba(59,45,20,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(59,45,20,.30),transparent),var(--paper-raise)!important;background-size:36px 100%,36px 100%,18px 100%,18px 100%,760px 760px!important;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat;background-position:0 0,100% 0,0 0,100% 0,0 0;background-attachment:local,local,scroll,scroll,scroll}
 th,td{border-bottom:1px solid var(--grid);padding:7px 10px;text-align:left;vertical-align:top}
 th{color:var(--ink-soft)}
 /* 入口はカードを並べず、現行パネルの罫と砂色の上線で一続きに */
