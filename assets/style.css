@@ -41,7 +41,8 @@ a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{o
 img{max-width:100%;height:auto}
 /* 紺の目次帯（ダークは従来の茶色） */
 header.site{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px max(16px,calc((100% - 1080px)/2 + 16px));background:#1d3a5f;box-shadow:0 2px 8px rgba(0,0,0,.28)}
-@media(prefers-color-scheme:dark){header.site{background:#8a7154;box-shadow:0 2px 8px rgba(66,48,28,.25)}}
+@media(prefers-color-scheme:dark){header.site{background:#82684a;box-shadow:0 2px 8px rgba(66,48,28,.25)}}
+/* ダーク帯は2026-12-24に #8a7154→#82684a へ僅かに濃くした（帯上リンクの比4.26→4.83、目安4.5の僅差解消） */
 header.site a{color:var(--cream);text-decoration:none}
 /* ハッシュ先は sticky の帯の下へ潜らせない。帯は画面幅で段数が変わるため、
    既定値は狭い画面の3段ぶん＋余白、JSが実測高さ＋16pxへ更新する（HASH_JS）。 */
@@ -123,6 +124,10 @@ table{border-collapse:collapse;font-size:.88rem;display:block;overflow-x:auto;ba
    紙質感の :is() ルール（#list を含み詳細度が高い）より優先させるため image と size だけ
    !important にし、最下層に紙質感を重ねて従来の見た目を保つ */
 .register-table{background-image:linear-gradient(to right,var(--bg-raise) 30%,color-mix(in srgb,var(--bg-raise) 0%,transparent)),linear-gradient(to left,var(--bg-raise) 30%,color-mix(in srgb,var(--bg-raise) 0%,transparent)),radial-gradient(farthest-side at 0 50%,rgba(59,45,20,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(59,45,20,.30),transparent),var(--paper-raise)!important;background-size:36px 100%,36px 100%,18px 100%,18px 100%,760px 760px!important;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat;background-position:0 0,100% 0,0 0,100% 0,0 0;background-attachment:local,local,scroll,scroll,scroll}
+/* ダークでは上の影色 rgba(59,45,20,.30) が表背景 #322619 より明るく影に見えないため、
+   ダークだけ影の層を黒へ差し替える（2026-12-24）。覆い・紙質感の層と昼の見え方は不変。
+   共通ルール側の image が !important のため、こちらも !important で同じ詳細度・後勝ちにする */
+@media(prefers-color-scheme:dark){.register-table{background-image:linear-gradient(to right,var(--bg-raise) 30%,color-mix(in srgb,var(--bg-raise) 0%,transparent)),linear-gradient(to left,var(--bg-raise) 30%,color-mix(in srgb,var(--bg-raise) 0%,transparent)),radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.55),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.55),transparent),var(--paper-raise)!important}}
 th,td{border-bottom:1px solid var(--grid);padding:7px 10px;text-align:left;vertical-align:top}
 th{color:var(--ink-soft)}
 /* 入口はカードを並べず、現行パネルの罫と砂色の上線で一続きに */
@@ -361,6 +366,8 @@ body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(
 .ledger-entry:first-child{border-top:0}
 .ledger-meta{color:var(--ink-faint);font-size:.8rem;font-weight:700;margin:2px 0 5px}
 .ledger-sep{margin:0 4px;color:var(--line-strong)}
+/* ダークでは --line-strong が台帳カード地に対して比2.47まで沈むため、区切りだけ明るくする（2026-12-24、比4.62） */
+@media(prefers-color-scheme:dark){.ledger-sep{color:#a68d5f}}
 .ledger-desc{font-size:.93rem;line-height:1.75;margin:0}
 .ledger-maker{color:var(--ink-soft);font-size:.83rem;margin:4px 0 0}
 .ledger-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 0;font-size:.82rem}
@@ -506,6 +513,10 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 .map-ind.on{background:var(--wine-wash);border-color:var(--wine)}
 .map-ind-meta{color:var(--ink-soft);font-size:.78rem}
 .map-note{color:var(--ink-soft);font-size:.85rem;line-height:1.7}
+/* 地図まわりのボタンと個体カードの地は紙色（--cream、両モード共通）のため、ダークでは
+   文字色が明るいテーマ色に切り替わって読めなくなっていた。ダークだけ文字を昼側の濃色へ
+   戻す（2026-12-24）。選択中カードの地はダークで暗くなるので明色のままにする */
+@media(prefers-color-scheme:dark){.map-bar button{color:#30302e}.map-bar button.on{color:#30302e}.map-ind{color:#30302e}.map-ind-meta{color:#52524f}.map-ind.on{color:var(--ink)}.map-ind.on .map-ind-meta{color:var(--ink-soft)}}
 /* 動く統計（2026-12-23追加）。芝と土は地図と同じく物の色として固定色。 */
 .years-link{margin:12px 0 0;font-weight:700}
 .dyn-stats{border-top:1px dashed var(--line-strong);margin-top:14px;padding-top:12px}
