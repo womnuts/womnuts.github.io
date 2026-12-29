@@ -3,7 +3,7 @@
  "title_en": "The Wombat Detective Agency ― From the Pouch to the World: ledger data for all 56 wombats that lived in Japan",
  "page_ja": "https://womnuts.com/know/shelf/data/",
  "page_en": "https://womnuts.com/en/know/shelf/data/",
- "version": "1a553aaf0ffe",
+ "version": "6043c835d75a",
  "records": 56,
  "citation_ja": "「ウォンバット探偵舎 ― ポケットから世界へ」日本で暮らしたウォンバット全頭の記録（https://womnuts.com/）",
  "citation_en": "“The Wombat Detective Agency ― From the Pouch to the World”, a record of every wombat that has lived in Japan (https://womnuts.com/en/)",
@@ -530,8 +530,12 @@
    "zoo_en": "Tama Zoological Park",
    "origin_ja": "タロンガ動物園",
    "origin_en": "Taronga Zoo",
-   "birth": "",
-   "birth_source": null,
+   "birth": "1982-04",
+   "birth_source": {
+    "code": "official",
+    "ja": "公式",
+    "en": "official record"
+   },
    "arrival": "1986-09-04",
    "arrival_source": {
     "code": "official",
@@ -539,7 +543,11 @@
     "en": "official record"
    },
    "death": "1993-09-12",
-   "death_source": null,
+   "death_source": {
+    "code": "official",
+    "ja": "公式",
+    "en": "official record"
+   },
    "alive": false,
    "moves_ja": "",
    "moves_en": "",
