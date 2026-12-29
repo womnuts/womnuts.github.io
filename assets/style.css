@@ -50,10 +50,10 @@ header.site a{color:var(--cream);text-decoration:none}
 .brand{font-weight:900;letter-spacing:.08em;padding:3px 6px;white-space:nowrap}
 nav.site{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
 nav.site-main{margin-left:auto}
-nav.site a{display:inline-flex;align-items:center;min-height:2rem;font-size:.83rem;font-weight:700;padding:3px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+nav.site a{display:inline-flex;align-items:center;min-height:2rem;font-size:.83rem;font-weight:700;padding:3px 11px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
 nav.site a:hover{border-color:rgba(253,246,227,.65)}
 main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
-main p,main li{overflow-wrap:anywhere}
+main p,main li{overflow-wrap:anywhere;word-break:auto-phrase}
 h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6px 0 14px;text-align:center;word-break:keep-all}
 .hero-detective{display:block;margin:0 auto 2px;width:min(300px,72%);height:auto}
 .site-subtitle{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1rem;font-weight:800;letter-spacing:.08em;color:var(--ink-soft);text-align:center;margin:-6px 0 6px}
@@ -88,7 +88,7 @@ html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:
    JSなしでも開閉し、JSありではおしりが少し揺れて潜ってから顔と前足が出る。
    音・自動演出なし。既存アコーディオンの規則には触れない） */
 .burrow-hint{border:0;margin:0 0 14px}
-.burrow-hint-summary{list-style:none;width:100%;min-height:48px;padding:4px 2px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;font-weight:400;letter-spacing:normal;line-height:1.65;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:10px}
+.burrow-hint-summary{list-style:none;width:100%;min-height:48px;padding:4px 2px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;font-weight:400;letter-spacing:normal;line-height:1.65;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:4px}
 .burrow-hint-summary::-webkit-details-marker{display:none}
 .burrow-hint-summary:active{background:rgba(255,250,235,.38)}
 @media(prefers-color-scheme:dark){.burrow-hint-summary:active{background:rgba(255,246,220,.07)}}
@@ -111,7 +111,6 @@ html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:
 .burrow-hint-anim-return{animation:burrow-hint-return .3s ease-out both}
 @media(prefers-reduced-motion:reduce){.burrow-hint-panel,.burrow-hint-icon{animation:none!important}}
 /* しばらくの間の統合のお知らせ（トップだけ、小さな枠） */
-.top-notice{max-width:720px;margin:0 auto 14px;padding:9px 14px;background:var(--bg-raise);border:1px solid var(--line-strong);border-radius:10px;color:var(--ink-soft);font-size:.86rem;text-align:center}
 h2,.zoo-subhead{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.12rem;font-weight:800;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line-strong);color:#292927}
 @media(prefers-color-scheme:dark){h2,.zoo-subhead{color:var(--ink)}}
 h3{font-size:1rem;font-weight:900}
@@ -130,7 +129,7 @@ table{border-collapse:collapse;font-size:.88rem;display:block;overflow-x:auto;ba
 th,td{border-bottom:1px solid var(--grid);padding:7px 10px;text-align:left;vertical-align:top}
 th{color:var(--ink-soft)}
 /* 入口はカードを並べず、現行パネルの罫と砂色の上線で一続きに */
-.doors{margin:16px 0;background:var(--bg-raise);border:1px solid var(--line);border-top:4px solid var(--lime);border-radius:10px;overflow:hidden}
+.doors{margin:16px 0;background:var(--bg-raise);border:1px solid var(--line);border-top:4px solid var(--lime);border-radius:3px;overflow:hidden}
 .door{display:flex;align-items:center;gap:16px;padding:10px 18px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .door img{flex:none;width:104px;height:104px;object-fit:contain}
 .door-text{min-width:0}
@@ -142,7 +141,7 @@ th{color:var(--ink-soft)}
 .shelf-ledger{margin:18px 0 30px;border-top:4px solid var(--gold)}
 .shelf-ledger .door{padding:16px 18px}.shelf-ledger .door b{font-size:1.28rem}
 /* 記念日：金の縁取りに濃い紺、クリームの文字（巣穴型。ダークは従来の土色） */
-.anniv{margin:0 0 16px;padding:14px 22px 15px;background:#142a47;border:6px solid var(--rim);border-radius:28px;color:var(--cream);text-align:center}
+.anniv{margin:0 0 16px;padding:14px 22px 15px;background:#142a47;border:6px solid var(--rim);border-radius:14px;color:var(--cream);text-align:center}
 .anniv-head{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
 .anniv-label{font-size:.8rem;font-weight:900;letter-spacing:.14em;color:#e3c67e;margin:0}
 .anniv-date{font-size:.8rem;color:#e3c67e;margin:0;white-space:nowrap}
@@ -153,13 +152,13 @@ th{color:var(--ink-soft)}
 .anniv a,.anniv-name{font-weight:900;color:var(--cream)}
 .anniv-note{font-size:.76rem;color:#fdf6e3;margin:7px 0 0;line-height:1.55}
 @media(prefers-color-scheme:dark){.anniv{background:#3a2b18}.anniv-label,.anniv-date{color:#d9c391}.anniv-line .anniv-full{color:#e8dcc0}.anniv-note{color:#e0d3b4}}
-.current-count{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 16px;padding:12px 18px;background:var(--bg-raise);border:1px solid var(--line-strong);border-radius:10px;box-shadow:inset 0 -3px 0 var(--lime)}
+.current-count{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 16px;padding:12px 18px;background:var(--bg-raise);border:1px solid var(--line-strong);border-radius:3px;box-shadow:inset 0 -3px 0 var(--lime)}
 .cc-num-wrap{display:flex;align-items:baseline;gap:4px;flex:none}
 .cc-num{font-family:"Shippori Mincho B1",serif;font-size:2.3rem;font-weight:800;line-height:1;color:var(--wine-deep)}
 .cc-unit{font-weight:700;color:var(--wine-deep)}.cc-text{flex:1 1 16em;min-width:0}
 .cc-label{font-size:.8rem;font-weight:900;letter-spacing:.08em;color:var(--wine);margin:0}
 .cc-breakdown,.cc-peak{font-size:.92rem;color:var(--ink-soft);margin:2px 0 0;line-height:1.6}
-.wombat-tv{margin:0 0 16px;background:var(--bg-raise);border:1px solid var(--line-strong);border-top:4px solid var(--wine);border-radius:10px;padding:14px 18px 16px}
+.wombat-tv{margin:0 0 16px;background:var(--bg-raise);border:1px solid var(--line-strong);border-top:4px solid var(--wine);border-radius:3px;padding:14px 18px 16px}
 .wtv-title{font-family:"Shippori Mincho B1",serif;font-size:1.08rem;font-weight:800;color:var(--wine-deep);margin:0 0 4px}
 .wombat-tv p{margin:0;font-size:.92rem;color:var(--ink-soft)}
 .wtv-link,.poster-save{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.92rem;font-weight:700;padding:8px 16px;border-radius:999px;text-decoration:none;background:var(--wine);color:#fff;border:1px solid var(--wine-deep);box-shadow:inset 0 -3px 0 var(--lime)}
@@ -447,11 +446,11 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
    入力・選択・ボタン・地域リンク・タグ／バッジ／順位／台帳内リンク・
    ポスター画像地・hover・統計トラック・家系図ノードは単色のまま。
    個体一覧は行ごとに質感を繰り返さず、入れ物に1枚だけ置く。影は足さない。 */
-:is(.top-notice,table,.doors,.current-count,.wombat-tv,#list,.zoo-entry,.ftree,.stat-card,.howto,.lead-box,.way-list,.shelf-list,.callout,.box,.conclusion,.closing,.ledger-shelf){background-image:var(--paper-raise);background-size:760px 760px}
+:is(table,.doors,.current-count,.wombat-tv,#list,.zoo-entry,.ftree,.stat-card,.howto,.lead-box,.way-list,.shelf-list,.callout,.box,.conclusion,.closing,.ledger-shelf){background-image:var(--paper-raise);background-size:760px 760px}
 #list{background-color:var(--bg-raise)}.row{background-color:transparent}
 /* なっとの探偵手記（日本語のみの空想手記、2026-12-15）。資料の入口とは
    形を分け、古い紙の枠に紺の札と金の罫だけ。新しい素材・書体は足さない。 */
-.journal-teaser{margin:18px 0 0;padding:14px 18px 12px;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line-strong);border-left:5px solid var(--wine);border-radius:10px}
+.journal-teaser{margin:18px 0 0;padding:14px 18px 12px;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line-strong);border-left:5px solid var(--wine);border-radius:3px}
 .journal-label{margin:0 0 6px;font-size:.78rem;font-weight:900;letter-spacing:.12em;color:var(--wine)}
 .journal-latest{margin:0;font-size:1.02rem}.journal-latest time{color:var(--ink-soft);font-size:.88rem}
 .journal-latest a{font-weight:900;text-decoration:none}.journal-latest a:hover{text-decoration:underline}
@@ -476,7 +475,7 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 /* 移動の地図と更新の記録（2026-12-22追加）。台帳・紙の意匠に合わせ、
    新しい素材・書体は足さない。地図は自己完結SVGで、陸の色と地名は
    試作（たくや確認済み）のまま固定色にする（地図という物の色）。 */
-.updates-teaser{margin:18px 0 0;padding:14px 18px 12px;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line-strong);border-left:5px solid var(--wine);border-radius:10px}
+.updates-teaser{margin:18px 0 0;padding:14px 18px 12px;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line-strong);border-left:5px solid var(--wine);border-radius:3px}
 .updates-label{margin:0 0 6px;font-size:.78rem;font-weight:900;letter-spacing:.12em;color:var(--wine)}
 .updates-items{list-style:none;margin:0;padding:0}
 .updates-items li{display:flex;gap:12px;align-items:baseline;padding:3px 0;font-size:.95rem}
@@ -544,22 +543,28 @@ html:lang(ja) :is(h2,.zoo-subhead,.door b,.cc-num,.wtv-title,.detail-name,.lead-
 .dyn-names a:hover{background:var(--gold);color:#fff}
 @media(max-width:640px){.updates-items li{flex-direction:column;gap:0}.updates-list li{flex-direction:column;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 手直し（2026-12-30）: 禁則を厳しくし、本文の改行はフレーズ単位にする
+   （word-break:auto-phrase は Chromium 系のみに効く漸進的な対策）。
+   .keep はフレーズを割らないための指定で、トップのリードで使う。 */
+body{line-break:strict}
+footer.site{word-break:auto-phrase}
+.keep{white-space:nowrap}
 
 /* 切り替え準備: シェア（マークのみ32px・上部帯の右側）と公開アドレス。
    広い画面ではmargin-left:auto、狭い画面では生成器CSSで連絡と同じ3段目の右側 */
 .share-row{display:flex;gap:8px;align-items:center;margin:0 0 0 auto}
-header.site .share-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-height:32px;border:1px solid rgba(66,48,28,.25);border-radius:999px;background:var(--cream);cursor:pointer;padding:0}
-header.site .share-btn:hover{border-color:#42301c}
-.share-btn svg{fill:currentColor}
-/* 紺の帯（ダークは茶色）の上でも読めるよう丸はクリーム地、マークは各ブランド色
-   （ダークモードでもクリーム地は変わらないため色は固定値） */
-header.site .share-btn-x{color:#000}
-header.site .share-btn-line{color:#06c755}
-header.site .share-btn-fb{color:#1877f2}
-header.site .share-btn-wa{color:#128c7e}
-header.site .share-btn-copy{color:#5d4930}
+header.site .share-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-height:32px;border:1px solid rgba(253,246,227,.42);border-radius:999px;background:transparent;color:rgba(253,246,227,.82);cursor:pointer;padding:0}
+header.site .share-btn:hover{border-color:rgba(253,246,227,.88);color:var(--cream)}
+.share-btn svg{fill:currentColor;width:16px;height:16px}
+/* 紺の帯（ダークは茶色）の上に、地なし・細線の輪郭＋単色クリームのマーク16px
+   （2026-12-30の手直しでブランド色をやめた。帯の色が変わっても同じ指定で読める） */
+header.site .share-btn-x{color:rgba(253,246,227,.82)}
+header.site .share-btn-line{color:rgba(253,246,227,.82)}
+header.site .share-btn-fb{color:rgba(253,246,227,.82)}
+header.site .share-btn-wa{color:rgba(253,246,227,.82)}
+header.site .share-btn-copy{color:rgba(253,246,227,.82)}
 .share-btn-copy svg{fill:none}
-.dyn-section{max-width:640px;margin:28px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px}
+.dyn-section{max-width:640px;margin:28px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:3px;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px}
 @media(prefers-color-scheme:dark){.dyn-section{background:transparent}}
 .dyn-section h3{margin:0 0 10px;font-size:1rem;text-align:center}
 .dyn-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin:6px 0 12px}
