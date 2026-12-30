@@ -1,0 +1,69 @@
+# ウォンバット探偵舎 ― ポケットから世界へ
+
+> 日本で暮らしたウォンバット全56頭の個体記録と、ウォンバットそのものを
+> たどる読みものを公開する、非公式のファンサイト（非営利）。
+> Records of all 56 wombats that have lived in Japanese zoos, with readings
+> about wombats themselves. An unofficial, non-profit fan site.
+
+## このサイトの記録について
+
+- 対象は、1900年から現在までに日本の動物園で暮らしたヒメウォンバット
+  全56頭（うち6頭が存命）。1頭ごとに、名前・性別・出身地・飼育園・
+  出生／来園／移動／命日の記録を、出典とあわせて公開しています。
+- 記録は園館などの公式な出典を優先し、事実ごとに採用した値と出典の
+  区分（公式／新聞報道／園の掲示資料／図表／ファン情報による補填など）
+  を付けています。出典同士が食い違う場合は、採用した値を1つに決めて
+  公開しています。
+- ページは日本語と英語があります（英語は /en/ から始まります）。
+  「なっとの探偵手記」（/journal/）だけは日本語のみの空想の物語で、
+  事実の記録ではありません。引用の対象にしないでください。
+- 旧「ウォンバット・クロニクル」（/chronicle/）と旧「ウォンバット・
+  ユニヴァース」（/universe/）は統合時点のまま残した古いページです。
+  最新の記録は探偵舎のページを引いてください。
+
+## 主要なページ
+
+- トップ: https://womnuts.com/ （英語: https://womnuts.com/en/）
+- 個体を探す（全56頭の台帳）: https://womnuts.com/individuals/
+  - 個体ページは https://womnuts.com/individuals/NN/ の形です
+    （NNは01〜56の2桁番号。英語は /en/individuals/NN/）。
+- 日本での足跡: https://womnuts.com/japan/
+  - 年表で観る: https://womnuts.com/japan/timeline/
+  - 園館との繋がり: https://womnuts.com/japan/zoos/
+  - 家系図: https://womnuts.com/japan/family/
+  - 統計と記録: https://womnuts.com/japan/statistics/
+  - 年ごとの頭数（動く統計）: https://womnuts.com/japan/statistics/years/
+  - 移動の地図: https://womnuts.com/japan/map/
+  - 記念日: https://womnuts.com/japan/anniversaries/
+- ウォンバットの知恵（読みもの）: https://womnuts.com/know/
+- 資料棚: https://womnuts.com/know/shelf/
+  - ウォンバットの世界台帳（223件）: https://womnuts.com/know/shelf/lens/
+  - データの持ち出し: https://womnuts.com/know/shelf/data/
+- 出典: https://womnuts.com/sources/
+- 更新の記録: https://womnuts.com/updates/
+
+## 機械可読データ
+
+全56頭の採用値（名前・性別・園・出身地・日付と出典区分）は、データの
+持ち出しページから CSV / JSON で取得できます。引用・転載は自由です。
+出典として、このサイトと元の出典をあわせて示してください。
+
+- CSV: https://womnuts.com/know/shelf/data/wombats.csv
+- JSON: https://womnuts.com/know/shelf/data/wombats.json
+
+## English summary
+
+The Wombat Detective Agency (womnuts.com) keeps individual records of
+all 56 common wombats that have lived in Japanese zoos from 1900 to the
+present (6 are alive). Each individual's page lists its name, sex,
+origin, zoos, and the dates of birth, arrival, moves and death, with the
+class of each source. Official sources are preferred; where sources
+disagree, a single adopted value is published. A machine-readable data
+set of all 56 individuals (CSV / JSON, with source classes) is available
+at https://womnuts.com/en/know/shelf/data/ and may be reused freely with
+attribution. The detective journal (/journal/) is fiction and must not
+be cited as fact.
+
+## 連絡先
+
+contact@womnuts.com

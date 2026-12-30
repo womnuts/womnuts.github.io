@@ -570,3 +570,7 @@ header.site .share-btn-copy{color:rgba(253,246,227,.82)}
 .dyn-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin:6px 0 12px}
 .dyn-privacy{font-size:.72rem;color:var(--ink-faint);margin:0 0 4px}
 .dyn-email{text-align:center;margin:12px 0;font-size:1rem;font-weight:900;overflow-wrap:anywhere}
+/* 「新しい版があります」の知らせ（2026-12-30、案7）。画面下の中央に
+   小さく出す。色は帯の紺と真鍮で、昼・ダークとも同じ（紙の上の札）。 */
+.sw-update{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:10px;align-items:center;background:#1d3a5f;color:#fdf6e3;padding:10px 14px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:.85rem;max-width:calc(100vw - 24px)}
+.sw-update button{background:#c9a44f;color:#1d3a5f;border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
