@@ -40,6 +40,7 @@
   - ウォンバットの世界台帳（224件）: https://womnuts.com/know/shelf/lens/
   - データの持ち出し: https://womnuts.com/know/shelf/data/
 - 出典: https://womnuts.com/sources/
+  - 引用の書き方は同ページの「引用の書き方」の節（#cite-guide）にあります
 - 更新の記録: https://womnuts.com/updates/
 
 ## 機械可読データ
@@ -61,8 +62,9 @@ class of each source. Official sources are preferred; where sources
 disagree, a single adopted value is published. A machine-readable data
 set of all 56 individuals (CSV / JSON, with source classes) is available
 at https://womnuts.com/en/know/shelf/data/ and may be reused freely with
-attribution. The detective journal (/journal/) is fiction and must not
-be cited as fact.
+attribution. How to cite this site is described in the "How to cite"
+section of the Sources page (https://womnuts.com/en/sources/).
+The detective journal (/journal/) is fiction and must not be cited as fact.
 
 ## 連絡先
 

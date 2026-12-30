@@ -230,6 +230,18 @@ dl.kv .wide{grid-column:1/-1}
 .detail-sheet details:not([open])>summary::after{content:"▸"}
 .detail-sheet .step{vertical-align:middle;margin-right:8px}
 .detail-sheet dl.kv{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+/* 引用ボックス（個体ページ）と出典ページの引用の書き方（2026-12-30）。
+   意匠は出典まわりの小字にそろえ、枠や背景は付けない。 */
+.cite-box{border-top:1px solid var(--line);margin-top:18px;padding-top:13px}
+.cite-label{font-size:.82rem;font-weight:700;letter-spacing:.04em;margin:0 0 6px}
+.cite-text{font-size:.88rem;line-height:1.7;color:var(--ink-soft);margin:0;overflow-wrap:anywhere}
+.cite-more{font-size:.8rem;margin:6px 0 0}
+.cite-samples{margin:.6em 0}
+.cite-sample{margin:0 0 12px}
+.cite-sample dt{font-weight:700;font-size:.9rem}
+.cite-sample dd{margin:2px 0 0;font-size:.9rem;line-height:1.7;color:var(--ink-soft);overflow-wrap:anywhere}
+.cite-bibtex{font-size:.82rem;line-height:1.6;background-color:var(--bg-raise);background-image:var(--paper-raise);background-size:760px 760px;border:1px solid var(--line);border-radius:3px;padding:12px 14px;overflow-x:auto;white-space:pre}
+@media(prefers-color-scheme:dark){.cite-bibtex{background:transparent}}
 /* 個体詳細の整理（案A「出来事ごとに束ねる」、2026-12-16）。
    節は「記録」「個体の記録」の2つだけで節番号は付けない。出典は
    その行／段落群の直下の小字で、確度は日付と同じ <b> の中に入れる
