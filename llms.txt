@@ -37,7 +37,7 @@
   - 記念日: https://womnuts.com/japan/anniversaries/
 - ウォンバットの知恵（読みもの）: https://womnuts.com/know/
 - 資料棚: https://womnuts.com/know/shelf/
-  - ウォンバットの世界台帳（223件）: https://womnuts.com/know/shelf/lens/
+  - ウォンバットの世界台帳（224件）: https://womnuts.com/know/shelf/lens/
   - データの持ち出し: https://womnuts.com/know/shelf/data/
 - 出典: https://womnuts.com/sources/
 - 更新の記録: https://womnuts.com/updates/

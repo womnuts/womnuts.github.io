@@ -11,7 +11,7 @@
    版数は生成器が生成物全体のハッシュから決める。手で替えず、この
    ファイルも消さない（消すと既存端末が旧キャッシュに張り付く）。 */
 const CACHE_PREFIX = 'wombat-detective-';
-const CACHE = 'wombat-detective-e4bf915a36dd';
+const CACHE = 'wombat-detective-04546ba4bc67';
 const EXCLUDED = ['/chronicle/', '/universe/', '/connect/', '/nurture/'];
 const CORE = ["/", "/en/", "/individuals/", "/en/individuals/", "/assets/style.css?v=7b707a8d8d46", "/assets/hero.webp?v=c33d85ad705e", "/assets/door-individuals.webp?v=a14010e67e29", "/assets/door-tracks.webp?v=b0638f26e5e5", "/assets/door-know.webp?v=68bd2bcf1abc", "/assets/accordion-closed.webp?v=3a99666fb2c4", "/assets/accordion-open.webp?v=33a3332363ec", "/manifest.json"];
 self.addEventListener('install', (e) => {
