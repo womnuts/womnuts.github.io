@@ -342,6 +342,18 @@ a.ft-node:hover{border-color:var(--wine);box-shadow:var(--shadow)}
 /* 320pxの4頭並びではキウイ丸の英字が個体枠を越えるため、小字だけ折り返す。 */
 html:lang(ja) .ft-meta{overflow-wrap:anywhere}
 .ft-note,.ft-sub{font-size:.84rem;color:var(--ink-soft)}
+/* 触れる家系図（2026-12-31、案4）: ハノーファーの家族だけ。選択中は
+   家族（ft-kin）と本人（ft-sel）以外を薄くする。色は既存の変数だけ。 */
+.ft-touch-hint{font-size:.84rem;color:var(--ink-soft)}
+.ft-touch .ft-node{cursor:pointer;transition:opacity .25s ease,border-color .25s ease,background-color .25s ease}
+.ft-touch .ft-node:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.ft-has-sel .ft-node{opacity:.38}
+.ft-has-sel .ft-node.ft-kin{opacity:1;border-color:var(--gold)}
+.ft-has-sel .ft-node.ft-sel{opacity:1;border-color:var(--wine);background:var(--wine-wash);box-shadow:var(--shadow)}
+.ft-name-a{color:inherit;text-decoration:none}
+.ft-name-a:hover .ft-name,.ft-name-a:focus-visible .ft-name{text-decoration:underline}
+a.ft-link{display:block;color:inherit;text-decoration:none}
+a.ft-link:hover,a.ft-link:focus-visible{text-decoration:underline}
 /* 読みものも同じ古地図へ。線は金（本編・台帳の表示番号は2026-12-15に外した） */
 body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(--gold)}
 .way-list,.shelf-list{list-style:none;padding:0;margin:0;background:var(--bg-raise);border:1px solid var(--line);border-radius:10px;overflow:hidden}
