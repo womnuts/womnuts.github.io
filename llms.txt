@@ -5,6 +5,8 @@
 > Records of all 56 wombats that have lived in Japanese zoos, with readings
 > about wombats themselves. An unofficial, non-profit fan site.
 
+Base URL: https://womnuts.com/
+
 ## このサイトの記録について
 
 - 対象は、1900年から現在までに日本の動物園で暮らしたヒメウォンバット
@@ -23,25 +25,30 @@
 
 ## 主要なページ
 
-- トップ: https://womnuts.com/ （英語: https://womnuts.com/en/）
-- 個体を探す（全56頭の台帳）: https://womnuts.com/individuals/
-  - 個体ページは https://womnuts.com/individuals/NN/ の形です
-    （NNは01〜56の2桁番号。英語は /en/individuals/NN/）。
-- 日本での足跡: https://womnuts.com/japan/
-  - 年表で観る: https://womnuts.com/japan/timeline/
-  - 園館との繋がり: https://womnuts.com/japan/zoos/
-  - 家系図: https://womnuts.com/japan/family/
-  - 統計と記録: https://womnuts.com/japan/statistics/
-  - 年ごとの頭数（動く統計）: https://womnuts.com/japan/statistics/years/
-  - 移動の地図: https://womnuts.com/japan/map/
-  - 記念日: https://womnuts.com/japan/anniversaries/
-- ウォンバットの知恵（読みもの）: https://womnuts.com/know/
-- 資料棚: https://womnuts.com/know/shelf/
-  - ウォンバットの世界台帳（224件）: https://womnuts.com/know/shelf/lens/
-  - データの持ち出し: https://womnuts.com/know/shelf/data/
-- 出典: https://womnuts.com/sources/
-  - 引用の書き方は同ページの「引用の書き方」の節（#cite-guide）にあります
-- 更新の記録: https://womnuts.com/updates/
+各ページには機械可読な Markdown 版（index.md）があり、下のリンクは
+原則としてその Markdown 版を指します。Markdown 版の無いページ
+（年ごとの頭数・移動の地図・探偵手記）は HTML 版へのリンクです。
+
+- [トップ](index.md)（英語: [Top page in English](en/index.md)）
+- [個体を探す（全56頭の台帳）](individuals/index.md)
+  - 個体ページは individuals/NN/index.md の形です
+    （NNは01〜56の2桁番号。英語は en/individuals/NN/index.md）。
+- [日本での足跡](japan/index.md)
+  - [年表で観る](japan/timeline/index.md)
+  - [園館との繋がり](japan/zoos/index.md)
+  - [家系図](japan/family/index.md)
+  - [統計と記録](japan/statistics/index.md)
+  - [年ごとの頭数（動く統計）](japan/statistics/years/)
+  - [移動の地図](japan/map/)
+  - [記念日](japan/anniversaries/index.md)
+- [ウォンバットの知恵（読みもの）](know/index.md)
+- [資料棚](know/shelf/index.md)
+  - [ウォンバットの世界台帳（224件）](know/shelf/lens/index.md)
+  - [データの持ち出し](know/shelf/data/index.md)
+- [出典](sources/index.md)
+  - 引用の書き方は同ページの「引用の書き方」の節にあります
+    （HTML 版の該当箇所: https://womnuts.com/sources/#cite-guide）
+- [更新の記録](updates/index.md)
 
 ## 機械可読データ
 
@@ -49,8 +56,8 @@
 持ち出しページから CSV / JSON で取得できます。引用・転載は自由です。
 出典として、このサイトと元の出典をあわせて示してください。
 
-- CSV: https://womnuts.com/know/shelf/data/wombats.csv
-- JSON: https://womnuts.com/know/shelf/data/wombats.json
+- [CSV](know/shelf/data/wombats.csv)
+- [JSON](know/shelf/data/wombats.json)
 
 ## English summary
 
@@ -61,9 +68,9 @@ origin, zoos, and the dates of birth, arrival, moves and death, with the
 class of each source. Official sources are preferred; where sources
 disagree, a single adopted value is published. A machine-readable data
 set of all 56 individuals (CSV / JSON, with source classes) is available
-at https://womnuts.com/en/know/shelf/data/ and may be reused freely with
-attribution. How to cite this site is described in the "How to cite"
-section of the Sources page (https://womnuts.com/en/sources/).
+at [the data page](en/know/shelf/data/index.md) and may be reused freely
+with attribution. How to cite this site is described in the "How to cite"
+section of [the Sources page](en/sources/index.md).
 The detective journal (/journal/) is fiction and must not be cited as fact.
 
 ## 連絡先

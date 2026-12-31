@@ -1,0 +1,102 @@
+No. 38
+
+# ウァルカ
+
+[東山動植物園](https://womnuts.com/japan/zoos/higashiyama/index.md) ・ メス ♀ ・ [タロンガ動物園](https://womnuts.com/japan/zoos/taronga/index.md)
+
+2003年10月29日 〜 2011年5月14日約7年
+
+種：**ヒメウォンバット**
+
+**豪州での名前：** Walcha 出典：タロンガ動物園の記録
+
+## 記録
+
+**出生**
+
+**推定1991年10月**確度：タロンガ動物園の記録による推定。
+
+**来園**
+
+**2003年10月29日** 名古屋空港経由で来園し、一般公開は2003年11月5日だった。確度：公式。出典：東山動植物園の飼育レポート／展示図表
+
+**命日**
+
+**2011年5月14日** 死因は腎不全で、享年は推定19歳。確度：公式。出典：東山動植物園公式ブログ「ウァルカ、ありがとう」（2011年5月15日）／展示図表
+
+## 個体の記録
+
+野生で孤児となり、オーストラリアのタロンガ動物園で保護され、スタッフのもとで人工哺育で育った。
+
+来園は、2002年にシドニー市で開かれた記念式典で、東山とタロンガの動物園同士が動物交流を約束したことから実現した。東山動植物園とタロンガ動物園の姉妹動物園提携により、タロンガ動物園からウォレスとともに来園し、一般公開もウォレスとともにだった。
+
+土を掘る姿や、土管でお昼寝をする姿が愛らしく、来園者を癒してくれる存在だったと園の公式ブログに記されている。茶臼山動物園の調査パネルの記載では、来園時は体長70cm・体重29kgだった。
+
+出典：生い立ちはタロンガ動物園の動物記録担当者の回答（2026年12月9日）による／姉妹動物園提携は東山動植物園公式の沿革とタロンガ動物園公式リリース／来園の経緯と一般公開は読売新聞2003年11月6日中部朝刊／東山動植物園公式ブログ「ウァルカ、ありがとう」（2011年5月15日）／来園時の体長・体重は茶臼山動物園の調査パネル
+
+**写真が見られるページ**
+
+- [東山動植物園公式ブログ「ウァルカ、ありがとう」](https://www.higashiyama.city.nagoya.jp/blog/2011/05/post-513.html)
+
+## 同じ時代に日本で暮らしていた個体たち
+
+同じ時期に日本で暮らしていたのは、21頭です。
+
+ウァルカ東山動植物園 ・ 2003年10月29日 〜 2011年5月14日
+
+同じ園で時期が重なった1頭
+
+[ウォレス](https://womnuts.com/individuals/47/index.md) 東山動植物園 ・ 2003年10月29日 〜 現在も飼育中
+
+そのほかの同時代の個体20頭
+
+- [チューバッカ](https://womnuts.com/individuals/19/index.md)
+  多摩動物公園 ・ 2003〜2011年
+- [ヒロキ](https://womnuts.com/individuals/20/index.md)
+  金沢動物園 ・ 2003〜2011年
+- [ワイン](https://womnuts.com/individuals/33/index.md)
+  Satsukiyama DAYZOO ・ 2003〜2011年
+- [ワンダー](https://womnuts.com/individuals/34/index.md)
+  Satsukiyama DAYZOO ・ 2003〜2011年
+- [スミレ](https://womnuts.com/individuals/37/index.md)
+  茶臼山動物園 ・ 2003〜2011年
+- [ゴロ](https://womnuts.com/individuals/39/index.md)
+  ひびき動物ワールド ・ 2003〜2011年
+- [サツキ](https://womnuts.com/individuals/40/index.md)
+  Satsukiyama DAYZOO ・ 2003〜2011年
+- [モモコ](https://womnuts.com/individuals/41/index.md)
+  茶臼山動物園 ・ 2003〜2011年
+- [ワジー](https://womnuts.com/individuals/46/index.md)
+  四季の里旭志 ・ 2003〜2011年
+- [クランプ](https://womnuts.com/individuals/17/index.md)
+  多摩動物公園 ・ 2003〜2010年
+- [ケン](https://womnuts.com/individuals/22/index.md)
+  ひびき動物ワールド ・ 2003〜2010年
+- [モモ](https://womnuts.com/individuals/42/index.md)
+  ひびき動物ワールド ・ 2003〜2010年
+- [ヒトミ](https://womnuts.com/individuals/32/index.md)
+  阿蘇カドリー・ドミニオン ・ 2003〜2007年
+- [フク](https://womnuts.com/individuals/51/index.md)
+  Satsukiyama DAYZOO ・ 2007〜2011年
+- [ゲン](https://womnuts.com/individuals/43/index.md)
+  ひびき動物ワールド ・ 2003〜2006年
+- [アヤハ](https://womnuts.com/individuals/50/index.md)
+  Satsukiyama DAYZOO ・ 2007〜2010年
+- [サクラ](https://womnuts.com/individuals/44/index.md)
+  Satsukiyama DAYZOO ・ 2003〜2005年
+- [タスマン](https://womnuts.com/individuals/21/index.md)
+  円山動物園 ・ 2003〜2004年
+- [チャタロウ](https://womnuts.com/individuals/45/index.md)
+  茶臼山動物園 ・ 2003〜2004年
+- [ティア](https://womnuts.com/individuals/35/index.md)
+  Satsukiyama DAYZOO ・ 2003年
+
+日本で暮らした期間は、来園日から命日まで、日本生まれは誕生日から命日までとして数えています。終わりの日が分からない個体は記録のある日だけで数え、命日が「より以前」とある個体はその日を上限として数えているため、実際の重なりはこれより多かった可能性があります。同じ園の判定には、記録にある移動・貸出も織り込んでいます。
+
+この個体の記録を引用するとき
+
+なっと（ウォンバット探偵舎）「ウァルカ（No. 38）」『ウォンバット探偵舎 ― ポケットから世界へ』、https://womnuts.com/individuals/38/（参照日：見た日を記入）
+
+[引用の書き方（出典のページ）](https://womnuts.com/sources/#cite-guide)
+
+[個体台帳へ戻る](https://womnuts.com/individuals/index.md) ・ [年表で観る](https://womnuts.com/japan/timeline/index.md)
