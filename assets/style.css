@@ -86,7 +86,10 @@ html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:
 /* トップだけの巣穴アコーディオンの開き方（2026-12-16たくや選択のA
    「練習の巣穴」。説明行自体がdetailsで、実物アイコン2枚だけを使う。
    JSなしでも開閉し、JSありではおしりが少し揺れて潜ってから顔と前足が出る。
-   音・自動演出なし。既存アコーディオンの規則には触れない） */
+   音・自動演出なし。既存アコーディオンの規則には触れない）
+   動きの曲線は2026-12-31の磨き込みで、入る側は ease-out系の
+   cubic-bezier(.22,1,.36,1)、潜る側は cubic-bezier(.32,0,.67,0) に
+   統一した（パネルの開き・見つからない巣穴の peek も同じ入る側の曲線）。 */
 .burrow-hint{border:0;margin:0 0 14px}
 .burrow-hint-summary{list-style:none;width:100%;min-height:48px;padding:4px 2px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);font-size:.82rem;font-weight:400;letter-spacing:normal;line-height:1.65;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:4px}
 .burrow-hint-summary::-webkit-details-marker{display:none}
@@ -97,7 +100,7 @@ html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:
 .burrow-hint[open] .burrow-hint-icon{background-image:url("accordion-open.webp?v=33a3332363ec")}
 .burrow-hint-text{text-align:left}
 .burrow-hint-panel{overflow:hidden}
-.burrow-hint[open] .burrow-hint-panel{animation:burrow-hint-panel-in .34s ease both}
+.burrow-hint[open] .burrow-hint-panel{animation:burrow-hint-panel-in .34s cubic-bezier(.22,1,.36,1) both}
 @keyframes burrow-hint-panel-in{from{max-height:0;opacity:0}to{max-height:64px;opacity:1}}
 .burrow-hint-phrase{margin:0 auto;padding:2px 8px 5px;text-align:center;font-size:.9rem;color:var(--ink)}
 .burrow-hint-phrase::before{content:"";display:block;width:34px;height:1px;background:var(--line-strong);margin:1px auto 6px}
@@ -105,10 +108,10 @@ html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:
 @keyframes burrow-hint-pop{0%{transform:translateY(7px) scale(.92);opacity:.25}62%{transform:translateY(-2px) scale(1.05);opacity:1}100%{transform:none;opacity:1}}
 @keyframes burrow-hint-duck{0%{transform:none}35%{transform:translateY(-1px)}100%{transform:translateY(7px) scale(.92);opacity:.25}}
 @keyframes burrow-hint-return{0%{transform:translateY(6px) scale(.92,.82);opacity:.3}65%{transform:rotate(-3deg);opacity:1}100%{transform:none;opacity:1}}
-.burrow-hint-anim-sink{animation:burrow-hint-sink .34s ease-in both}
-.burrow-hint-anim-pop{animation:burrow-hint-pop .34s ease-out both}
-.burrow-hint-anim-duck{animation:burrow-hint-duck .26s ease-in both}
-.burrow-hint-anim-return{animation:burrow-hint-return .3s ease-out both}
+.burrow-hint-anim-sink{animation:burrow-hint-sink .34s cubic-bezier(.32,0,.67,0) both}
+.burrow-hint-anim-pop{animation:burrow-hint-pop .34s cubic-bezier(.22,1,.36,1) both}
+.burrow-hint-anim-duck{animation:burrow-hint-duck .26s cubic-bezier(.32,0,.67,0) both}
+.burrow-hint-anim-return{animation:burrow-hint-return .3s cubic-bezier(.22,1,.36,1) both}
 @media(prefers-reduced-motion:reduce){.burrow-hint-panel,.burrow-hint-icon{animation:none!important}}
 /* しばらくの間の統合のお知らせ（トップだけ、小さな枠） */
 h2,.zoo-subhead{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1.12rem;font-weight:800;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line-strong);color:#292927}
@@ -343,9 +346,11 @@ a.ft-node:hover{border-color:var(--wine);box-shadow:var(--shadow)}
 html:lang(ja) .ft-meta{overflow-wrap:anywhere}
 .ft-note,.ft-sub{font-size:.84rem;color:var(--ink-soft)}
 /* 触れる家系図（2026-12-31、案4）: ハノーファーの家族だけ。選択中は
-   家族（ft-kin）と本人（ft-sel）以外を薄くする。色は既存の変数だけ。 */
+   家族（ft-kin）と本人（ft-sel）以外を薄くする。色は既存の変数だけ。
+   切替の動きは同日の動きの磨き込みで ease-out系の曲線
+   （cubic-bezier(.22,1,.36,1)）＋ .3s に整えた。 */
 .ft-touch-hint{font-size:.84rem;color:var(--ink-soft)}
-.ft-touch .ft-node{cursor:pointer;transition:opacity .25s ease,border-color .25s ease,background-color .25s ease}
+.ft-touch .ft-node{cursor:pointer;transition:opacity .3s cubic-bezier(.22,1,.36,1),border-color .3s cubic-bezier(.22,1,.36,1),background-color .3s cubic-bezier(.22,1,.36,1)}
 .ft-touch .ft-node:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 .ft-has-sel .ft-node{opacity:.38}
 .ft-has-sel .ft-node.ft-kin{opacity:1;border-color:var(--gold)}
@@ -403,7 +408,7 @@ body.know h2{border-bottom-color:var(--line-strong);box-shadow:0 2px 0 -1px var(
    ボタンの紺は試作のライト／ダーク値のまま明示する（本番の --navy は
    ダークで淡色になるため）。試作で全体にあったボタン規則は部品内へ閉じる） */
 .burrow-empty{text-align:center;padding:26px 16px 22px}
-.burrow-empty img{width:96px;height:96px;display:block;margin:auto;animation:peek .5s ease both}
+.burrow-empty img{width:96px;height:96px;display:block;margin:auto;animation:peek .55s cubic-bezier(.22,1,.36,1) both}
 @keyframes peek{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 .burrow-empty .be-head{font-size:1.08rem;font-weight:500;margin:8px 0 2px}
 .burrow-empty .be-sub{color:var(--ink-soft);font-size:.9rem;margin:0 auto 12px;max-width:26em}
@@ -595,6 +600,10 @@ header.site .share-btn-copy{color:rgba(253,246,227,.82)}
 .dyn-privacy{font-size:.72rem;color:var(--ink-faint);margin:0 0 4px}
 .dyn-email{text-align:center;margin:12px 0;font-size:1rem;font-weight:900;overflow-wrap:anywhere}
 /* 「新しい版があります」の知らせ（2026-12-30、案7）。画面下の中央に
-   小さく出す。色は帯の紺と真鍮で、昼・ダークとも同じ（紙の上の札）。 */
-.sw-update{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:10px;align-items:center;background:#1d3a5f;color:#fdf6e3;padding:10px 14px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:.85rem;max-width:calc(100vw - 24px)}
+   小さく出す。色は帯の紺と真鍮で、昼・ダークとも同じ（紙の上の札）。
+   出現は2026-12-31の動きの磨き込みで、透明度＋10pxの浮き上がりを
+   ease-out系の曲線（cubic-bezier(.22,1,.36,1)）で .38s かけて出す。 */
+.sw-update{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:10px;align-items:center;background:#1d3a5f;color:#fdf6e3;padding:10px 14px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:.85rem;max-width:calc(100vw - 24px);animation:sw-update-in .38s cubic-bezier(.22,1,.36,1) both}
 .sw-update button{background:#c9a44f;color:#1d3a5f;border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+@keyframes sw-update-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.sw-update{animation:none}}
