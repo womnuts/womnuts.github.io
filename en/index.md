@@ -2,11 +2,11 @@
 
 From the Pouch to the World
 
-ウォンバット探偵舎
+The Wombat Detective Agency
 
-所長
+Director
 
-なっと
+NuT
 
 https://womnuts.com/
 

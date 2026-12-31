@@ -82,13 +82,14 @@ h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6
 @media(max-width:360px){.site-sign h1{font-size:clamp(1.45rem,7.8vw,1.7rem)}:lang(en) .site-sign h1{font-size:clamp(1.25rem,6vw,1.35rem)}}
 html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:"Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400}
 /* トップの看板タップで出る所長の名刺（2026-12-31たくや承認・試作第12版）。
-   看板の下から横長の紙の名刺が滑り出る。載せるのは「ウォンバット探偵舎」
-   「所長　なっと」「アドレス（URLとメール）」の3要素だけ。右にはトップの
-   コーヒーのなっとの反転ドット絵（hero-flip.webp）を少し上へ寄せて置き、
-   右上の空きを和らげる。名刺の中身は日英共通で日本語表記のまま（名刺は
-   名刺として）。動きは2026-12-31の磨き込みと同じ ease-out 系
-   cubic-bezier(.22,1,.36,1)。左上のねじのきらめきはタップできる印
-   （6.5秒間隔で一瞬だけ光る。動きを減らす設定では止める）。
+   看板の下から横長の紙の名刺が滑り出る。載せるのは事務所名、肩書きと
+   名前、アドレス（URLとメール）の3要素だけ。右にはトップのコーヒーの
+   なっとの反転ドット絵（hero-flip.webp）を少し上へ寄せて置き、右上の
+   空きを和らげる。英語版は同日たくや承認の英語文面に差し替え、本文書体も
+   英語版の慣例（Zen Kaku Gothic New）に合わせる。長い事務所名は
+   ドット絵に重ならない幅で2行に収める。動きは2026-12-31の磨き込みと
+   同じ ease-out 系 cubic-bezier(.22,1,.36,1)。左上のねじのきらめきは
+   タップできる印（6.5秒間隔で一瞬だけ光る。動きを減らす設定では止める）。
    名刺は昼・ダークとも紙の白のまま（モード別上書きなし）。 */
 .slide-wrap{position:relative;max-width:640px;margin:10px auto 14px}
 .slide-wrap .site-sign{margin:0 auto;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -106,6 +107,9 @@ html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:
 .biz-addr{margin-top:16px}
 .biz-addr p{margin:0;font-size:.6rem;letter-spacing:.04em;line-height:1.85;color:#5a5a55;white-space:nowrap}
 .biz-hero{position:absolute;right:12px;bottom:20px;height:128px;width:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+:lang(en) .biz-agency{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:.86rem;font-weight:700;letter-spacing:.08em;line-height:1.45;max-width:190px;white-space:normal}
+:lang(en) .biz-role{letter-spacing:.24em}
+:lang(en) .biz-name{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:2.15rem;font-weight:900;line-height:1.1}
 @media (prefers-reduced-motion: reduce){.card-slot,.card-slot .biz-card{transition:none}.screw-glint{animation:none}}
 .lead{color:var(--ink-soft);text-align:center;margin:0 0 10px}
 /* トップだけの巣穴アコーディオンの開き方（2026-12-16たくや選択のA
