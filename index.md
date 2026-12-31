@@ -2,6 +2,16 @@
 
 ポケットから世界へ
 
+ウォンバット探偵舎
+
+所長
+
+なっと
+
+https://womnuts.com/
+
+contact@womnuts.com
+
 ![コーヒーを飲んで休むなっとのドット絵](https://womnuts.com/assets/hero.webp)
 
 来日したウォンバットの記録と、その暮らしをたどる読みもの。

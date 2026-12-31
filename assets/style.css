@@ -82,6 +82,32 @@ h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6
 :lang(en) .site-sign .site-subtitle{letter-spacing:.14em;text-indent:.14em;font-size:.88rem}
 @media(max-width:360px){.site-sign h1{font-size:clamp(1.45rem,7.8vw,1.7rem)}:lang(en) .site-sign h1{font-size:clamp(1.25rem,6vw,1.35rem)}}
 html:lang(ja) .site-sign h1,html:lang(ja) .site-sign .site-subtitle{font-family:"Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400}
+/* トップの看板タップで出る所長の名刺（2026-12-31たくや承認・試作第12版）。
+   看板の下から横長の紙の名刺が滑り出る。載せるのは「ウォンバット探偵舎」
+   「所長　なっと」「アドレス（URLとメール）」の3要素だけ。右にはトップの
+   コーヒーのなっとの反転ドット絵（hero-flip.webp）を少し上へ寄せて置き、
+   右上の空きを和らげる。名刺の中身は日英共通で日本語表記のまま（名刺は
+   名刺として）。動きは2026-12-31の磨き込みと同じ ease-out 系
+   cubic-bezier(.22,1,.36,1)。左上のねじのきらめきはタップできる印
+   （6.5秒間隔で一瞬だけ光る。動きを減らす設定では止める）。
+   名刺は昼・ダークとも紙の白のまま（モード別上書きなし）。 */
+.slide-wrap{position:relative;max-width:640px;margin:10px auto 14px}
+.slide-wrap .site-sign{margin:0 auto;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.slide-wrap .site-sign:focus-visible,.biz-card:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.screw-glint{position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at 38% 34%,rgba(255,248,205,.95) 0 24%,rgba(255,248,205,0) 64%);animation:screwGlint 6.5s ease-in-out infinite}
+@keyframes screwGlint{0%,86%,100%{opacity:0}91%{opacity:.95}95.5%{opacity:.25}}
+.card-slot{position:relative;z-index:1;overflow:hidden;height:0;transition:height .55s cubic-bezier(.22,1,.36,1)}
+.biz-card{position:relative;width:min(332px,88vw);aspect-ratio:91/55;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:18px 24px;color:#30302e;cursor:pointer;overflow:hidden;background:linear-gradient(165deg,#fefdf8,#f8f4e9 78%);border:none;border-radius:3px;box-shadow:0 10px 22px rgba(60,45,25,.28);-webkit-tap-highlight-color:transparent}
+.card-slot .biz-card{margin-top:12px;transform:translateY(-106%);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.slide-wrap.open .biz-card{transform:translateY(0)}
+.biz-agency{margin:0;font-family:"Kiwi Maru","Hiragino Maru Gothic ProN",sans-serif;font-size:1.02rem;letter-spacing:.14em;color:#3a3a36;white-space:nowrap}
+.biz-name-row{display:flex;align-items:baseline;gap:14px;margin-top:7px}
+.biz-role{margin:0;font-size:.78rem;letter-spacing:.32em;color:#7d7462;white-space:nowrap}
+.biz-name{margin:0;font-family:"Kiwi Maru","Hiragino Maru Gothic ProN",sans-serif;font-size:2.3rem;line-height:1.12;color:#2c2c2a;white-space:nowrap}
+.biz-addr{margin-top:16px}
+.biz-addr p{margin:0;font-size:.6rem;letter-spacing:.04em;line-height:1.85;color:#5a5a55;white-space:nowrap}
+.biz-hero{position:absolute;right:12px;bottom:20px;height:128px;width:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media (prefers-reduced-motion: reduce){.card-slot,.card-slot .biz-card{transition:none}.screw-glint{animation:none}}
 .lead{color:var(--ink-soft);text-align:center;margin:0 0 10px}
 /* トップだけの巣穴アコーディオンの開き方（2026-12-16たくや選択のA
    「練習の巣穴」。説明行自体がdetailsで、実物アイコン2枚だけを使う。

@@ -11,9 +11,9 @@
    版数は生成器が生成物全体のハッシュから決める。手で替えず、この
    ファイルも消さない（消すと既存端末が旧キャッシュに張り付く）。 */
 const CACHE_PREFIX = 'wombat-detective-';
-const CACHE = 'wombat-detective-a4023411cb73';
+const CACHE = 'wombat-detective-65d41861e6f4';
 const EXCLUDED = ['/chronicle/', '/universe/', '/connect/', '/nurture/'];
-const CORE = ["/", "/en/", "/individuals/", "/en/individuals/", "/assets/style.css?v=b4e2711b8f56", "/assets/hero.webp?v=c33d85ad705e", "/assets/door-individuals.webp?v=a14010e67e29", "/assets/door-tracks.webp?v=b0638f26e5e5", "/assets/door-know.webp?v=68bd2bcf1abc", "/assets/accordion-closed.webp?v=3a99666fb2c4", "/assets/accordion-open.webp?v=33a3332363ec", "/manifest.json"];
+const CORE = ["/", "/en/", "/individuals/", "/en/individuals/", "/assets/style.css?v=e13c4b0b31c0", "/assets/hero.webp?v=c33d85ad705e", "/assets/door-individuals.webp?v=a14010e67e29", "/assets/door-tracks.webp?v=b0638f26e5e5", "/assets/door-know.webp?v=68bd2bcf1abc", "/assets/accordion-closed.webp?v=3a99666fb2c4", "/assets/accordion-open.webp?v=33a3332363ec", "/manifest.json"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, {cache: 'no-cache'})))).then(() => self.skipWaiting()));
 });
