@@ -12,8 +12,6 @@ https://womnuts.com/
 
 contact@womnuts.com
 
-![コーヒーを飲んで休むなっとのドット絵](https://womnuts.com/assets/hero.webp)
-
 来日したウォンバットの記録と、その暮らしをたどる読みもの。
 
 **巣穴の絵をタッチすると、続きが開きます。**

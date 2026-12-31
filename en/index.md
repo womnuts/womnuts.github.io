@@ -12,8 +12,6 @@ https://womnuts.com/
 
 contact@womnuts.com
 
-![Pixel art of NuT taking a coffee break](https://womnuts.com/assets/hero.webp)
-
 Records of the wombats who came to Japan, and readings that follow their lives.
 
 **Tap a burrow to see what's inside.**

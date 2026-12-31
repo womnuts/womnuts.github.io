@@ -55,7 +55,6 @@ nav.site a:hover{border-color:rgba(253,246,227,.65)}
 main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 main p,main li{overflow-wrap:anywhere;word-break:auto-phrase}
 h1{font-weight:900;font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.25;margin:6px 0 14px;text-align:center;word-break:keep-all}
-.hero-detective{display:block;margin:0 auto 2px;width:min(300px,72%);height:auto}
 .site-subtitle{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-size:1rem;font-weight:800;letter-spacing:.08em;color:var(--ink-soft);text-align:center;margin:-6px 0 6px}
 /* トップのタイトル看板（2026-12-29たくや決定のD1「木製看板」）。
    濃いウォールナットの木目テクスチャ（合成画像 sign-wood.webp）の上に、
