@@ -171,7 +171,7 @@ The two under Dreamworld were born in Tasmania; Dreamworld is where they were ke
 
 **Causes of death in captivity**
 
-Of the 47 individuals recorded as having died, the cause of death is known for 16.
+Of the 47 individuals recorded as having died, the cause of death is known for 17.
 
 - [Unnamed male (No. 5)](https://womnuts.com/en/individuals/05/index.md) Ueno
   Hemorrhagic enteritis, age unknown
@@ -185,6 +185,8 @@ Of the 47 individuals recorded as having died, the cause of death is known for 1
   Old age, aged 16※
 - [Tia](https://womnuts.com/en/individuals/35/index.md) Satsukiyama
   Multiple organ failure, aged 14
+- [Chataro](https://womnuts.com/en/individuals/45/index.md) Chausuyama
+  Malignant tumour, aged 10※
 - [Sakura](https://womnuts.com/en/individuals/44/index.md) Satsukiyama
   Natural causes, aged 11
 - [Ayaha](https://womnuts.com/en/individuals/50/index.md) Satsukiyama
@@ -206,9 +208,9 @@ Of the 47 individuals recorded as having died, the cause of death is known for 1
 - [Momoko](https://womnuts.com/en/individuals/41/index.md) Chausuyama
   Old age, aged 31
 
-※ Based on newspaper reports, which this page treats as quasi-official sources (Hazel: Mainichi Shimbun, 30 November 1999 / Goro: Mainichi Shimbun and Asahi Shimbun, 16 May 2015 / Uronbai: Yomiuri Shimbun, 24 June 1996). The three Ueno cases (No. 5, No. 8 and Tank) are from Ueno Zoo Centenary History, Materials volume (Tokyo Metropolitan Ueno Zoological Gardens, March 1982), p. 447.
+※ Based on newspaper reports, which this page treats as quasi-official sources (Hazel: Mainichi Shimbun, 30 November 1999 / Goro: Mainichi Shimbun and Asahi Shimbun, 16 May 2015 / Uronbai: Yomiuri Shimbun, 24 June 1996 / Chataro: Shinano Mainichi Shimbun, 20 April 2004). The three Ueno cases (No. 5, No. 8 and Tank) are from Ueno Zoo Centenary History, Materials volume (Tokyo Metropolitan Ueno Zoological Gardens, March 1982), p. 447.
 
-For the other 31, the cause of death has not been confirmed. Where an age is shown, it is as stated in the sources or calculated from the dates recorded here; Satsuki's is counted from her official birthday. No age is given for the three whose ages are unknown. Select a name to open that individual's details.
+For the other 30, the cause of death has not been confirmed. Where an age is shown, it is as stated in the sources or calculated from the dates recorded here; Satsuki's is counted from her official birthday. No age is given for the three whose ages are unknown. Select a name to open that individual's details.
 
 **Longest recorded spans**
 

@@ -2,6 +2,8 @@
 
 Updates to the records on this site, newest first, each with its date.
 
+- January 1, 2027
+  The cause of death of Chataro of Chausuyama Zoo is now known from the Shinano Mainichi Shimbun of 20 April 2004: a malignant tumour was found in his neck, it had already spread to lymph nodes throughout his body, and he died during the operation to remove it.
 - December 29, 2026
   Winnie of Tama Zoo: her birth (April 1982) and the date of her death (September 12, 1993) have been confirmed from the specimen ledger of the National Museum of Nature and Science. The remains of Winnie and Crump are also preserved there as specimens.
 - December 23, 2026

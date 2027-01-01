@@ -30,9 +30,11 @@ Born at Taronga Zoo — the only captive-bred, zoo-born animal among those cover
 
 The gift to Chausuyama is reported to have been set in motion in February 1993, when Peter Montgomery of Australia visited Nagano City and, in talks with him, Mayor Saichi Tsukada asked for a pair of wombats to be presented; three animals arrived. On the occasion of the Nagano Winter Olympics, he came to Japan from Taronga Zoo as a goodwill ambassador, together with Sumire and Momoko.
 
+The zoo had been keeping him with Sumire during the day in the hope of breeding. In April 2004 a malignant tumour was found in his neck; it had already spread to lymph nodes throughout his body, and he died during the operation to remove it.
+
 His body became a skeleton specimen, exhibited at the Monorail Chausuyama Central Station at Chausuyama Zoo's north entrance.
 
-Sources: Reply from Taronga Zoo's registrar (9 December 2026) / the coming to Japan per Chausuyama Zoo's official sticker / the background to the gift per the Asahi Shimbun, 17 June 1993 (Nagano edition)
+Sources: Reply from Taronga Zoo's registrar (9 December 2026) / the coming to Japan per Chausuyama Zoo's official sticker / the background to the gift per the Asahi Shimbun, 17 June 1993 (Nagano edition) / The Shinano Mainichi Shimbun, 20 April 2004
 
 ## Others who lived in Japan at the same time
 

@@ -30,7 +30,9 @@ She was taken in as an orphan at Jindabyne in the Snowy Mountains of New South W
 
 On the occasion of the Nagano Winter Olympics, she came to Japan from Taronga Zoo as a goodwill ambassador, together with Chataro and Momoko. The gift to Chausuyama is reported to have been set in motion in February 1993, when Peter Montgomery of Australia visited Nagano City and, in talks with him, Mayor Saichi Tsukada asked for a pair of wombats to be presented. Three animals arrived.
 
-Her coming to Japan from Taronga Zoo as a goodwill ambassador, together with Chataro and Momoko, on the occasion of the Nagano Winter Olympics is as stated on Chausuyama Zoo's official sticker. Sources: Reply from Taronga Zoo's registrar (9 December 2026) / Chausuyama Zoo's official sticker / the background to the gift per the Asahi Shimbun, 17 June 1993 (Nagano edition)
+After Chataro died, she would go into the room where he had been kept and move about as if searching for him.
+
+Her coming to Japan from Taronga Zoo as a goodwill ambassador, together with Chataro and Momoko, on the occasion of the Nagano Winter Olympics is as stated on Chausuyama Zoo's official sticker. Sources: Reply from Taronga Zoo's registrar (9 December 2026) / Chausuyama Zoo's official sticker / the background to the gift per the Asahi Shimbun, 17 June 1993 (Nagano edition) / The Shinano Mainichi Shimbun, 20 April 2004
 
 ## Others who lived in Japan at the same time
 
