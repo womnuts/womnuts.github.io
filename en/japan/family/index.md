@@ -22,7 +22,7 @@ Satsuki and Sakura are sisters. Neither left offspring, and the sisters' generat
 
 Fred and Emma both came to Hanover Zoo in 1977 from a zoo in Londrina, Brazil. Their four children are siblings, and two of them crossed to Japan.
 
-Tap an individual to bring their parents, children and siblings to the front. Tap again to return to the full tree.
+Tap an individual to bring their partner, parents, children and siblings to the front. Tap again to return to the full tree.
 
 Fred
 

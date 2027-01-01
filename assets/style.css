@@ -379,14 +379,23 @@ html:lang(ja) .ft-meta{overflow-wrap:anywhere}
    切替の動きは同日の動きの磨き込みで ease-out系の曲線
    （cubic-bezier(.22,1,.36,1)）＋ .3s に整えた。
    薄化の濃さは同日のアクセシビリティ点検を受けて、個体名の実効
-   コントラストが 4.5:1 に届く値（ライト .72／ダーク .52）へ引き上げた。 */
+   コントラストが 4.5:1 に届く値（ライト .72／ダーク .52）へ引き上げた。
+   2027-01-01たくや決定B1: 補足文字（.ft-meta）は薄化の対象から外し、
+   読みやすいままにする。そのため薄化は枠全体の opacity では行わず、
+   名前（.ft-name）と「見る」行（.ft-link）だけに同濃度（ライト .72／
+   ダーク .52）を掛け、枠の後退感は縁の色を --line へ落として保つ。
+   .ft-meta は選択の有無にかかわらず常に薄くしない。 */
 .ft-touch-hint{font-size:.84rem;color:var(--ink-soft)}
-.ft-touch .ft-node{cursor:pointer;transition:opacity .3s cubic-bezier(.22,1,.36,1),border-color .3s cubic-bezier(.22,1,.36,1),background-color .3s cubic-bezier(.22,1,.36,1)}
+.ft-touch .ft-node{cursor:pointer;transition:border-color .3s cubic-bezier(.22,1,.36,1),background-color .3s cubic-bezier(.22,1,.36,1)}
+.ft-touch .ft-node .ft-name,.ft-touch .ft-node .ft-link{transition:opacity .3s cubic-bezier(.22,1,.36,1)}
 .ft-touch .ft-node:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
-.ft-has-sel .ft-node{opacity:.72}
-.ft-has-sel .ft-node.ft-kin{opacity:1;border-color:var(--gold)}
-.ft-has-sel .ft-node.ft-sel{opacity:1;border-color:var(--wine);background:var(--wine-wash);box-shadow:var(--shadow)}
-@media(prefers-color-scheme:dark){.ft-has-sel .ft-node{opacity:.52}}
+.ft-has-sel .ft-node{border-color:var(--line)}
+.ft-has-sel .ft-node .ft-name,.ft-has-sel .ft-node .ft-link{opacity:.72}
+.ft-has-sel .ft-node.ft-kin{border-color:var(--gold)}
+.ft-has-sel .ft-node.ft-kin .ft-name,.ft-has-sel .ft-node.ft-kin .ft-link{opacity:1}
+.ft-has-sel .ft-node.ft-sel{border-color:var(--wine);background:var(--wine-wash);box-shadow:var(--shadow)}
+.ft-has-sel .ft-node.ft-sel .ft-name,.ft-has-sel .ft-node.ft-sel .ft-link{opacity:1}
+@media(prefers-color-scheme:dark){.ft-has-sel .ft-node .ft-name,.ft-has-sel .ft-node .ft-link{opacity:.52}}
 .ft-name-a{color:inherit;text-decoration:none}
 .ft-name-a:hover .ft-name,.ft-name-a:focus-visible .ft-name{text-decoration:underline}
 a.ft-link{display:block;color:inherit;text-decoration:none}
