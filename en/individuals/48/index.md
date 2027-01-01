@@ -18,7 +18,7 @@ Species: **Common wombat**
 
 **Death**
 
-**June 21, 1996** He died suddenly of an intestinal volvulus. Nearly three months after his arrival, his weight had risen by 3 kg from 16 kg, and he was just settling into life in Nagoya. The course of that day was reported in detail: he seemed unwell that morning, was kept under observation by the keepers, and died at around 1 p.m. The date of death is the date shown on the exhibited chart's bar, and its source category has not yet been set out. Sources: the cause of death and the course of that day per the Yomiuri Shimbun, Chubu morning edition, 24 June 1996, “Oashisu” / the exhibited chart
+**June 21, 1996** He died suddenly of an intestinal volvulus. Nearly three months after his arrival, his weight had risen by 3 kg from 16 kg, and he was just settling into life in Nagoya. The course of that day was reported in detail: he seemed unwell that morning, was kept under observation by the keepers, and died at around 1 p.m. Certainty: Chausuyama Zoo research panel. Sources: the cause of death and the course of that day per the Yomiuri Shimbun, Chubu morning edition, 24 June 1996, “Oashisu” / the date of death per Chausuyama Zoo's research panel
 
 ## Life notes
 

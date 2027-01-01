@@ -3,7 +3,7 @@
  "title_en": "The Wombat Detective Agency ― From the Pouch to the World: ledger data for all 56 wombats that lived in Japan",
  "page_ja": "https://womnuts.com/know/shelf/data/",
  "page_en": "https://womnuts.com/en/know/shelf/data/",
- "version": "6043c835d75a",
+ "version": "7ad245d7480d",
  "records": 56,
  "citation_ja": "「ウォンバット探偵舎 ― ポケットから世界へ」日本で暮らしたウォンバット全頭の記録（https://womnuts.com/）",
  "citation_en": "“The Wombat Detective Agency ― From the Pouch to the World”, a record of every wombat that has lived in Japan (https://womnuts.com/en/)",
@@ -1641,7 +1641,11 @@
    "arrival": "1996-04-02",
    "arrival_source": null,
    "death": "1996-06-21",
-   "death_source": null,
+   "death_source": {
+    "code": "panel",
+    "ja": "茶臼山動物園の調査パネル",
+    "en": "Chausuyama Zoo research panel"
+   },
    "alive": false,
    "moves_ja": "",
    "moves_en": "",
