@@ -322,6 +322,38 @@ html:lang(en) .detail-sheet .events>div{grid-template-columns:8.5em minmax(0,1fr
 @media print{
  .detail-sheet{box-shadow:none;border:0;padding:0;max-width:none;background:none}
  .detail-sheet::before{display:none!important}}
+/* 印刷できる年表と台帳（2027-01-01、案6）: 年表（/japan/timeline/）と
+   全頭台帳（個体を探す /individuals/）の日英だけ、印刷時に白地で読める
+   形へ整える。画面表示は変えない。対象ページの判定は、その2ページに
+   だけある部品（.poster-fig／#list）への :has() で行い、他のページの
+   印刷には layout 系の規則を当てない。用紙はA4・余白12mmを既定にし、
+   印刷では端末のダーク設定を引き継がず、色の変数を昼の紙の値へ戻す
+   （変数の戻しだけは全ページ共通で、個体詳細の印刷にも効く）。
+   紙に出さないのは、帯のナビと共有ボタン（header.site ごと）、更新の
+   知らせ、年表の保存ボタン・保存の注意・拡大ヒント、台帳の絞り込みと
+   空の巣穴。年表の閉じた「帯の見方」は紙では開いて出す（印刷の直前に
+   だけ開く PRINT_OPEN_JS が年表ページ日英に載り、.howto-acc-body は
+   印刷時 block、開閉アイコンは消す）。
+   帯の見本（.demo-*）だけは色そのものが意味なので原色のまま印刷する。
+   外部リンクは紙でも行き先が分かるよう URL を後ろに付ける（対象
+   2ページの本文内だけ。内部リンクには付けない）。台帳の行はページ
+   境界で割らない。 */
+@media print{
+ @page{size:A4;margin:12mm}
+ :root{--bg:#fff;--bg-raise:#fff;--bg-sink:#f1f1ee;--ink:#23231f;--ink-soft:#3f3f3b;--ink-faint:#55534c;--line:#c6c6c0;--line-strong:#8f8f88;--grid:rgba(35,35,31,.16);--accent-ink:#142a47;--wine:#1d3a5f;--wine-deep:#142a47;--wine-wash:#f2f2ef;--shadow:none;--paper-raise:none}
+ body:has(.poster-fig),body:has(#list){background:#fff}
+ body:has(.poster-fig) header.site,body:has(#list) header.site,body:has(.poster-fig) .sw-update,body:has(#list) .sw-update{display:none}
+ body:has(.poster-fig) main,body:has(#list) main{max-width:none;padding:0}
+ body:has(.poster-fig) h1,body:has(#list) h1,body:has(.poster-fig) h2,body:has(#list) h2{break-after:avoid}
+ body:has(.poster-fig) main a[href^="http"]::after,body:has(#list) main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.78em;overflow-wrap:anywhere}
+ .poster-actions,.poster-save-note,.poster-zoom-hint{display:none}
+ .howto{border:0;background:none}
+ .howto-acc-head{padding-left:0;padding-right:0}
+ .howto .zoo-acc-icon{display:none}
+ .howto-acc-body{display:block;padding:8px 0 0}
+ .demo-solid,.demo-supp,.demo-open,.demo-hatch{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body:has(#list) .filters,body:has(#list) .burrow-empty{display:none}
+ #list .row{break-inside:avoid;background:#fff}}
 /* 統計・年表・家系（現行の帯と丸印） */
 .stats-lead{display:grid;gap:10px;margin-bottom:10px}
 .lead-box{background:var(--bg-raise);border:1px solid var(--line-strong);border-top:5px solid var(--lime);border-radius:10px;padding:16px 18px}
