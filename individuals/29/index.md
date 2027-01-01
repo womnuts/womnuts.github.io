@@ -99,4 +99,6 @@ No. 29
 
 [引用の書き方（出典のページ）](https://womnuts.com/sources/#cite-guide)
 
+誤りにお気づきでしたら、 [この個体の誤りを伝える](mailto:contact@womnuts.com?subject=%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%EF%BC%9A%E3%82%AD%E3%83%A8%E3%82%B3%EF%BC%88No.%2029%EF%BC%89&body=%E5%AF%BE%E8%B1%A1%E3%83%9A%E3%83%BC%E3%82%B8%EF%BC%9Ahttps%3A//womnuts.com/individuals/29/%0A%E8%AA%A4%E3%82%8A%E3%81%A0%E3%81%A8%E6%80%9D%E3%81%86%E7%AE%87%E6%89%80%EF%BC%9A%0A%E6%AD%A3%E3%81%97%E3%81%84%E5%86%85%E5%AE%B9%E3%82%84%E6%A0%B9%E6%8B%A0%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8C%E3%81%B0%EF%BC%89%EF%BC%9A)。メールには、誤りだと思う箇所と、正しい内容や根拠が分かれば、そのことも書いてください。
+
 [個体台帳へ戻る](https://womnuts.com/individuals/index.md) ・ [年表で観る](https://womnuts.com/japan/timeline/index.md)

@@ -124,4 +124,6 @@ NuT (The Wombat Detective Agency), "Momoko (No. 41)," The Wombat Detective Agenc
 
 [How to cite (the Sources page)](https://womnuts.com/en/sources/#cite-guide)
 
+If you notice an error, please [report an error in this individual's record](mailto:contact@womnuts.com?subject=Correction%3A%20Momoko%20%28No.%2041%29&body=Page%3A%20https%3A//womnuts.com/en/individuals/41/%0AWhat%20appears%20to%20be%20wrong%3A%0ACorrect%20information%20or%20source%2C%20if%20known%3A) . Please include the part that appears to be wrong and, if you know it, the correct information or a source.
+
 [Back to all individuals](https://womnuts.com/en/individuals/index.md) · [See the timeline](https://womnuts.com/en/japan/timeline/index.md)
